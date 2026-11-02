@@ -15,6 +15,15 @@ interface ToolItem {
 
 const TOOLS: ToolItem[] = [
   {
+    name: "Calculadora de Frete Aéreo",
+    desc: "Simule custos de frete aéreo, cubagem IATA (fator 6.000) e compare Azul Cargo, LATAM Cargo, SEDEX e Jadlog.",
+    path: "/ferramentas/calculadora-frete-aereo",
+    icon: "✈️",
+    popular: true,
+    category: "financeiro",
+    tags: ["aereo", "frete aereo", "aviao", "azul cargo", "latam cargo", "sedex", "jadlog", "cubagem iata", "carga aérea", "expresso"],
+  },
+  {
     name: "Calculadora de Frete",
     desc: "Calcule preços sugeridos de frete a partir de distâncias, custos e margens de lucro desejadas.",
     path: "/ferramentas/calculadora-frete",

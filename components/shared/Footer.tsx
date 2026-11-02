@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const CALCULATORS = [
+  { name: "Frete Aéreo", path: "/ferramentas/calculadora-frete-aereo" },
   { name: "Cálculo de Frete", path: "/ferramentas/calculadora-frete" },
   { name: "Frete por KM", path: "/ferramentas/calculadora-frete-km" },
   { name: "Lucro do Frete", path: "/ferramentas/calculadora-lucro-frete" },

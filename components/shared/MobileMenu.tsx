@@ -37,6 +37,13 @@ export default function MobileMenu() {
           className="absolute left-0 right-0 top-16 md:hidden bg-slate-950 border-t border-slate-900 px-4 py-4 space-y-3 flex flex-col text-sm font-medium z-50 animate-fadeIn"
         >
           <Link
+            href="/ferramentas/calculadora-frete-aereo"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-secondary py-2 border-b border-slate-900 text-blue-400 font-bold"
+          >
+            ✈ Frete Aéreo (Novo)
+          </Link>
+          <Link
             href="/ferramentas/calculadora-frete"
             onClick={() => setIsOpen(false)}
             className="hover:text-secondary py-2 border-b border-slate-900"
