@@ -15,6 +15,33 @@ interface ToolItem {
 
 const TOOLS: ToolItem[] = [
   {
+    name: "Frete de Retorno",
+    desc: "Avalie se vale a pena aceitar o frete de volta ou voltar vazio, calculando o ponto de equilíbrio e o diesel.",
+    path: "/ferramentas/calculadora-frete-retorno",
+    icon: "🔄",
+    popular: true,
+    category: "financeiro",
+    tags: ["retorno", "frete de retorno", "volta vazia", "ponto de equilibrio", "eixo suspenso", "espera", "lucro retorno"],
+  },
+  {
+    name: "Lotação vs Fracionada",
+    desc: "Compare custos, prazos e nível de serviço entre contratar um veículo dedicado (FTL) ou fracionado (LTL).",
+    path: "/ferramentas/simulador-lotacao-vs-fracionada",
+    icon: "📦",
+    popular: true,
+    category: "carga",
+    tags: ["lotacao", "fracionada", "ftl", "ltl", "carga fechada", "paletes", "veiculo dedicado", "cross docking"],
+  },
+  {
+    name: "Frota Própria vs Terceirizada",
+    desc: "Descubra se compensa comprar caminhões e contratar motoristas CLT ou terceirizar com autônomos e agregados.",
+    path: "/ferramentas/simulador-frota-propria-vs-terceirizada",
+    icon: "👥",
+    popular: true,
+    category: "financeiro",
+    tags: ["frota propria", "terceirizada", "agregado", "motorista clt", "break even", "compra de caminhao", "gestao de frota"],
+  },
+  {
     name: "Calculadora de Frete Aéreo",
     desc: "Simule custos de frete aéreo, cubagem IATA (fator 6.000) e compare Azul Cargo, LATAM Cargo, SEDEX e Jadlog.",
     path: "/ferramentas/calculadora-frete-aereo",

@@ -1,6 +1,9 @@
 import Link from "next/link";
 
 const CALCULATORS = [
+  { name: "Frete de Retorno", path: "/ferramentas/calculadora-frete-retorno" },
+  { name: "Lotação vs Fracionada", path: "/ferramentas/simulador-lotacao-vs-fracionada" },
+  { name: "Frota Própria vs Terceirizada", path: "/ferramentas/simulador-frota-propria-vs-terceirizada" },
   { name: "Frete Aéreo", path: "/ferramentas/calculadora-frete-aereo" },
   { name: "Cálculo de Frete", path: "/ferramentas/calculadora-frete" },
   { name: "Frete por KM", path: "/ferramentas/calculadora-frete-km" },

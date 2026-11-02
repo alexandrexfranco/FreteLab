@@ -15,6 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const calculators = [
+    "/ferramentas/calculadora-frete-retorno",
+    "/ferramentas/simulador-lotacao-vs-fracionada",
+    "/ferramentas/simulador-frota-propria-vs-terceirizada",
     "/ferramentas/calculadora-frete-aereo",
     "/ferramentas/calculadora-frete",
     "/ferramentas/calculadora-frete-km",
