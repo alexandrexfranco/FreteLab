@@ -39,7 +39,7 @@ export default function AdSenseBanner({
       <ins
         className="adsbygoogle"
         style={{ display: "block", minWidth: "250px", minHeight: `${minHeight}px` }}
-        data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
+        data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-6106386795153028"}
         data-ad-slot={slot}
         data-ad-format={format}
         data-full-width-responsive="true"
