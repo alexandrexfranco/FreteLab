@@ -20,7 +20,7 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: -2 }}>
+        <div style={{ display: "flex", fontSize: 96, fontWeight: 800, letterSpacing: -2 }}>
           Frete<span style={{ color: "#f59e0b" }}>Lab</span>
         </div>
         <div style={{ fontSize: 44, marginTop: 24, color: "#cbd5e1", lineHeight: 1.25 }}>
