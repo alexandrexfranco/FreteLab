@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Custo de Viagem de Caminhão: Planejador de Rota | FreteLab",
+  title: "Custo de Viagem de Caminhão: Planejador de Rota",
   description:
     "Calcule o custo de viagem de caminhão de forma completa. Estime gastos com diesel, combustível por km, pedágio e despesas gerais da rota.",
   alternates: {

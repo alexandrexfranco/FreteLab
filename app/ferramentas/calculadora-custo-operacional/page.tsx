@@ -6,11 +6,17 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Custo por KM Caminhão: Custo Operacional de Caminhão | FreteLab",
+  title: "Custo por KM do Caminhão: Calcule o Seu em 2026",
   description:
-    "Calcule o custo operacional de caminhão e saiba o custo por km do seu veículo. Planeje despesas com manutenção, pneus, IPVA e combustível.",
+    "Calcule o custo por km do seu caminhão (diesel, pneus, manutenção e custos fixos) e descubra o frete mínimo para não ter prejuízo.",
   alternates: {
     canonical: "/ferramentas/calculadora-custo-operacional",
+  },
+  openGraph: {
+    title: "Custo por KM do Caminhão: Calcule o Seu em 2026",
+    description: "Calcule o custo por km do seu caminhão (diesel, pneus, manutenção e custos fixos) e descubra o frete mínimo para não ter prejuízo.",
+    url: "https://fretelab.com.br/ferramentas/calculadora-custo-operacional",
+    type: "website",
   },
 };
 

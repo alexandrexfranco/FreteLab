@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Consumo de Combustível: Média KM/L | FreteLab",
+  title: "Calculadora de Consumo de Combustível: Média KM/L",
   description:
     "Descubra a média de consumo de combustível do seu caminhão (km/l) e estime o custo exato por quilômetro rodado. Controle seus gastos de viagem.",
   alternates: {

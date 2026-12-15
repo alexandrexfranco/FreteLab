@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Custo de Pneu por KM (CPK) | FreteLab",
+  title: "Calculadora de Custo de Pneu por KM (CPK)",
   description:
     "Calcule o custo por quilômetro rodado de pneus (CPK) e descubra a economia real das recapagens em seu caminhão ou frota.",
   alternates: {

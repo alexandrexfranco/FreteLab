@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Lucro do Frete: Frete Vale a Pena? Calculadora de Lucro | FreteLab",
+  title: "Lucro do Frete: Frete Vale a Pena? Calculadora de Lucro",
   description:
     "Descubra se o frete vale a pena e calcule o lucro do frete real de forma rápida. Deduza comissões, diesel, pedágio e saiba quanto sobra no bolso.",
   alternates: {

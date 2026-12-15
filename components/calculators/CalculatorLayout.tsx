@@ -1,4 +1,13 @@
 import { ReactNode } from "react";
+import Link from "next/link";
+
+
+const FERRAMENTAS_RELACIONADAS = [
+  { href: "/ferramentas/calculadora-hora-parada", label: "Calculadora de hora parada e estadia (Lei 11.442)" },
+  { href: "/ferramentas/calculadora-antt", label: "Tabela de frete ANTT 2026 — piso mínimo" },
+  { href: "/ferramentas/calculadora-frete", label: "Calculadora de frete de caminhão" },
+  { href: "/ferramentas/calculadora-custo-operacional", label: "Custo por km do caminhão" },
+];
 
 interface CalculatorLayoutProps {
   title: string;
@@ -17,6 +26,23 @@ export default function CalculatorLayout({
 }: CalculatorLayoutProps) {
   return (
     <article className="min-h-screen bg-slate-50/50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: title,
+            description,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            inLanguage: "pt-BR",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+            publisher: { "@type": "Organization", name: "FreteLab", url: "https://fretelab.com.br" },
+          }),
+        }}
+      />
+
       <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
         {/* Header Title Section */}
         <header className="mb-8 md:mb-12 text-left no-print">
@@ -46,6 +72,20 @@ export default function CalculatorLayout({
           </h2>
           <div className="divide-y divide-slate-100">{faqSection}</div>
         </section>
+
+        {/* Ferramentas relacionadas (links internos) */}
+        <nav aria-label="Ferramentas relacionadas" className="mt-12 bg-slate-900 rounded-2xl p-6 md:p-8 no-print">
+          <h2 className="text-xl font-extrabold text-white mb-4">Ferramentas mais usadas pelos caminhoneiros</h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {FERRAMENTAS_RELACIONADAS.map((f) => (
+              <li key={f.href}>
+                <Link href={f.href} className="block bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold rounded-xl px-4 py-3 transition-colors">
+                  {f.label} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </article>
   );

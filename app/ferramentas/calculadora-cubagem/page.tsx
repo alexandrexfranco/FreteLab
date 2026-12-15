@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Cubagem Online: Como Calcular m³ de Carga | FreteLab",
+  title: "Calculadora de Cubagem Online: Como Calcular m³ de Carga",
   description:
     "Calcule a cubagem e o volume em metros cúbicos (m³) das suas mercadorias de forma simples. Entenda o fator de cubagem rodoviário e aéreo.",
   alternates: {

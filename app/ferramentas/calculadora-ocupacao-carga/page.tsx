@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Ocupação de Carga: Aproveitamento de Espaço | FreteLab",
+  title: "Calculadora de Ocupação de Carga: Aproveitamento de Espaço",
   description:
     "Calcule a eficiência de ocupação volumétrica (m³) e peso (kg) do seu caminhão. Evite rodar com espaço ocioso ou excesso de peso.",
   alternates: {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 
 export const metadata: Metadata = {
-  title: "Quem Escreve e Revisa: Nossos Especialistas | FreteLab",
+  title: "Quem Escreve e Revisa: Nossos Especialistas",
   description:
     "Conheça os profissionais por trás das ferramentas e do conteúdo técnico do FreteLab. Expertise em logística e transporte.",
   alternates: {

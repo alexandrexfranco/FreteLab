@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: { absolute: "FreteLab: Calculadoras de Frete Grátis para Caminhoneiros" },
+  description:
+    "Tabela de frete ANTT 2026, calculadora de hora parada, custo por km, cubagem e pedágio — ferramentas gratuitas para caminhoneiros e transportadoras.",
+  alternates: { canonical: "/" },
+};
 import dynamic from "next/dynamic";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";

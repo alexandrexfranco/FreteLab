@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Simulador Carga Lotação (FTL) vs Carga Fracionada (LTL) | FreteLab",
+  title: "Simulador Carga Lotação (FTL) vs Carga Fracionada (LTL)",
   description:
     "Descubra se compensa contratar um caminhão dedicado (lotação fechada) ou despachar por frete fracionado. Calcule o ponto de equilíbrio, prazos e custos por quilo.",
   alternates: {

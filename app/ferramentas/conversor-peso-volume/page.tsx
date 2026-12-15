@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Conversor de Peso x Volume: Cubagem Logística | FreteLab",
+  title: "Conversor de Peso x Volume: Cubagem Logística",
   description:
     "Converta peso em volume equivalente ou volume em peso cubado de maneira simples usando os fatores padrão de mercado para transporte.",
   alternates: {

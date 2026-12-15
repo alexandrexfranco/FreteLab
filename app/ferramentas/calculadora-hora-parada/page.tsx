@@ -6,11 +6,17 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Hora Parada: Estadia da Lei 11.442 | FreteLab",
+  title: "Calculadora de Hora Parada 2026: R$ 2,50/t·h | Estadia",
   description:
-    "Calcule o valor da estadia e hora parada de caminhão conforme a Lei nº 11.442. Veja quando começa a cobrar e simule o valor por tonelada/hora atualizado.",
+    "Calcule a hora parada do caminhão: após 5h de espera, a Lei 11.442 garante R$ 2,50 por tonelada/hora (ANTT 2026). Simule grátis em segundos.",
   alternates: {
     canonical: "/ferramentas/calculadora-hora-parada",
+  },
+  openGraph: {
+    title: "Calculadora de Hora Parada 2026: R$ 2,50/t·h | Estadia",
+    description: "Calcule a hora parada do caminhão: após 5h de espera, a Lei 11.442 garante R$ 2,50 por tonelada/hora (ANTT 2026). Simule grátis em segundos.",
+    url: "https://fretelab.com.br/ferramentas/calculadora-hora-parada",
+    type: "website",
   },
 };
 
@@ -24,7 +30,7 @@ export default function Page() {
     {
       question: "Qual é o valor da hora parada de caminhão por lei?",
       answer:
-        "O valor de referência estabelecido na Lei nº 11.442 é reajustado anualmente pelo INPC acumulado. Em 2026, o valor de lei é de R$ 2,50 por tonelada/hora de capacidade total de carga do veículo. O cálculo deve ser feito proporcionalmente sobre a capacidade total do caminhão, mesmo que a carga transportada seja menor.",
+        "O valor de referência estabelecido na Lei nº 11.442 é reajustado anualmente pelo INPC acumulado. Em 2026, o valor vigente é de R$ 2,50 por tonelada/hora ou fração (Nota Técnica SUROC nº 4102/2026 da ANTT, reajuste de 3,76% pelo INPC), calculado sobre a capacidade total de carga do veículo. O cálculo deve ser feito proporcionalmente sobre a capacidade total do caminhão, mesmo que a carga transportada seja menor.",
     },
     {
       question: "Como o transportador deve comprovar o horário de chegada ao destino?",
@@ -47,7 +53,7 @@ export default function Page() {
         ]}
       />
       <CalculatorLayout
-        title="Calculadora de Hora Parada: Valor de Estadia"
+        title="Calculadora de Hora Parada 2026: Valor da Estadia"
         description="Calcule facilmente o valor da indenização devida por atrasos no carregamento ou descarregamento do caminhão, de acordo com o limite de 5 horas e regras da Lei nº 11.442."
         faqSection={<FAQAccordion items={faqItems} id="hora-parada" />}
         seoContent={
@@ -81,6 +87,44 @@ export default function Page() {
             </p>
             <p>
               De acordo com a legislação, o embarcador e o destinatário são obrigados a fornecer um documento que comprove o horário de entrada e saída do veículo em suas dependências. Sem essa comprovação, torna-se muito mais difícil cobrar os valores devidos em caso de litígio.
+            </p>
+
+            <h3 className="text-xl font-bold text-slate-800">Tabela de estadia: quanto vale cada hora excedente</h3>
+            <p>Com o valor vigente de R$ 2,50 por tonelada/hora (ANTT, 2026), a indenização por hora além das 5 de tolerância fica assim:</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border border-slate-200 rounded-xl overflow-hidden">
+                <thead>
+                  <tr className="bg-slate-900 text-white text-left">
+                    <th className="px-4 py-2">Capacidade do veículo</th>
+                    <th className="px-4 py-2">Por hora excedente</th>
+                    <th className="px-4 py-2">4h excedentes</th>
+                    <th className="px-4 py-2">8h excedentes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["4 t (3/4)", "R$ 10,00", "R$ 40,00", "R$ 80,00"],
+                    ["8 t (toco)", "R$ 20,00", "R$ 80,00", "R$ 160,00"],
+                    ["14 t (truck)", "R$ 35,00", "R$ 140,00", "R$ 280,00"],
+                    ["27 t (carreta)", "R$ 67,50", "R$ 270,00", "R$ 540,00"],
+                    ["40 t (bitrem)", "R$ 100,00", "R$ 400,00", "R$ 800,00"],
+                  ].map(([cap, h, h4, h8]) => (
+                    <tr key={cap} className="border-t border-slate-100">
+                      <td className="px-4 py-2 font-bold">{cap}</td>
+                      <td className="px-4 py-2">{h}</td>
+                      <td className="px-4 py-2">{h4}</td>
+                      <td className="px-4 py-2">{h8}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              E antes de fechar o próximo frete, confira se o valor oferecido respeita o{" "}
+              <a href="/ferramentas/calculadora-antt" className="text-primary font-semibold underline">
+                piso mínimo da tabela de frete ANTT 2026
+              </a>
+              .
             </p>
           </div>
         }

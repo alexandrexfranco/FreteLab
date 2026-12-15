@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 
 export const metadata: Metadata = {
-  title: "Termos de Uso | FreteLab",
+  title: "Termos de Uso",
   description:
     "Confira os termos e condições de uso do FreteLab. Aviso legal de isenção de responsabilidade sobre os cálculos estimados das ferramentas.",
   alternates: {

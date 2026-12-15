@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import AdminBlogDashboard from "@/components/admin/AdminBlogDashboard";
 
 export const metadata = {
-  title: "Painel do Administrador | FreteLab",
+  title: "Painel do Administrador",
   description: "Gerencie as postagens do blog do FreteLab.",
   robots: {
     index: false,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 
 export const metadata: Metadata = {
-  title: "Quem Somos | FreteLab",
+  title: "Quem Somos",
   description:
     "Conheça a missão do FreteLab: simplificar o dia a dia do setor logístico e de transportes rodoviários por meio de calculadoras gratuitas e conteúdo técnico.",
   alternates: {

@@ -1,14 +1,62 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import PrintReportTemplate from "../shared/PrintReportTemplate";
 
-const COEFFICIENTS = {
-  general: { name: "Carga Geral", fixed: 250, runningPerAxle: 0.85 },
-  solid_bulk: { name: "Granel Sólido", fixed: 280, runningPerAxle: 0.92 },
-  liquid_bulk: { name: "Granel Líquido", fixed: 320, runningPerAxle: 0.98 },
-  refrigerated: { name: "Carga Frigorificada", fixed: 380, runningPerAxle: 1.15 },
-  hazardous: { name: "Carga Perigosa", fixed: 450, runningPerAxle: 1.25 },
+// Coeficientes oficiais da Tabela A (carga lotação, composição completa)
+// Anexo II da Resolução ANTT nº 5.867/2020, reajustados pela
+// Portaria SUROC nº 22/2026 (vigente desde 30/09/2026).
+// CCD = R$/km (deslocamento) · CC = R$/viagem (carga e descarga)
+// Piso mínimo = distância × CCD + CC
+const COEFFICIENTS: Record<
+  string,
+  { name: string; byAxles: Record<number, { ccd: number; cc: number }> }
+> = {
+  general: {
+    name: "Carga Geral",
+    byAxles: {
+      2: { ccd: 4.0738, cc: 451.84 }, 3: { ccd: 5.2177, cc: 541.86 },
+      4: { ccd: 5.918, cc: 588.86 }, 5: { ccd: 6.8284, cc: 657.56 },
+      6: { ccd: 7.5347, cc: 671.93 }, 7: { ccd: 8.2727, cc: 831.66 },
+      9: { ccd: 9.4114, cc: 903.32 },
+    },
+  },
+  solid_bulk: {
+    name: "Granel Sólido",
+    byAxles: {
+      2: { ccd: 4.1056, cc: 460.59 }, 3: { ccd: 5.2555, cc: 552.24 },
+      4: { ccd: 5.9476, cc: 597.0 }, 5: { ccd: 6.8548, cc: 664.83 },
+      6: { ccd: 7.5641, cc: 680.01 }, 7: { ccd: 8.2316, cc: 820.34 },
+      9: { ccd: 9.4318, cc: 908.91 },
+    },
+  },
+  liquid_bulk: {
+    name: "Granel Líquido",
+    byAxles: {
+      2: { ccd: 4.1796, cc: 471.98 }, 3: { ccd: 5.3511, cc: 569.57 },
+      4: { ccd: 6.1019, cc: 621.52 }, 5: { ccd: 7.0226, cc: 693.08 },
+      6: { ccd: 7.7372, cc: 709.72 }, 7: { ccd: 8.37, cc: 840.5 },
+      9: { ccd: 9.5909, cc: 934.76 },
+    },
+  },
+  refrigerated: {
+    name: "Frigorificada ou Aquecida",
+    byAxles: {
+      2: { ccd: 4.8234, cc: 520.07 }, 3: { ccd: 6.1659, cc: 623.27 },
+      4: { ccd: 7.0345, cc: 686.63 }, 5: { ccd: 8.0623, cc: 757.98 },
+      6: { ccd: 8.8911, cc: 772.35 }, 7: { ccd: 9.8134, cc: 982.76 },
+      9: { ccd: 11.1479, cc: 1067.06 },
+    },
+  },
+  hazardous: {
+    name: "Perigosa (Carga Geral)",
+    byAxles: {
+      2: { ccd: 4.4482, cc: 549.81 }, 3: { ccd: 5.6021, cc: 642.55 },
+      4: { ccd: 6.3392, cc: 694.66 }, 5: { ccd: 7.2495, cc: 763.36 },
+      6: { ccd: 7.9558, cc: 777.73 }, 7: { ccd: 8.7121, cc: 942.48 },
+      9: { ccd: 9.8588, cc: 1016.33 },
+    },
+  },
 };
 
 export default function AnttCalculator() {
@@ -16,19 +64,10 @@ export default function AnttCalculator() {
   const [axles, setAxles] = useState<number>(3);
   const [distance, setDistance] = useState<number>(450);
 
-  const [minFreight, setMinFreight] = useState<number>(0);
-  const [loadingCost, setLoadingCost] = useState<number>(0);
-  const [runningCost, setRunningCost] = useState<number>(0);
-
-  useEffect(() => {
-    const config = COEFFICIENTS[cargoType];
-    const fixed = config.fixed * (axles / 2);
-    const running = distance * config.runningPerAxle * axles;
-
-    setLoadingCost(fixed);
-    setRunningCost(running);
-    setMinFreight(fixed + running);
-  }, [cargoType, axles, distance]);
+  const coef = COEFFICIENTS[cargoType].byAxles[axles];
+  const loadingCost = coef.cc;
+  const runningCost = distance * coef.ccd;
+  const minFreight = loadingCost + runningCost;
 
   return (
     <>
@@ -99,7 +138,7 @@ export default function AnttCalculator() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block">
-                  Custo Fixo (Carga/Descarga)
+                  CC — Carga e Descarga
                 </span>
                 <span className="text-lg font-bold">
                   R$ {loadingCost.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -107,7 +146,7 @@ export default function AnttCalculator() {
               </div>
               <div className="border-l border-slate-800 pl-4">
                 <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block">
-                  Custo Deslocamento
+                  CCD — Deslocamento
                 </span>
                 <span className="text-lg font-bold">
                   R$ {runningCost.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -123,7 +162,7 @@ export default function AnttCalculator() {
                 R$ {minFreight.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
               <span className="text-[10px] text-slate-400 mt-2 block leading-normal">
-                (Cálculo estimativo com base nos coeficientes de referência da ANTT para transporte de cargas)
+                (Tabela A da ANTT, Portaria SUROC nº 22/2026, vigente desde 30/09/2026. Pedágio e retorno vazio não incluídos.)
               </span>
             </div>
           </div>

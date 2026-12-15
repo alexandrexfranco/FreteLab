@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 
 export const metadata: Metadata = {
-  title: "Metodologia de Cálculo e Fórmulas | FreteLab",
+  title: "Metodologia de Cálculo e Fórmulas",
   description:
     "Entenda a metodologia matemática, referências técnicas e tabelas regulamentadas que embasam as calculadoras do FreteLab.",
   alternates: {

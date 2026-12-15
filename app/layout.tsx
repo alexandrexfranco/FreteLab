@@ -16,15 +16,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "FreteLab: Calculadoras, Ferramentas e Conteúdo para Transporte e Logística",
+    default: "FreteLab: Calculadoras de Frete Grátis para Caminhoneiros",
     template: "%s | FreteLab",
   },
   description:
-    "A principal plataforma de ferramentas gratuitas para caminhoneiros e transportadores: cálculo de frete, custo por km, cubagem, frete ANTT, pedágio e gestão logística.",
+    "Calculadoras gratuitas para caminhoneiros: tabela de frete ANTT 2026, hora parada, custo por km, cubagem e pedágio. Calcule em segundos, sem cadastro.",
   metadataBase: new URL("https://fretelab.com.br"),
   openGraph: {
-    title: "FreteLab",
-    description: "Calculadoras, Ferramentas e Conteúdo para Transporte e Logística",
+    title: "FreteLab: Calculadoras de Frete Grátis",
+    description: "Tabela ANTT 2026, hora parada, custo por km e mais calculadoras gratuitas para o transporte rodoviário.",
     url: "https://fretelab.com.br",
     siteName: "FreteLab",
     locale: "pt_BR",
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FreteLab",
-    description: "Calculadoras, Ferramentas e Conteúdo para Transporte e Logística",
+    title: "FreteLab: Calculadoras de Frete Grátis",
+    description: "Tabela ANTT 2026, hora parada, custo por km e mais calculadoras gratuitas para o transporte rodoviário.",
   },
 };
 
@@ -57,6 +57,32 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://fretelab.com.br/#organizacao",
+                  name: "FreteLab",
+                  url: "https://fretelab.com.br",
+                  email: "contato@fretelab.com.br",
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://fretelab.com.br/#site",
+                  name: "FreteLab",
+                  url: "https://fretelab.com.br",
+                  inLanguage: "pt-BR",
+                  publisher: { "@id": "https://fretelab.com.br/#organizacao" },
+                },
+              ],
+            }),
+          }}
+        />
+
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />

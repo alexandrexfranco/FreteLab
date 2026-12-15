@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Simulador de Frete: Orçamento de Carga e Transporte | FreteLab",
+  title: "Simulador de Frete: Orçamento de Carga e Transporte",
   description:
     "Use o simulador de frete online do FreteLab para calcular propostas com frete peso, ad valorem, GRIS e alíquota de ICMS para o transporte rodoviário.",
   alternates: {

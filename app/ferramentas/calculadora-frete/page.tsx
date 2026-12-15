@@ -6,11 +6,17 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Frete: Calcular Frete de Caminhão | FreteLab",
+  title: "Calculadora de Frete de Caminhão Grátis",
   description:
-    "Use a calculadora de frete online do FreteLab para calcular frete de caminhão com base em quilometragem, diesel, pedágio e margem de lucro desejada.",
+    "Calcule o preço do frete de caminhão por distância, eixos e custos da viagem. Compare com o piso mínimo da ANTT e não rode no prejuízo.",
   alternates: {
     canonical: "/ferramentas/calculadora-frete",
+  },
+  openGraph: {
+    title: "Calculadora de Frete de Caminhão Grátis",
+    description: "Calcule o preço do frete de caminhão por distância, eixos e custos da viagem. Compare com o piso mínimo da ANTT e não rode no prejuízo.",
+    url: "https://fretelab.com.br/ferramentas/calculadora-frete",
+    type: "website",
   },
 };
 

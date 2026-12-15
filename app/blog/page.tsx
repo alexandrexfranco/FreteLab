@@ -6,9 +6,9 @@ import BlogHub from "@/components/blog/BlogHub";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
-  title: "Blog de Logística, Frete e Transporte Rodoviário | FreteLab",
+  title: "Blog do Caminhoneiro: Frete, ANTT e Lei do Motorista",
   description:
-    "Acompanhe guias completos, dicas práticas e notícias do setor logístico. Artigos técnicos sobre fretes, custos por km, manutenção e legislação ANTT.",
+    "Guias práticos sobre tabela ANTT, hora parada, Lei 13.103, custo por km e preço do diesel para caminhoneiros e transportadoras.",
   alternates: {
     canonical: "/blog",
   },

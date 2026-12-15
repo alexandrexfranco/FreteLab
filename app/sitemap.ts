@@ -12,6 +12,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/politica-de-privacidade",
     "/termos-de-uso",
     "/blog",
+    "/ferramentas",
+    "/blog/lei-13103-2015-descanso-motorista",
+    "/blog/diesel-s10-preco",
   ];
 
   const calculators = [
@@ -54,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return allPages.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    lastModified: new Date("2026-12-15"),
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1.0 : route.startsWith("/ferramentas") ? 0.9 : 0.5,
   }));

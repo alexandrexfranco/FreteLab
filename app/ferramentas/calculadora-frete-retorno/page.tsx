@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Frete de Retorno: Volta Vazia ou Frete Barato? | FreteLab",
+  title: "Calculadora de Frete de Retorno: Volta Vazia ou Frete Barato?",
   description:
     "Descubra se vale a pena aceitar um frete de retorno ou voltar vazio. Calcule o ponto de equilíbrio, consumo extra de diesel, pedágio de eixos suspensos e horas paradas.",
   alternates: {

@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Tabela FIPE Caminhões: Consulta de Preços de Usados | FreteLab",
+  title: "Tabela FIPE Caminhões: Consulta de Preços de Usados",
   description:
     "Consulte o valor médio de caminhões novos e usados na Tabela FIPE oficial. Faça buscas por marca e modelo ou pelo código FIPE de 7 dígitos.",
   alternates: {

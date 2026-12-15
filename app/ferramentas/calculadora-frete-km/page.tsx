@@ -6,11 +6,17 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Frete por KM: Calculadora de Frete por Quilômetro | FreteLab",
+  title: "Frete por KM: Quanto Cobrar por Quilômetro em 2026",
   description:
-    "Use a calculadora de frete por km do FreteLab para avaliar a rentabilidade da sua viagem de caminhão. Descubra o valor pago por quilômetro rodado com facilidade.",
+    "Descubra quanto cobrar de frete por km: calcule o valor por quilômetro rodado e compare com os coeficientes da tabela ANTT vigente.",
   alternates: {
     canonical: "/ferramentas/calculadora-frete-km",
+  },
+  openGraph: {
+    title: "Frete por KM: Quanto Cobrar por Quilômetro em 2026",
+    description: "Descubra quanto cobrar de frete por km: calcule o valor por quilômetro rodado e compare com os coeficientes da tabela ANTT vigente.",
+    url: "https://fretelab.com.br/ferramentas/calculadora-frete-km",
+    type: "website",
   },
 };
 

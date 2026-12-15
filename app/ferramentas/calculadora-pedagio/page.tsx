@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Pedágio: Custos de Pedágio por Eixo | FreteLab",
+  title: "Calculadora de Pedágio: Custos de Pedágio por Eixo",
   description:
     "Estime as tarifas de pedágio ao longo da sua rota rodoviária. Calcule os custos proporcionais de acordo com o número de eixos do seu caminhão.",
   alternates: {

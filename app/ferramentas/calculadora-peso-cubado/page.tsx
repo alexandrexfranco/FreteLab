@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Peso Cubado: Peso Real x Volumétrico | FreteLab",
+  title: "Calculadora de Peso Cubado: Peso Real x Volumétrico",
   description:
     "Descubra se sua carga deve ser cobrada pelo peso real ou peso cubado (taxável). Ferramenta para transportadores calcularem o frete correto.",
   alternates: {

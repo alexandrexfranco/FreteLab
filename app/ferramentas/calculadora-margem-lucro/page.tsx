@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Margem de Lucro do Frete | FreteLab",
+  title: "Calculadora de Margem de Lucro do Frete",
   description:
     "Calcule a margem de lucro líquido e o markup do seu serviço de transporte rodoviário. Descubra a rentabilidade percentual das suas operações.",
   alternates: {

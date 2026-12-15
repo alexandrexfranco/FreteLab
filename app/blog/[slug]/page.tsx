@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     if (!article || !article.published || (article.publishedAt && article.publishedAt > new Date())) {
       return {
-        title: "Artigo não encontrado | FreteLab",
+        title: "Artigo não encontrado",
       };
     }
 
     return {
-      title: `${article.title} | Blog FreteLab`,
+      title: article.title,
       description: article.summary,
       alternates: {
         canonical: `/blog/${slug}`,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   } catch (err) {
     return {
-      title: "Artigo | Blog FreteLab",
+      title: "Artigo",
     };
   }
 }
@@ -87,7 +87,7 @@ export default async function Page({ params }: PageProps) {
       "name": "FreteLab",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://fretelab.com.br/logo.png",
+        "url": "https://fretelab.com.br/opengraph-image",
       },
     },
   };
@@ -202,6 +202,18 @@ export default async function Page({ params }: PageProps) {
                   className="bg-primary hover:bg-primary-hover text-white text-xs text-center font-bold py-2.5 rounded-xl transition-all shadow-md shadow-primary/10"
                 >
                   Calcular Preço de Frete
+                </Link>
+                <Link
+                  href="/ferramentas/calculadora-hora-parada"
+                  className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs text-center font-bold py-2.5 rounded-xl transition-all"
+                >
+                  Calcular Hora Parada (Estadia)
+                </Link>
+                <Link
+                  href="/ferramentas/calculadora-antt"
+                  className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs text-center font-bold py-2.5 rounded-xl transition-all"
+                >
+                  Tabela de Frete ANTT 2026
                 </Link>
                 <Link
                   href="/ferramentas/calculadora-custo-operacional"

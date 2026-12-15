@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade | FreteLab",
+  title: "Política de Privacidade",
   description:
     "Confira as políticas de privacidade do FreteLab. Detalhes sobre tratamento de dados, cookies do Google AdSense e conformidade com a LGPD.",
   alternates: {

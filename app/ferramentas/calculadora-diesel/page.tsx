@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora Diesel Viagem: Consumo e Custos | FreteLab",
+  title: "Calculadora Diesel Viagem: Consumo e Custos",
   description:
     "Use a calculadora diesel viagem para estimar o consumo de combustível por km e planejar os gastos de abastecimento de seu caminhão de forma rápida.",
   alternates: {

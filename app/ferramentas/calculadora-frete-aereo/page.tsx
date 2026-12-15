@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Frete Aéreo: Cotação e Comparador de Carga Aérea | FreteLab",
+  title: "Calculadora de Frete Aéreo: Cotação e Comparador de Carga Aérea",
   description:
     "Calcule o valor do frete aéreo, peso cubado IATA (fator 6.000) e compare companhias aéreas e expressas como Azul Cargo, LATAM Cargo, Correios SEDEX e Jadlog.",
   alternates: {
