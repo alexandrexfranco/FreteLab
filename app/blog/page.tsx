@@ -51,7 +51,7 @@ export default async function Page() {
     {
       question: "Quem escreve e revisa os artigos do blog?",
       answer:
-        "Todos os artigos são redigidos ou revisados pela nossa equipe de especialistas técnicos, engenheiros de manutenção de frotas e consultores de logística rodoviária com ampla experiência no asfalto brasileiro.",
+        "Os artigos são elaborados por mim entusiasta em logística. Fórmulas e dados regulatórios de fretes são verificados de acordo com as resoluções da ANTT e órgãos vigentes.",
     },
   ];
 

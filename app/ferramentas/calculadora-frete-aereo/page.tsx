@@ -139,7 +139,7 @@ export default function Page() {
             </div>
 
             <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl">
-              <strong className="text-blue-900 font-bold block mb-1">Dica de Especialista FreteLab:</strong>
+              <strong className="text-blue-900 font-bold block mb-1">Dica do FreteLab:</strong>
               <p className="text-xs text-blue-800 leading-relaxed">
                 Utilize nossa calculadora interativa para simular o índice de ROI da Urgência antes de fechar orçamentos com
                 seus clientes. Ao demonstrar de forma transparente o tempo economizado e o custo por dia adiantado, você agrega

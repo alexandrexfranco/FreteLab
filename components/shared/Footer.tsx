@@ -77,7 +77,7 @@ export default function Footer() {
               Sobre o FreteLab
             </Link>
             <Link href="/autor" className="hover:text-white">
-              Especialistas
+              Autor
             </Link>
             <Link href="/metodologia" className="hover:text-white">
               Fórmulas e Métodos

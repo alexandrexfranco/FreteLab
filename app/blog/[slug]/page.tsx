@@ -203,7 +203,7 @@ export default async function Page({ params }: PageProps) {
                   href="/autor"
                   className="text-xs font-bold text-secondary hover:text-secondary-hover underline flex items-center gap-1 justify-center md:justify-start"
                 >
-                  Conhecer nossa equipe editorial <span>→</span>
+                  Conhecer o autor <span>→</span>
                 </Link>
               </div>
             </div>

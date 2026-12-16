@@ -157,9 +157,12 @@ export default function BlogHub({ initialArticles }: BlogHubProps) {
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1.5 text-slate-600">
-                    <div className="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[10px] text-primary select-none">
-                      FL
-                    </div>
+                    <img
+                      src="/alexandre-franco.svg"
+                      alt="Alexandre Franco"
+                      className="w-5 h-5 rounded-full object-cover select-none"
+                      loading="lazy"
+                    />
                     <span className="font-semibold text-[11px]">Alexandre Franco</span>
                   </div>
                   

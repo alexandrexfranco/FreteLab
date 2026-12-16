@@ -64,8 +64,8 @@ export default function Page() {
 
               <h3 className="text-lg font-bold text-slate-800 mt-6 mb-2">Revisão e Fontes</h3>
               <p className="text-slate-600 leading-relaxed">
-                Nossas calculadoras baseiam-se em resoluções ativas do Ministério da Infraestrutura, agências reguladoras (ANTT)
-                e órgãos federais. Realizamos revisões periódicas sempre que ocorrem alterações na tabela oficial de piso mínimo
+                As calculadoras baseiam-se em resoluções ativas do Ministério da Infraestrutura, agências reguladoras (ANTT)
+                e órgãos federais. Faço revisões periódicas sempre que ocorrem alterações na tabela oficial de piso mínimo
                 de frete ou flutuações estruturais nas alíquotas do ICMS interestadual.
               </p>
             </div>

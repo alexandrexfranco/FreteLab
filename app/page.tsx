@@ -157,7 +157,7 @@ export default function Home() {
             Guias completos e Conteúdos do Setor
           </h2>
           <p className="text-sm md:text-base text-slate-500">
-            Aprenda a gerir sua frota de transporte rodoviário com artigos e materiais escritos por especialistas.
+            Aprenda a gerir sua frota de transporte rodoviário com artigos e materiais escritos por Alexandre Franco, entusiasta em logística.
           </p>
         </header>
 
