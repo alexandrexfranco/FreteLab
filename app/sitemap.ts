@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/sobre",
     "/autor",
     "/metodologia",
+    "/valores-de-frete",
     "/politica-de-privacidade",
     "/termos-de-uso",
     "/blog",
