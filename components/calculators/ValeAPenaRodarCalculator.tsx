@@ -228,7 +228,7 @@ export default function ValeAPenaRodarCalculator() {
           </details>
         </div>
 
-        <div className="space-y-5">
+        <div className="flex flex-col gap-5">
           <div className={`border-2 rounded-2xl p-6 ${semaforo.cls}`} role="status" aria-live="polite">
             <div className="flex items-center gap-3 mb-2">
               <span className={`w-4 h-4 rounded-full ${semaforo.badge}`} aria-hidden="true" />
@@ -255,7 +255,7 @@ export default function ValeAPenaRodarCalculator() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className={`grid grid-cols-1 gap-4 flex-1 ${r.route && r.conabTotal !== null ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             <div className="bg-white border border-slate-200 rounded-xl p-4">
               <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Piso mínimo ANTT
@@ -297,30 +297,32 @@ export default function ValeAPenaRodarCalculator() {
               </div>
             )}
           </div>
+        </div>
+      </div>
 
-          <div className="bg-slate-900 text-white rounded-2xl p-6">
-            <h3 className="text-lg font-extrabold mb-1">💬 Contraproposta pronta para o WhatsApp</h3>
-            <p className="text-sm text-slate-300 mb-4">
-              Texto curto e técnico com os números da sua simulação. Valor proposto:{" "}
-              <strong className="text-white">{BRL(r.proposed)}</strong>
-            </p>
-            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed bg-slate-800 border border-slate-700 rounded-lg p-4">
+        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8">
+          <h3 className="text-lg font-extrabold mb-1">💬 Contraproposta pronta para o WhatsApp</h3>
+          <p className="text-sm text-slate-300 mb-4">
+            Texto curto e técnico com os números da sua simulação. Valor proposto:{" "}
+            <strong className="text-white">{BRL(r.proposed)}</strong>
+          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+            <pre className="lg:col-span-2 whitespace-pre-wrap font-sans text-sm leading-relaxed bg-slate-800 border border-slate-700 rounded-lg p-4">
               {counterText}
             </pre>
-            <div className="flex flex-col sm:flex-row gap-3 mt-4">
+            <div className="flex flex-col gap-3 justify-center">
               <button onClick={copy}
-                className="flex-1 bg-primary hover:bg-primary-hover text-white font-bold py-3 px-4 rounded-lg transition-colors cursor-pointer">
+                className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-3 px-4 rounded-lg transition-colors cursor-pointer">
                 {copied ? "✅ Copiado!" : "Copiar texto"}
               </button>
               <a href={`https://wa.me/?text=${encodeURIComponent(counterText)}`}
                 target="_blank" rel="noopener noreferrer"
-                className="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">
+                className="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">
                 Enviar pelo WhatsApp
               </a>
             </div>
           </div>
         </div>
-      </div>
     </div>
   );
 }
