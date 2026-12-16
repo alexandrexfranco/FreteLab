@@ -4,6 +4,7 @@ import Link from "next/link";
 import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 import { prisma } from "@/lib/prisma";
+import { sanitizeArticleHtml } from "@/lib/sanitizeArticleHtml";
 import "@/app/blog.css";
 
 interface PageProps {
@@ -150,7 +151,7 @@ export default async function Page({ params }: PageProps) {
             {/* Article Content — rendered from TipTap HTML */}
             <section
               className="article-body"
-              dangerouslySetInnerHTML={{ __html: article.content }}
+              dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content) }}
             />
 
             <AdSenseBanner slot="1000000017" minHeight={250} />

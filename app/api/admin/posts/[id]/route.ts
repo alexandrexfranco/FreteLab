@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { sanitizeArticleHtml } from "@/lib/sanitizeArticleHtml";
 
 // Helper to slugify category names
 function slugify(text: string) {
@@ -99,7 +100,7 @@ export async function PUT(
         title,
         slug: slug.trim().toLowerCase(),
         summary,
-        content,
+        content: sanitizeArticleHtml(content),
         coverImageUrl: coverImageUrl !== undefined ? (coverImageUrl || null) : undefined,
         published: !!published || !!publishedAt,
         categoryId: category.id,
