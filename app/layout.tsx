@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "Calculadoras gratuitas para caminhoneiros: tabela de frete ANTT 2026, hora parada, custo por km, cubagem e pedágio. Calcule em segundos, sem cadastro.",
   metadataBase: new URL("https://fretelab.com.br"),
   icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
