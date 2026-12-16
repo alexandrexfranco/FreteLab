@@ -46,7 +46,7 @@ export default function Page() {
                 aceitar uma carga.
               </p>
               <p className="text-slate-600 leading-relaxed">
-                Este artigo foi elaborado por mim entusiasta em logística. Fórmulas e dados regulatórios de fretes
+                Os artigos são elaborados por mim entusiasta em logística. Fórmulas e dados regulatórios de fretes
                 são verificados de acordo com as resoluções da ANTT e órgãos vigentes.
               </p>
 
