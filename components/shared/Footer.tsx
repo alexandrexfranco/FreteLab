@@ -14,6 +14,7 @@ const CALCULATORS = [
   { name: "Peso Cubado", path: "/ferramentas/calculadora-peso-cubado" },
   { name: "Custo por KM", path: "/ferramentas/calculadora-custo-operacional" },
   { name: "Tabela ANTT", path: "/ferramentas/calculadora-antt" },
+  { name: "Valores de Frete", path: "/valores-de-frete" },
   { name: "Simulador Frete", path: "/ferramentas/simulador-frete" },
   { name: "Conversor Peso/Vol", path: "/ferramentas/conversor-peso-volume" },
   { name: "Planejar Viagem", path: "/ferramentas/planejador-viagem" },

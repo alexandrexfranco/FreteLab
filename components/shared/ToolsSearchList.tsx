@@ -87,6 +87,15 @@ const TOOLS: ToolItem[] = [
     tags: ["antt", "piso", "minimo", "lei", "obrigatorio", "tabela", "resolução", "eixo", "eixos"],
   },
   {
+    name: "Valores de Frete por Rota",
+    desc: "Preços de frete praticados por rota (CONAB, atualizados todo mês) e o piso mínimo da ANTT.",
+    path: "/valores-de-frete",
+    icon: "📍",
+    popular: true,
+    category: "regula",
+    tags: ["valores de frete", "frete por rota", "conab", "preço do frete", "frete por tonelada", "rota", "piso antt", "tabela de frete"],
+  },
+  {
     name: "Hora Parada (Estadia)",
     desc: "Calcule a indenização de estadia devida por atrasos no pátio conforme a Lei 11.442.",
     path: "/ferramentas/calculadora-hora-parada",
