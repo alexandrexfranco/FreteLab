@@ -4,7 +4,7 @@ import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 export const metadata: Metadata = {
   title: "Quem Escreve: Alexandre Franco",
   description:
-    "Conheça Alexandre Franco, entusiasta em logística e autor do conteúdo do FreteLab. Fórmulas e dados verificados de acordo com as resoluções da ANTT.",
+    "Conheça Alexandre Franco, entusiasta em logística e autor do FreteLab. Curso Graduação em Logística na UniFatecie, Tecnólogo em Inteligência Artificial na GRAN e Técnico em Informática para Internet no IFSC.",
   alternates: {
     canonical: "/autor",
   },
@@ -53,13 +53,19 @@ export default function Page() {
             <div className="md:col-span-3 prose prose-slate">
               <h2 className="text-2xl font-bold text-slate-800 mb-4">Alexandre Franco</h2>
               <p className="text-slate-600 leading-relaxed">
-                Sou entusiasta em logística e escrevo o conteúdo do <strong>FreteLab</strong> pensando em quem vive
-                de frete: caminhoneiros autônomos e transportadoras que precisam fazer as contas certas antes de
-                aceitar uma carga.
+                Sou Alexandre Franco, entusiasta em logística, com trajetória construída entre tecnologia, transporte
+                e logística — mais de 7 anos de experiência em suporte de TI e vivência profunda no setor logístico,
+                em diversas frentes operacionais e administrativas.
               </p>
               <p className="text-slate-600 leading-relaxed">
-                Os artigos são elaborados por mim entusiasta em logística. Fórmulas e dados regulatórios de fretes
-                são verificados de acordo com as resoluções da ANTT e órgãos vigentes.
+                Minha formação une logística e tecnologia: curso a Graduação em Logística no Centro Universitário
+                UniFatecie, o Tecnólogo em Inteligência Artificial na GRAN e o Técnico em Informática para Internet
+                no IFSC.
+              </p>
+              <p className="text-slate-600 leading-relaxed">
+                É dessa combinação — operação real de transporte somada aos estudos — que nascem as calculadoras e os
+                artigos do FreteLab, para otimizar operações, reduzir desperdícios e criar soluções mais eficientes
+                para o setor.
               </p>
 
               <h3 className="text-lg font-bold text-slate-800 mt-6 mb-2">Revisão e Fontes</h3>
