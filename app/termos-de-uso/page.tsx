@@ -48,7 +48,7 @@ export default function Page() {
           <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">4. Dúvidas e Contato</h2>
           <p>
             Para esclarecer dúvidas sobre estes Termos de Uso ou enviar feedbacks, por favor, envie um e-mail para:{" "}
-            <a href="mailto:contato@fretelab.com.br" className="text-primary hover:underline">contato@fretelab.com.br</a>.
+            <a href="mailto:contatofretelab@gmail.com" className="text-primary hover:underline">contatofretelab@gmail.com</a>.
           </p>
         </div>
       </article>

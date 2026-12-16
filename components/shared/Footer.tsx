@@ -41,8 +41,8 @@ export default function Footer() {
             </div>
             <div>
               Contato:{" "}
-              <a href="mailto:contato@fretelab.com.br" className="text-slate-400 hover:text-white transition-colors">
-                contato@fretelab.com.br
+              <a href="mailto:contatofretelab@gmail.com" className="text-slate-400 hover:text-white transition-colors">
+                contatofretelab@gmail.com
               </a>
             </div>
             <div className="block pt-1">

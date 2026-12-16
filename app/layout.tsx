@@ -70,7 +70,7 @@ export default function RootLayout({
                   "@id": "https://fretelab.com.br/#organizacao",
                   name: "FreteLab",
                   url: "https://fretelab.com.br",
-                  email: "contato@fretelab.com.br",
+                  email: "contatofretelab@gmail.com",
                 },
                 {
                   "@type": "WebSite",
