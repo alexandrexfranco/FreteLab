@@ -15,6 +15,15 @@ interface ToolItem {
 
 const TOOLS: ToolItem[] = [
   {
+    name: "Vale a Pena Rodar? Semáforo do Frete",
+    desc: "Recebeu uma oferta? Veja se cobre o piso ANTT, seus custos e a média CONAB da rota, e gere a contraproposta para o WhatsApp.",
+    path: "/ferramentas/vale-a-pena-rodar",
+    icon: "🚦",
+    popular: true,
+    category: "financeiro",
+    tags: ["vale a pena", "negociacao", "contraproposta", "semaforo", "oferta", "viabilidade", "whatsapp", "aceitar frete"],
+  },
+  {
     name: "Frete de Retorno",
     desc: "Avalie se vale a pena aceitar o frete de volta ou voltar vazio, calculando o ponto de equilíbrio e o diesel.",
     path: "/ferramentas/calculadora-frete-retorno",

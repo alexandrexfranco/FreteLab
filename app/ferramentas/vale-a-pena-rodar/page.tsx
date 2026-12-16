@@ -1,0 +1,153 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
+import CalculatorLayout from "@/components/calculators/CalculatorLayout";
+import ValeAPenaRodarCalculator from "@/components/calculators/ValeAPenaRodarCalculator";
+import FAQAccordion from "@/components/shared/FAQAccordion";
+import AdSenseBanner from "@/components/ads/AdSenseBanner";
+
+export const metadata: Metadata = {
+  title: "Vale a Pena Rodar? Simulador de Viabilidade e Negociação de Frete",
+  description:
+    "Recebeu uma oferta de frete? Cruze o valor com o piso mínimo da ANTT 2026, seu custo real e a média CONAB da rota: semáforo do frete e contraproposta pronta para o WhatsApp.",
+  alternates: {
+    canonical: "/ferramentas/vale-a-pena-rodar",
+  },
+  openGraph: {
+    title: "Vale a Pena Rodar? Simulador de Viabilidade e Negociação de Frete",
+    description:
+      "Semáforo do frete: a oferta cobre o piso da ANTT e seus custos? Gere a contraproposta técnica pronta para enviar no WhatsApp.",
+    url: "https://fretelab.com.br/ferramentas/vale-a-pena-rodar",
+    type: "website",
+  },
+};
+
+export default function Page() {
+  const faqItems = [
+    {
+      question: "Como sei se uma oferta de frete vale a pena?",
+      answer:
+        "Compare a oferta com três referências: o piso mínimo legal da ANTT para a viagem, o seu custo operacional real (diesel, manutenção, pneus, pedágio e impostos) e, quando existir, a média praticada na rota. Se a oferta fica abaixo do piso, é ilegal e prejuízo certo; se cobre o piso mas não o custo, você roda sem formar caixa; acima do custo com margem, a operação é saudável.",
+    },
+    {
+      question: "O que significa cada cor do semáforo do frete?",
+      answer:
+        "Vermelho: oferta abaixo do piso mínimo da ANTT (Portaria SUROC nº 22/2026) — não aceite. Amarelo: cobre o piso, mas fica abaixo do custo referencial estimado ou a menos de 10% acima da maior referência (piso ou custo) — negocie. Verde: supera piso e custo com margem saudável — vale a pena rodar.",
+    },
+    {
+      question: "De onde vêm os dados do simulador?",
+      answer:
+        "O piso usa os coeficientes oficiais da Tabela A da ANTT (Anexo II da Resolução nº 5.867/2020, reajustados pela Portaria SUROC nº 22/2026, vigentes desde 30/09/2026). A média por rota vem do Boletim Logístico mensal da CONAB (preços de fretes agrícolas praticados, em R$/tonelada). O custo referencial é uma estimativa transparente a partir de premissas editáveis — diesel, consumo, manutenção por km e impostos — que você ajusta para a realidade do seu caminhão.",
+    },
+    {
+      question: "O custo referencial é uma tabela oficial?",
+      answer:
+        "Não. É uma estimativa calculada com as premissas declaradas na própria ferramenta (padrões: diesel a R$ 5,89/L, 2,5 km/L, R$ 1,20/km de manutenção/pneus/desgaste e 12% de impostos). Referências de custo como a planilha NTC/Decope existem e são úteis, mas o número que decide é o custo real da sua operação — por isso os parâmetros são ajustáveis.",
+    },
+    {
+      question: "Como uso a contraproposta gerada?",
+      answer:
+        "Depois de simular, copie o texto ou toque em \"Enviar pelo WhatsApp\". A mensagem é curta, educada e técnica: cita a oferta recebida, o piso da ANTT da viagem, seu custo referencial, a média CONAB da rota quando houver, e o valor proposto. Revise os números antes de enviar — a ferramenta é uma referência de negociação, não uma garantia de lucro.",
+    },
+  ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <SEOBreadcrumb
+        items={[
+          { name: "Ferramentas", item: "/ferramentas" },
+          { name: "Vale a Pena Rodar?", item: "/ferramentas/vale-a-pena-rodar" },
+        ]}
+      />
+      <CalculatorLayout
+        title="Vale a Pena Rodar? Simulador de Viabilidade e Negociação de Frete"
+        description="Digite a oferta que você recebeu e veja na hora, no semáforo do frete, se ela cobre o piso mínimo da ANTT, seus custos reais e a média da rota — com contraproposta pronta para o WhatsApp."
+        faqSection={<FAQAccordion items={faqItems} id="vale-a-pena-rodar" />}
+        seoContent={
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-slate-900">
+              A maior dor não é a tabela: é saber se o preço da praça paga a viagem
+            </h2>
+            <p>
+              Calcular o piso da ANTT é só o primeiro passo. O que decide se o caminhão volta com
+              dinheiro ou com prejuízo é cruzar a oferta do embarcador com o custo real da viagem —
+              diesel, manutenção, desgaste, pedágio e impostos — e com o que a praça está pagando
+              naquela rota. Este simulador faz esse cruzamento e classifica a proposta no{" "}
+              <strong>semáforo do frete</strong>:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>
+                <strong>🔴 Vermelho:</strong> oferta abaixo do piso mínimo legal da ANTT (Tabela A,
+                Portaria SUROC nº 22/2026). Alerta de ilegalidade e prejuízo imediato.
+              </li>
+              <li>
+                <strong>🟡 Amarelo:</strong> cobre a lei, mas fica abaixo do custo referencial ou
+                com margem apertada. O caminhão roda, mas não forma caixa para manutenção.
+              </li>
+              <li>
+                <strong>🟢 Verde:</strong> supera o custo com margem saudável e, havendo média
+                CONAB da rota, está alinhado com o preço praticado.
+              </li>
+            </ul>
+            <h3 className="text-xl font-bold text-slate-800">De onde vêm os números</h3>
+            <p>
+              O piso mínimo usa os mesmos coeficientes oficiais da nossa{" "}
+              <Link href="/ferramentas/calculadora-antt" className="text-primary font-semibold underline">
+                calculadora da tabela ANTT 2026
+              </Link>{" "}
+              (piso = distância × CCD + CC). A média praticada vem dos{" "}
+              <Link href="/valores-de-frete" className="text-primary font-semibold underline">
+                valores de frete por rota da CONAB
+              </Link>
+              , atualizados todo mês. O custo referencial é estimado com premissas declaradas e
+              editáveis — ajuste diesel, consumo, manutenção por km e impostos para o seu caminhão,
+              ou aprofunde na{" "}
+              <Link href="/ferramentas/calculadora-custo-operacional" className="text-primary font-semibold underline">
+                calculadora de custo por km
+              </Link>
+              .
+            </p>
+            <h3 className="text-xl font-bold text-slate-800">Negocie com argumento, não com achismo</h3>
+            <p>
+              Quase toda negociação de frete acontece no WhatsApp. Por isso o simulador gera uma{" "}
+              <strong>contraproposta pronta para copiar ou enviar</strong>, citando o piso legal, o
+              custo da viagem e a média da rota — argumento técnico, tom profissional. E lembre:
+              espera além de 5 horas na carga/descarga gera{" "}
+              <Link href="/ferramentas/calculadora-hora-parada" className="text-primary font-semibold underline">
+                hora parada
+              </Link>{" "}
+              paga por lei; pedágio é por conta do contratante (vale-pedágio). Para conferir o
+              resultado depois da viagem, use a{" "}
+              <Link href="/ferramentas/calculadora-lucro-frete" className="text-primary font-semibold underline">
+                calculadora de lucro do frete
+              </Link>
+              .
+            </p>
+            <p className="text-sm text-slate-500">
+              Aviso: esta ferramenta é uma referência de viabilidade e negociação. Os valores são
+              estimativas a partir das premissas informadas e das fontes citadas — não são garantia
+              de lucro nem substituem o cálculo do custo real da sua operação.
+            </p>
+          </div>
+        }
+      >
+        <ValeAPenaRodarCalculator />
+      </CalculatorLayout>
+      <AdSenseBanner slot="1000000022" minHeight={250} className="max-w-7xl mx-auto px-4" />
+    </>
+  );
+}

@@ -117,6 +117,10 @@ export default function Page() {
               <a href="/ferramentas/calculadora-hora-parada" className="text-primary font-semibold underline">
                 hora parada (estadia) que a Lei 11.442 garante
               </a>
+              . Recebeu uma oferta e quer saber se ela paga a viagem? Use o{" "}
+              <a href="/ferramentas/vale-a-pena-rodar" className="text-primary font-semibold underline">
+                simulador Vale a Pena Rodar? (semáforo do frete)
+              </a>
               . E para comparar o piso com o preço que o mercado paga, veja os{" "}
               <a href="/valores-de-frete" className="text-primary font-semibold underline">
                 valores de frete por rota (CONAB)

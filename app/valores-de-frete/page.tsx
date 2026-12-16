@@ -179,6 +179,10 @@ export default function Page() {
             <Link href="/ferramentas/calculadora-antt" className="text-primary font-semibold underline">
               calculadora da tabela ANTT
             </Link>
+            . E para cruzar uma oferta recebida com o piso, seus custos e a média da rota, use o{" "}
+            <Link href="/ferramentas/vale-a-pena-rodar" className="text-primary font-semibold underline">
+              simulador Vale a Pena Rodar? (semáforo do frete)
+            </Link>
             .
           </p>
 

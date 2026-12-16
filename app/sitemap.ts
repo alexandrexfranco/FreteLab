@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const calculators = [
+    "/ferramentas/vale-a-pena-rodar",
     "/ferramentas/calculadora-frete-retorno",
     "/ferramentas/simulador-lotacao-vs-fracionada",
     "/ferramentas/simulador-frota-propria-vs-terceirizada",

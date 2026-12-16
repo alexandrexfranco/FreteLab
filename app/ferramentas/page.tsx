@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 const FERRAMENTAS = [
+  { href: "/ferramentas/vale-a-pena-rodar", nome: "Vale a Pena Rodar? (Semáforo do Frete)", desc: "A oferta cobre o piso ANTT e seus custos? Semáforo do frete + contraproposta para WhatsApp." },
   { href: "/ferramentas/calculadora-hora-parada", nome: "Calculadora de Hora Parada", desc: "Valor da estadia após 5h de espera, pela Lei 11.442 (R$ 2,50/t·h em 2026)." },
   { href: "/valores-de-frete", nome: "Valores de Frete por Rota", desc: "Preço do frete por tonelada nas principais rotas (CONAB, mensal) e piso ANTT." },
   { href: "/ferramentas/calculadora-antt", nome: "Tabela de Frete ANTT 2026", desc: "Piso mínimo do frete por eixos, tipo de carga e distância (Portaria SUROC 22/2026)." },
