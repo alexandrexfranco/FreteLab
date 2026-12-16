@@ -33,16 +33,33 @@
   border: 1px solid #e2e8f0; margin: 1.5rem 0;
   box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
 }
+/* Tabela responsiva: no celular rola na horizontal em vez de espremer as colunas */
 .article-body table {
-  width: 100%; border-collapse: collapse; margin: 1.5rem 0;
+  width: 100%; max-width: 100%;
+  border-collapse: collapse; margin: 1.5rem 0;
   font-size: 0.9rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; overflow: hidden;
+  scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent;
 }
+.article-body table::-webkit-scrollbar { height: 6px; }
+.article-body table::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 .article-body th {
-  background: #f8fafc; color: #0f172a; font-weight: 700;
+  background: #f8fafc; color: #0f172a; font-weight: 700; white-space: nowrap;
   padding: 0.7rem 1rem; text-align: left; border: 1px solid #e2e8f0;
 }
 .article-body td { padding: 0.65rem 1rem; border: 1px solid #e2e8f0; color: #475569; vertical-align: top; }
 .article-body tr:nth-child(even) td { background: #f8fafc; }
+/* O editor coloca <p> dentro das células: sem margem extra */
+.article-body th p, .article-body td p { margin: 0; line-height: 1.45; }
+@media (max-width: 640px) {
+  .article-body table {
+    display: block; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    font-size: 0.85rem; margin: 1.25rem 0;
+  }
+  .article-body th { padding: 0.55rem 0.65rem; }
+  .article-body td { padding: 0.5rem 0.65rem; min-width: 6rem; }
+  /* Valores (R$ ...) não quebram no meio */
+  .article-body td:last-child, .article-body td:nth-last-child(2) { white-space: nowrap; }
+}
 
 /* Vídeo do YouTube incorporado (player responsivo 16:9) */
 .article-body .video-embed {
