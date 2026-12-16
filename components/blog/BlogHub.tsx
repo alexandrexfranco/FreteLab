@@ -160,7 +160,7 @@ export default function BlogHub({ initialArticles }: BlogHubProps) {
                     <div className="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center font-bold text-[10px] text-primary select-none">
                       FL
                     </div>
-                    <span className="font-semibold text-[11px]">{art.author?.name || "Equipe FreteLab"}</span>
+                    <span className="font-semibold text-[11px]">Alexandre Franco</span>
                   </div>
                   
                   <Link

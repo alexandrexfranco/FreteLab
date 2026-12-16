@@ -82,7 +82,10 @@ export default async function Page({ params }: PageProps) {
     "dateModified": article.updatedAt.toISOString(),
     "author": {
       "@type": "Person",
-      "name": article.author?.name || "Equipe FreteLab",
+      "name": "Alexandre Franco",
+      "jobTitle": "Entusiasta em Logística",
+      "image": "https://fretelab.com.br/alexandre-franco.svg",
+      "url": "https://fretelab.com.br/autor",
     },
     "publisher": {
       "@type": "Organization",
@@ -167,17 +170,19 @@ export default async function Page({ params }: PageProps) {
               </h3>
               
               <div className="flex flex-col md:flex-row items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-primary to-blue-500 flex items-center justify-center font-bold text-white text-xl shadow-md select-none shrink-0">
-                  FL
-                </div>
+                <img
+                  src="/alexandre-franco.svg"
+                  alt="Alexandre Franco"
+                  className="w-14 h-14 rounded-full object-cover shadow-md select-none shrink-0"
+                />
                 <div>
-                  <h4 className="font-bold text-white text-md">{article.author?.name || "Equipe FreteLab"}</h4>
-                  <span className="text-xs text-slate-400">Especialistas em Transporte</span>
+                  <h4 className="font-bold text-white text-md">Alexandre Franco</h4>
+                  <span className="text-xs text-slate-400">Entusiasta em Logística</span>
                 </div>
               </div>
 
               <p className="text-xs text-slate-300 leading-normal">
-                Este artigo foi elaborado por especialistas em logística e custos de frotas. Fórmulas e dados regulatórios de fretes são verificados de acordo com as resoluções da ANTT e órgãos vigentes.
+                Este artigo foi elaborado por mim entusiasta em logística. Fórmulas e dados regulatórios de fretes são verificados de acordo com as resoluções da ANTT e órgãos vigentes.
               </p>
 
               <div className="pt-2">
