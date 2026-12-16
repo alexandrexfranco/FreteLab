@@ -32,7 +32,16 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
         {/* FreteLab Profile */}
         <div className="md:col-span-1 space-y-4">
-          <span className="text-xl font-extrabold text-white tracking-tight">FreteLab</span>
+          <Link href="/" className="inline-block" aria-label="FreteLab — página inicial">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-fretelab.svg"
+              alt="FreteLab"
+              width={640}
+              height={144}
+              className="h-10 w-auto"
+            />
+          </Link>
           <p className="text-xs text-slate-500 leading-normal">
             A maior plataforma brasileira de calculadoras e simuladores logísticos 100% gratuitos para transportadores.
           </p>

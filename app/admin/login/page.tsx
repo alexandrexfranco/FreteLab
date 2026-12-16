@@ -43,10 +43,15 @@ export default function Page() {
     <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4">
       <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-6">
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-block">
-            <span className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center font-black text-white text-2xl tracking-tighter mx-auto shadow-md">
-              FL
-            </span>
+          <Link href="/" className="inline-block" aria-label="FreteLab — página inicial">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-fretelab.svg"
+              alt="FreteLab"
+              width={640}
+              height={144}
+              className="h-14 w-auto mx-auto"
+            />
           </Link>
           <h1 className="text-2xl font-bold text-white">Painel Administrativo</h1>
           <p className="text-xs text-slate-400">

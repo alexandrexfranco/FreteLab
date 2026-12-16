@@ -93,7 +93,7 @@ export default async function Page({ params }: PageProps) {
       "name": "FreteLab",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://fretelab.com.br/opengraph-image",
+        "url": "https://fretelab.com.br/logo-fretelab.svg",
       },
     },
   };

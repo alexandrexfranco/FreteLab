@@ -6,13 +6,15 @@ export default function Header() {
     <header className="sticky top-0 z-40 w-full bg-slate-900 text-white border-b border-slate-800 shadow-md no-print">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2 group focus:outline-none">
-          <span className="w-8 h-8 rounded-lg bg-secondary hover:bg-secondary-hover flex items-center justify-center font-black text-white text-lg tracking-tighter">
-            FL
-          </span>
-          <span className="font-extrabold text-lg tracking-tight group-hover:text-secondary transition-colors duration-150">
-            FreteLab
-          </span>
+        <Link href="/" className="flex items-center group focus:outline-none" aria-label="FreteLab — página inicial">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-fretelab.svg"
+            alt="FreteLab"
+            width={640}
+            height={144}
+            className="h-9 sm:h-10 w-auto"
+          />
         </Link>
 
         {/* Desktop Navigation Links */}
