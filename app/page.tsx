@@ -40,23 +40,23 @@ const BLOG_ARTICLES = [
   {
     title: "Como funciona a Tabela de Frete Mínimo da ANTT 2026?",
     desc: "Guia completo sobre a regulamentação do piso mínimo, fiscalização e cálculo de indenizações por frete abaixo do piso.",
-    author: "Equipe Editorial",
+    author: "Alexandre Franco",
     date: "31 de Maio, 2026",
-    path: "/autor",
+    path: "/blog/como-funciona-a-politica-de-piso-minimo-da-antt",
   },
   {
     title: "Custo por KM de caminhão: Saiba como calcular o seu de forma correta",
     desc: "Aprenda a mapear custos fixos e variáveis como depreciação, seguro e pneus para precificar melhor seus fretes.",
-    author: "Equipe Editorial",
+    author: "Alexandre Franco",
     date: "25 de Maio, 2026",
-    path: "/autor",
+    path: "/blog/como-calcular-o-custo-operacional-e-evitar-prejuizos-no-frete",
   },
   {
     title: "Passo a passo: Como calcular a cubagem de uma carga para o transporte rodoviário",
     desc: "Descubra como o fator de cubagem de 300 influencia o valor final cobrado pelas transportadoras de cargas leves.",
-    author: "Equipe Editorial",
+    author: "Alexandre Franco",
     date: "18 de Maio, 2026",
-    path: "/autor",
+    path: "/ferramentas/calculadora-cubagem",
   },
 ];
 
@@ -172,13 +172,13 @@ export default function Home() {
                   Artigo SEO
                 </span>
                 <h3 className="font-bold text-lg text-slate-900 leading-snug hover:text-primary transition-colors">
-                  {article.title}
+                  <Link href={article.path}>{article.title}</Link>
                 </h3>
                 <p className="text-xs text-slate-500 leading-relaxed">{article.desc}</p>
               </div>
               <div className="p-6 border-t border-slate-100 flex items-center justify-between text-xs">
                 <div>
-                  <Link href={article.path} className="font-semibold text-slate-700 hover:underline">
+                  <Link href="/autor" className="font-semibold text-slate-700 hover:underline">
                     {article.author}
                   </Link>
                   <span className="text-slate-500 block text-[10px]">{article.date}</span>
