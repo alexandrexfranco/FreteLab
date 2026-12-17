@@ -45,7 +45,9 @@ export default function ValeAPenaRodarCalculator() {
   const [specialExtraPct, setSpecialExtraPct] = useState<number>(30);
   const [axles, setAxles] = useState<number>(6);
   const [offer, setOffer] = useState<number>(7000);
-  const [toll, setToll] = useState<number>(0);
+  // Vale-pedágio da ida: por lei (Lei nº 10.209/2001) é do contratante, antecipado e
+  // fora do frete — campo apenas informativo, NÃO entra no custo nem no semáforo
+  const [valePedagio, setValePedagio] = useState<number>(0);
   const [routeIdx, setRouteIdx] = useState<number>(-1);
   const [weight, setWeight] = useState<number>(30);
   // Tabela ANTT: automática (pela forma de contratação) ou manual
@@ -57,7 +59,7 @@ export default function ValeAPenaRodarCalculator() {
   const [emptyReturn, setEmptyReturn] = useState<boolean>(false);
   const [returnDistance, setReturnDistance] = useState<number | null>(null); // null = mesma distância da ida
   const [emptyPct, setEmptyPct] = useState<number>(100); // % do retorno rodado vazio
-  const [returnToll, setReturnToll] = useState<number | null>(null); // null = mesmo pedágio da ida
+  const [returnToll, setReturnToll] = useState<number | null>(null); // null = mesmo valor do vale-pedágio informado
   // Parâmetros do custo referencial estimado (editáveis pelo usuário)
   const [dieselPrice, setDieselPrice] = useState<number>(5.89);
   const [consumption, setConsumption] = useState<number>(2.5);
@@ -107,7 +109,9 @@ export default function ValeAPenaRodarCalculator() {
 
     // Custo referencial: km totais (ida + retorno vazio) diluídos no frete de ida
     const totalKm = distance + emptyKm;
-    const tollTotal = toll + (emptyReturn ? (returnToll ?? toll) * (emptyKm > 0 ? 1 : 0) : 0);
+    // Pedágio da ida carregada é do contratante (vale-pedágio, Lei nº 10.209/2001):
+    // fora do custo. Só o pedágio do retorno vazio é custo do transportador.
+    const returnTollCost = emptyReturn && emptyKm > 0 ? (returnToll ?? valePedagio) : 0;
     const taxRate = Math.min(Math.max(taxPct, 0), 90) / 100;
     const costFor = (km: number, tollValue: number) => {
       const diesel = consumption > 0 ? (km / consumption) * dieselPrice : 0;
@@ -119,8 +123,8 @@ export default function ValeAPenaRodarCalculator() {
         total: taxRate < 1 ? base / (1 - taxRate) : base,
       };
     };
-    const cost = costFor(totalKm, tollTotal);
-    const costNoReturn = costFor(distance, toll);
+    const cost = costFor(totalKm, returnTollCost);
+    const costNoReturn = costFor(distance, 0);
     const refCost = cost.total;
 
     const route = routeIdx >= 0 ? CONAB_FRETES.rotas[routeIdx] : null;
@@ -146,7 +150,7 @@ export default function ValeAPenaRodarCalculator() {
       retDist,
       emptyKm,
       totalKm,
-      tollTotal,
+      returnTollCost,
       diesel: cost.diesel,
       maint: cost.maint,
       refCost,
@@ -160,7 +164,7 @@ export default function ValeAPenaRodarCalculator() {
     };
   }, [
     officialCargo, table, effectiveAxles, isSpecial, specialExtraPct, distance,
-    emptyReturn, returnDistance, emptyPct, returnToll, toll, dieselPrice,
+    emptyReturn, returnDistance, emptyPct, returnToll, valePedagio, dieselPrice,
     consumption, maintPerKm, taxPct, routeIdx, weight, offer,
   ]);
 
@@ -194,7 +198,7 @@ export default function ValeAPenaRodarCalculator() {
       titulo: "Cobre a lei, mas aperta a margem",
       texto:
         offer < r.refCost
-          ? `A oferta paga ${isSpecial ? "a referência da carga especial" : "o piso da ANTT"}, mas fica ${BRL(r.refCost - offer)} abaixo do seu custo referencial estimado (diesel, manutenção, pedágio e impostos${emptyReturn && r.emptyKm > 0 ? ", incluindo o retorno vazio" : ""}). Você roda, mas "troca figurinha" e não forma caixa para manutenção.`
+          ? `A oferta paga ${isSpecial ? "a referência da carga especial" : "o piso da ANTT"}, mas fica ${BRL(r.refCost - offer)} abaixo do seu custo referencial estimado (diesel, manutenção e impostos${emptyReturn && r.emptyKm > 0 ? ", incluindo o retorno vazio e o pedágio dele" : ""}). Você roda, mas "troca figurinha" e não forma caixa para manutenção.`
           : `A oferta cobre ${isSpecial ? "a referência" : "o piso"} e o custo estimado, mas está colada no mínimo — menos de 10% acima da maior referência. Qualquer imprevisto na estrada come o resultado. Negocie um pouco mais.`,
       cls: "bg-amber-50 border-amber-300 text-amber-900",
       badge: "bg-amber-500",
@@ -233,7 +237,7 @@ export default function ValeAPenaRodarCalculator() {
       );
     }
     lines.push(
-      `Meu custo referencial da viagem (diesel, manutenção, pedágio e impostos${emptyReturn && r.emptyKm > 0 ? ", já com o retorno vazio" : ""}) fica em torno de ${BRL(r.refCost)}.`
+      `Meu custo referencial da viagem (diesel, manutenção e impostos${emptyReturn && r.emptyKm > 0 ? ", já com o retorno vazio e o pedágio dele" : ""}) fica em torno de ${BRL(r.refCost)}.`
     );
     if (r.route && r.conabTotal) {
       lines.push(
@@ -241,10 +245,10 @@ export default function ValeAPenaRodarCalculator() {
       );
     }
     lines.push(
-      `Consigo rodar por ${BRL(r.proposed)}, com nota e compromisso de prazo. Fica bom para você?`
+      `Consigo rodar por ${BRL(r.proposed)} de frete${valePedagio > 0 ? `, mais o vale-pedágio de ${BRL(valePedagio)}` : ", mais o vale-pedágio da ida"}, antecipado até o embarque e separado do frete, como prevê a Lei nº 10.209/2001. Com nota e compromisso de prazo. Fica bom para você?`
     );
     return lines.join("\n\n");
-  }, [distance, cargoName, effectiveAxles, offer, isSpecial, officialCargo, table, r, specialExtraPct, emptyReturn, weight]);
+  }, [distance, cargoName, effectiveAxles, offer, isSpecial, officialCargo, table, r, specialExtraPct, emptyReturn, weight, valePedagio]);
 
   const copy = async () => {
     try {
@@ -447,10 +451,15 @@ export default function ValeAPenaRodarCalculator() {
                     Pedágio do retorno (R$)
                   </label>
                   <input id="vpr-return-toll" type="number" min="0" step="10"
-                    value={returnToll ?? toll}
+                    value={returnToll ?? valePedagio}
                     onChange={(e) => setReturnToll(Number(e.target.value))}
                     className={inputCls} />
-                  <p className={hintCls}>Padrão: mesmo pedágio da ida.</p>
+                  <p className={hintCls}>
+                    Esse sim é custo seu: o vale-pedágio cobre o trajeto carregado contratado, não
+                    o retorno vazio. Padrão: mesmo valor do vale-pedágio informado abaixo — mas
+                    costuma sair mais barato, porque os eixos suspensos são isentos no retorno
+                    vazio (Lei nº 13.103/2015). Informe o valor real do seu retorno.
+                  </p>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Como entra na conta: o piso ganha a parcela oficial do retorno vazio
@@ -465,20 +474,29 @@ export default function ValeAPenaRodarCalculator() {
             )}
           </fieldset>
 
-          <div>
-            <label htmlFor="vpr-toll" className={labelCls}>
-              Pedágio estimado da ida (R$, opcional)
-            </label>
-            <input id="vpr-toll" type="number" min="0" step="10" value={toll}
-              onChange={(e) => setToll(Number(e.target.value))} className={inputCls} />
-            <p className={hintCls}>
-              Não sabe o pedágio? Use a{" "}
-              <Link href="/ferramentas/calculadora-pedagio" className="text-primary font-semibold underline">
-                calculadora de pedágio
-              </Link>
-              . Se o embarcador paga o vale-pedágio à parte, deixe zero. O pedágio não integra o
-              piso da ANTT — é custo à parte, por conta do contratante.
+          <div className="border border-emerald-200 bg-emerald-50 rounded-lg p-4">
+            <p className="text-sm text-emerald-900 leading-relaxed">
+              <strong>Pedágio da ida não entra na conta.</strong> Por lei (Lei nº 10.209/2001),
+              quem contrata antecipa o <strong>vale-pedágio</strong> até o embarque, separado do
+              frete — ele não integra o frete nem o piso da ANTT. Se a oferta &quot;inclui
+              pedágio&quot;, desconte mentalmente: o frete de verdade é menor.
             </p>
+            <div className="mt-3">
+              <label htmlFor="vpr-vale-pedagio" className={labelCls}>
+                Vale-pedágio que o contratante vai antecipar (R$, opcional)
+              </label>
+              <input id="vpr-vale-pedagio" type="number" min="0" step="10" value={valePedagio}
+                onChange={(e) => setValePedagio(Number(e.target.value))} className={inputCls} />
+              <p className={hintCls}>
+                Só para exibir separado no resultado e na contraproposta — não soma no custo nem
+                muda o semáforo. Não sabe o valor? Use a{" "}
+                <Link href="/ferramentas/calculadora-pedagio" className="text-primary font-semibold underline">
+                  calculadora de pedágio
+                </Link>
+                . Exceção: carga fracionada com vários embarcadores não tem antecipação
+                obrigatória do vale.
+              </p>
+            </div>
           </div>
           <div>
             <label htmlFor="vpr-route" className={labelCls}>
@@ -573,6 +591,14 @@ export default function ValeAPenaRodarCalculator() {
                 </span>
               </div>
             </div>
+            {valePedagio > 0 && (
+              <p className="text-sm mt-4 leading-relaxed">
+                🛣️ Separado do frete: <strong>vale-pedágio de {BRL(valePedagio)}</strong>{" "}
+                antecipado pelo contratante até o embarque (Lei nº 10.209/2001) — não entra no
+                custo, no piso nem no semáforo. Frete de {BRL(r.proposed)} + vale-pedágio de{" "}
+                {BRL(valePedagio)}.
+              </p>
+            )}
           </div>
 
           <div className={`grid grid-cols-1 gap-4 flex-1 ${r.route && r.conabTotal !== null ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
@@ -616,7 +642,8 @@ export default function ValeAPenaRodarCalculator() {
               </span>
               <span className="block text-[11px] text-slate-500 mt-2 leading-normal">
                 Diesel {BRL(r.diesel)} + manutenção/pneus {BRL(r.maint)}
-                {r.tollTotal > 0 ? ` + pedágio ${BRL(r.tollTotal)}` : ""} + impostos de {taxPct}%
+                {r.returnTollCost > 0 ? ` + pedágio do retorno vazio ${BRL(r.returnTollCost)}` : ""} + impostos de {taxPct}%
+                {" "}(pedágio da ida fora: é vale-pedágio do contratante)
                 {emptyReturn && r.emptyKm > 0
                   ? `, sobre ${KM(r.totalKm)} rodados (ida + retorno vazio). Sem retorno vazio: ${BRL(r.refCostNoReturn)}.`
                   : "."}
@@ -675,9 +702,10 @@ export default function ValeAPenaRodarCalculator() {
             <strong className="text-slate-900">🧮 Custo referencial — estimativa do seu caminhão</strong>
             <p className="text-slate-600 mt-1">
               Calculado com premissas declaradas e editáveis (diesel, consumo, manutenção/pneus
-              por km, pedágio e impostos), porque <strong>cada caminhão tem custo próprio</strong>.
+              por km e impostos), porque <strong>cada caminhão tem custo próprio</strong>.
               É uma estimativa transparente, não tabela oficial — ajuste os parâmetros para a sua
-              realidade. Com retorno vazio, os km do retorno entram no custo e são diluídos no
+              realidade. O pedágio da ida carregada não entra (é vale-pedágio do contratante);
+              com retorno vazio, os km e o pedágio do retorno entram no custo e são diluídos no
               frete de ida.
             </p>
           </div>
@@ -687,6 +715,19 @@ export default function ValeAPenaRodarCalculator() {
               É o número que você recebeu e quer testar. O semáforo cruza a oferta com as três
               referências acima: abaixo do piso é ilegal/prejuízo; entre o piso e o custo, roda sem
               formar caixa; acima do custo com margem, a operação é saudável.
+            </p>
+          </div>
+          <div className="border border-emerald-200 bg-emerald-50 rounded-xl p-4 md:col-span-2">
+            <strong className="text-slate-900">🛣️ Vale-pedágio — por conta do contratante (lei)</strong>
+            <p className="text-slate-600 mt-1">
+              Desde 2001, a Lei nº 10.209/2001 manda o embarcador/contratante{" "}
+              <strong>antecipar o pedágio da ida carregada até o embarque</strong>, por vale-pedágio
+              (regulamentado pela Resolução ANTT nº 6.024/2023, nunca em espécie). O vale{" "}
+              <strong>não integra o frete</strong> — por isso ele não entra no custo, no piso nem
+              no semáforo desta ferramenta; se a oferta &quot;inclui pedágio&quot;, o frete real é
+              a oferta menos o pedágio. O que continua sendo custo do transportador é o pedágio do{" "}
+              <strong>retorno vazio</strong>, que o vale não cobre (com eixos suspensos isentos,
+              Lei nº 13.103/2015).
             </p>
           </div>
         </div>

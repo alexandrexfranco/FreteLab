@@ -27,7 +27,7 @@ export default function Page() {
     {
       question: "Como sei se uma oferta de frete vale a pena?",
       answer:
-        "Compare a oferta com três referências: o piso mínimo legal da ANTT para a viagem, o seu custo operacional real (diesel, manutenção, pneus, pedágio e impostos) e, quando existir, a média praticada na rota. Se a oferta fica abaixo do piso, é ilegal e prejuízo certo; se cobre o piso mas não o custo, você roda sem formar caixa; acima do custo com margem, a operação é saudável.",
+        "Compare a oferta com três referências: o piso mínimo legal da ANTT para a viagem, o seu custo operacional real (diesel, manutenção, pneus e impostos — o pedágio da ida é vale-pedágio do contratante, fora do frete) e, quando existir, a média praticada na rota. Se a oferta fica abaixo do piso, é ilegal e prejuízo certo; se cobre o piso mas não o custo, você roda sem formar caixa; acima do custo com margem, a operação é saudável.",
     },
     {
       question: "O que significa cada cor do semáforo do frete?",
@@ -37,7 +37,12 @@ export default function Page() {
     {
       question: "De onde vêm os dados do simulador?",
       answer:
-        "O piso usa os coeficientes oficiais das Tabelas A, B, C e D da ANTT (Anexo II da Resolução nº 5.867/2020, reajustados pela Portaria SUROC nº 22/2026, vigentes desde 30/09/2026) — é o mínimo legal da viagem. A média por rota vem do Boletim Logístico mensal da CONAB (preços de fretes agrícolas praticados, em R$/tonelada) e serve de referência de mercado. O custo referencial é uma estimativa transparente a partir de premissas editáveis — diesel, consumo, manutenção por km e impostos — que você ajusta para a realidade do seu caminhão. A oferta é o valor proposto pelo embarcador, testado contra essas três referências.",
+        "O piso usa os coeficientes oficiais das Tabelas A, B, C e D da ANTT (Anexo II da Resolução nº 5.867/2020, reajustados pela Portaria SUROC nº 22/2026, vigentes desde 30/09/2026) — é o mínimo legal da viagem. A média por rota vem do Boletim Logístico mensal da CONAB (preços de fretes agrícolas praticados, em R$/tonelada) e serve de referência de mercado. O custo referencial é uma estimativa transparente a partir de premissas editáveis — diesel, consumo, manutenção por km e impostos — que você ajusta para a realidade do seu caminhão. A oferta é o valor proposto pelo embarcador, testado contra essas três referências. E o pedágio da ida fica fora da conta: por lei (Lei nº 10.209/2001), é vale-pedágio antecipado pelo contratante, separado do frete.",
+    },
+    {
+      question: "Quem paga o pedágio da ida?",
+      answer:
+        "Quem contrata. Desde 2001, a Lei nº 10.209/2001 determina que o embarcador/contratante antecipa o vale-pedágio até o embarque, separado do frete — o vale não integra o frete nem o piso da ANTT (regulamentação: Resolução ANTT nº 6.024/2023). Por isso o simulador não soma o pedágio da ida ao seu custo: se a oferta 'inclui pedágio', o frete de verdade é a oferta menos o pedágio. O pedágio que continua sendo custo do transportador é o do retorno vazio, que o vale não cobre — e nele os eixos suspensos são isentos (Lei nº 13.103/2015). Exceção: carga fracionada com vários embarcadores não tem antecipação obrigatória do vale.",
     },
     {
       question: "O custo referencial é uma tabela oficial?",
@@ -52,7 +57,7 @@ export default function Page() {
     {
       question: "Como o retorno vazio entra no cálculo?",
       answer:
-        "Ative a opção de retorno vazio, informe a distância de retorno (padrão: a mesma da ida) e o trecho rodado vazio. O piso ganha a parcela oficial de 0,92 × CCD × km vazios (Resolução ANTT nº 5.867/2020, art. 5º, §6º) e o custo referencial passa a considerar os km totais (ida + retorno), diluídos no frete de ida. O pagamento do retorno vazio é obrigatório no transporte de contêineres e em frotas específicas/dedicadas (art. 3º, §4º); nos demais casos é custo real do transportador e argumento de negociação.",
+        "Ative a opção de retorno vazio, informe a distância de retorno (padrão: a mesma da ida) e o trecho rodado vazio. O piso ganha a parcela oficial de 0,92 × CCD × km vazios (Resolução ANTT nº 5.867/2020, art. 5º, §6º) e o custo referencial passa a considerar os km totais (ida + retorno), diluídos no frete de ida. O pagamento do retorno vazio é obrigatório no transporte de contêineres e em frotas específicas/dedicadas (art. 3º, §4º); nos demais casos é custo real do transportador e argumento de negociação. O pedágio do retorno vazio também é custo do transportador (o vale-pedágio cobre o trajeto carregado contratado), com eixos suspensos isentos no retorno vazio (Lei nº 13.103/2015).",
     },
     {
       question: "Carga especial (indivisível/excedente) tem tabela na ANTT?",
@@ -62,7 +67,7 @@ export default function Page() {
     {
       question: "Como uso a contraproposta gerada?",
       answer:
-        "Depois de simular, copie o texto ou toque em \"Enviar pelo WhatsApp\". A mensagem é curta, educada e técnica: cita a oferta recebida, o piso da ANTT da viagem, seu custo referencial, a média CONAB da rota quando houver, e o valor proposto. Revise os números antes de enviar — a ferramenta é uma referência de negociação, não uma garantia de lucro.",
+        "Depois de simular, copie o texto ou toque em \"Enviar pelo WhatsApp\". A mensagem é curta, educada e técnica: cita a oferta recebida, o piso da ANTT da viagem, seu custo referencial, a média CONAB da rota quando houver, o valor proposto e o vale-pedágio antecipado pelo contratante, separado do frete (Lei nº 10.209/2001). Revise os números antes de enviar — a ferramenta é uma referência de negociação, não uma garantia de lucro.",
     },
   ];
 
@@ -100,7 +105,7 @@ export default function Page() {
             <p>
               Calcular o piso da ANTT é só o primeiro passo. O que decide se o caminhão volta com
               dinheiro ou com prejuízo é cruzar a oferta do embarcador com o custo real da viagem —
-              diesel, manutenção, desgaste, pedágio e impostos — e com o que a praça está pagando
+              diesel, manutenção, desgaste e impostos (o pedágio da ida é vale-pedágio do contratante) — e com o que a praça está pagando
               naquela rota. Este simulador faz esse cruzamento e classifica a proposta no{" "}
               <strong>semáforo do frete</strong>:
             </p>
@@ -145,7 +150,9 @@ export default function Page() {
               <Link href="/ferramentas/calculadora-hora-parada" className="text-primary font-semibold underline">
                 hora parada
               </Link>{" "}
-              paga por lei; pedágio é por conta do contratante (vale-pedágio). Para conferir o
+              paga por lei; e o pedágio da ida é por conta do contratante, antecipado como
+              vale-pedágio até o embarque e separado do frete (Lei nº 10.209/2001) — se a oferta
+              &quot;inclui pedágio&quot;, desconte: o frete real é menor. Para conferir o
               resultado depois da viagem, use a{" "}
               <Link href="/ferramentas/calculadora-lucro-frete" className="text-primary font-semibold underline">
                 calculadora de lucro do frete

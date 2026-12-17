@@ -14,15 +14,16 @@ export default function FreteCalculator() {
   const [profit, setProfit] = useState<number>(0);
 
   useEffect(() => {
-    const runningCost = distance * costPerKm;
-    const cost = runningCost + toll;
+    // Pedágio da ida carregada é do contratante (vale-pedágio, Lei nº 10.209/2001),
+    // separado do frete: não entra no custo nem recebe margem
+    const cost = distance * costPerKm;
     const price = cost / (1 - margin / 100);
     const gain = price - cost;
 
     setTotalCost(cost);
     setSuggestedPrice(price);
     setProfit(gain);
-  }, [distance, costPerKm, toll, margin]);
+  }, [distance, costPerKm, margin]);
 
   return (
     <>
@@ -67,7 +68,7 @@ export default function FreteCalculator() {
 
           <div>
             <label htmlFor="toll" className="block text-sm font-semibold text-slate-700 mb-2">
-              Pedágio Total (R$)
+              Vale-pedágio da ida (R$, antecipado pelo contratante)
             </label>
             <input
               id="toll"
@@ -78,6 +79,11 @@ export default function FreteCalculator() {
               onChange={(e) => setToll(Number(e.target.value))}
               className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-800 bg-white"
             />
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              Por lei (Lei nº 10.209/2001), quem contrata antecipa o vale-pedágio até o embarque,
+              separado do frete — por isso ele não entra no custo nem na margem. Informe só para
+              exibir o total a receber (frete + vale).
+            </p>
           </div>
 
           <div>
@@ -130,6 +136,20 @@ export default function FreteCalculator() {
                 R$ {profit.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </div>
+
+            {toll > 0 && (
+              <div>
+                <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider block mb-1">
+                  Total a receber (frete + vale-pedágio)
+                </span>
+                <div className="text-xl font-bold text-white">
+                  R$ {(suggestedPrice + toll).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </div>
+                <span className="text-xs text-slate-400">
+                  Frete de R$ {suggestedPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} + vale-pedágio de R$ {toll.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} antecipado pelo contratante (Lei nº 10.209/2001)
+                </span>
+              </div>
+            )}
           </div>
 
           <button
@@ -154,7 +174,7 @@ export default function FreteCalculator() {
             value: `R$ ${costPerKm.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}/km`,
           },
           {
-            label: "Pedágio Total Estimado",
+            label: "Vale-pedágio da ida (antecipado pelo contratante, fora do frete)",
             value: `R$ ${toll.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
           },
           { label: "Margem de Lucro Líquida Desejada", value: `${margin}%` },
@@ -165,11 +185,11 @@ export default function FreteCalculator() {
             value: `R$ ${(distance * costPerKm).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
           },
           {
-            label: "Custo de Pedágios na Rota",
+            label: "Vale-pedágio a receber separado do frete (Lei nº 10.209/2001)",
             value: `R$ ${toll.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
           },
           {
-            label: "CUSTO OPERACIONAL TOTAL DA VIAGEM",
+            label: "CUSTO OPERACIONAL TOTAL DA VIAGEM (SEM PEDÁGIO DA IDA)",
             value: `R$ ${totalCost.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
             isBold: true,
           },

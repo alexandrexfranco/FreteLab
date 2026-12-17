@@ -25,7 +25,7 @@ export default function Page() {
     {
       question: "Como calcular frete rodoviário de cargas?",
       answer:
-        "Para calcular o frete rodoviário, multiplique a distância total da rota pelo custo operacional por quilômetro rodado do veículo. Adicione despesas acessórias como pedágios, ajudantes e impostos. Por fim, adicione a margem de lucro desejada sobre a soma total.",
+        "Para calcular o frete rodoviário, multiplique a distância total da rota pelo custo operacional por quilômetro rodado do veículo. Adicione despesas acessórias como ajudantes e impostos e, por fim, a margem de lucro desejada sobre a soma. O pedágio da ida não entra: por lei (Lei nº 10.209/2001), quem contrata antecipa o vale-pedágio até o embarque, separado do frete.",
     },
     {
       question: "Qual o custo médio por quilômetro de um caminhão truck?",
@@ -35,7 +35,7 @@ export default function Page() {
     {
       question: "Como funciona a calculadora de frete do FreteLab?",
       answer:
-        "Nossa calculadora automatiza essa fórmula. Ela soma os custos de distância rodada e pedágio e aplica a porcentagem de margem de lucro sobre o total final para fornecer um preço de frete de venda ideal.",
+        "Nossa calculadora automatiza essa fórmula. Ela soma o custo da distância rodada, aplica a porcentagem de margem de lucro e mostra o vale-pedágio separado — antecipado pelo contratante (Lei nº 10.209/2001), fora do frete e sem margem sobre ele.",
     },
   ];
 
@@ -49,7 +49,7 @@ export default function Page() {
       />
       <CalculatorLayout
         title="Calculadora de Frete: Calcular Frete de Caminhão"
-        description="Calcule o preço de venda de frete sugerido com base nos seus custos reais de combustível, manutenção, pedágio e margem de lucro operacional desejada."
+        description="Calcule o preço de venda de frete sugerido com base nos seus custos reais de combustível, manutenção e margem de lucro desejada — o pedágio da ida é vale-pedágio do contratante, separado do frete."
         faqSection={<FAQAccordion items={faqItems} id="frete" />}
         seoContent={
           <div className="space-y-6">
@@ -65,14 +65,14 @@ export default function Page() {
                 <strong>Custo de Deslocamento:</strong> Distância da rota (km) multiplicada pelo custo operacional do veículo (R$/km).
               </li>
               <li>
-                <strong>Despesas Acessórias:</strong> Pedágio (que por lei deve ser pago pelo embarcador) e outras taxas.
+                <strong>Vale-pedágio:</strong> o pedágio da ida é antecipado pelo contratante até o embarque e não integra o frete (Lei nº 10.209/2001) — por isso fica fora da fórmula, exibido à parte.
               </li>
               <li>
                 <strong>Margem de Lucro:</strong> Porcentagem adicionada sobre o custo total para gerar o lucro líquido da viagem.
               </li>
             </ul>
             <div className="bg-slate-100 p-4 rounded-xl font-mono text-xs text-slate-800">
-              Valor do Frete = (Distância × Custo por KM + Pedágios) ÷ (1 - Margem de Lucro / 100)
+              Valor do Frete = (Distância × Custo por KM) ÷ (1 - Margem de Lucro / 100)  ·  vale-pedágio à parte, antecipado pelo contratante
             </div>
             <p>
               Use esta calculadora diariamente para garantir que suas viagens cubram as depreciações do seu caminhão e tragam
