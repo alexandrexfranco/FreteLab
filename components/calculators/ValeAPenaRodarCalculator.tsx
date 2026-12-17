@@ -2,26 +2,62 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ANTT_COEFFICIENTS, type AnttCargoType } from "@/lib/anttCoefficients";
+import {
+  ANTT_CARGO_TYPES,
+  ANTT_TABLE_INFO,
+  availableAxles,
+  getAnttCoefficient,
+  type AnttOfficialCargoType,
+  type AnttTableId,
+} from "@/lib/anttCoefficients";
 import { CONAB_FRETES } from "@/lib/conabFretes";
 
 const BRL = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const PCT = (v: number) =>
   `${v >= 0 ? "+" : ""}${v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
+const KM = (v: number) => `${v.toLocaleString("pt-BR", { maximumFractionDigits: 0 })} km`;
 
 const inputCls =
   "w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-800 bg-white";
 const labelCls = "block text-sm font-semibold text-slate-700 mb-2";
+const hintCls = "text-xs text-slate-500 mt-1 leading-relaxed";
+
+type CargoSelection = AnttOfficialCargoType | "special";
+type TableMode = "auto" | "manual";
+type Contracting = "full" | "traction";
+
+const AXLE_LABELS: Record<number, string> = {
+  2: "2 eixos",
+  3: "3 eixos (truck)",
+  4: "4 eixos",
+  5: "5 eixos (carreta)",
+  6: "6 eixos (carreta LS)",
+  7: "7 eixos (bitrem)",
+  9: "9 eixos (rodotrem)",
+};
 
 export default function ValeAPenaRodarCalculator() {
   const [distance, setDistance] = useState<number>(1000);
-  const [cargoType, setCargoType] = useState<AnttCargoType>("general");
+  const [cargoType, setCargoType] = useState<CargoSelection>("general");
+  // Carga especial: a ANTT não tem tipo oficial; estimativa sobre um tipo oficial + adicional
+  const [specialBase, setSpecialBase] = useState<AnttOfficialCargoType>("general");
+  const [specialExtraPct, setSpecialExtraPct] = useState<number>(30);
   const [axles, setAxles] = useState<number>(6);
   const [offer, setOffer] = useState<number>(7000);
   const [toll, setToll] = useState<number>(0);
   const [routeIdx, setRouteIdx] = useState<number>(-1);
   const [weight, setWeight] = useState<number>(30);
+  // Tabela ANTT: automática (pela forma de contratação) ou manual
+  const [tableMode, setTableMode] = useState<TableMode>("auto");
+  const [contracting, setContracting] = useState<Contracting>("full");
+  const [highPerformance, setHighPerformance] = useState<boolean>(false);
+  const [manualTable, setManualTable] = useState<AnttTableId>("A");
+  // Retorno vazio
+  const [emptyReturn, setEmptyReturn] = useState<boolean>(false);
+  const [returnDistance, setReturnDistance] = useState<number | null>(null); // null = mesma distância da ida
+  const [emptyPct, setEmptyPct] = useState<number>(100); // % do retorno rodado vazio
+  const [returnToll, setReturnToll] = useState<number | null>(null); // null = mesmo pedágio da ida
   // Parâmetros do custo referencial estimado (editáveis pelo usuário)
   const [dieselPrice, setDieselPrice] = useState<number>(5.89);
   const [consumption, setConsumption] = useState<number>(2.5);
@@ -29,19 +65,70 @@ export default function ValeAPenaRodarCalculator() {
   const [taxPct, setTaxPct] = useState<number>(12);
   const [copied, setCopied] = useState(false);
 
+  const isSpecial = cargoType === "special";
+  const officialCargo: AnttOfficialCargoType = isSpecial ? specialBase : cargoType;
+  const cargoName = isSpecial
+    ? "Carga especial (indivisível/excedente)"
+    : ANTT_CARGO_TYPES[officialCargo].name;
+
+  const table: AnttTableId =
+    tableMode === "manual"
+      ? manualTable
+      : highPerformance
+        ? contracting === "traction"
+          ? "D"
+          : "C"
+        : contracting === "traction"
+          ? "B"
+          : "A";
+
+  const axleOptions = availableAxles(officialCargo, table);
+  const effectiveAxles = axleOptions.includes(axles)
+    ? axles
+    : (axleOptions.reduce((best, a) =>
+        Math.abs(a - axles) < Math.abs(best - axles) ? a : best
+      ) ?? axles);
+  const axlesAdjusted = effectiveAxles !== axles;
+
   const r = useMemo(() => {
-    const coef = ANTT_COEFFICIENTS[cargoType].byAxles[axles];
-    const floor = distance * coef.ccd + coef.cc;
-    const diesel = consumption > 0 ? (distance / consumption) * dieselPrice : 0;
-    const maint = distance * maintPerKm;
-    const baseCost = diesel + maint + toll;
-    // Impostos incidem sobre o valor do frete: custo total = base / (1 - alíquota)
+    const coef = getAnttCoefficient(officialCargo, table, effectiveAxles)!;
+    const extraRate = isSpecial ? Math.max(specialExtraPct, 0) / 100 : 0;
+
+    // Piso ANTT da ida (oficial) e, na carga especial, referência estimada com adicional
+    const floorOutboundOfficial = distance * coef.ccd + coef.cc;
+    const floorOutbound = floorOutboundOfficial * (1 + extraRate);
+
+    // Retorno vazio: regra oficial 0,92 × km vazios × CCD (Res. 5.867/2020)
+    const retDist = returnDistance ?? distance;
+    const emptyKm = emptyReturn ? retDist * (Math.min(Math.max(emptyPct, 0), 100) / 100) : 0;
+    const floorReturnOfficial = 0.92 * emptyKm * coef.ccd;
+    const floorReturn = floorReturnOfficial * (1 + extraRate);
+    const floor = floorOutbound + floorReturn;
+
+    // Custo referencial: km totais (ida + retorno vazio) diluídos no frete de ida
+    const totalKm = distance + emptyKm;
+    const tollTotal = toll + (emptyReturn ? (returnToll ?? toll) * (emptyKm > 0 ? 1 : 0) : 0);
     const taxRate = Math.min(Math.max(taxPct, 0), 90) / 100;
-    const refCost = taxRate < 1 ? baseCost / (1 - taxRate) : baseCost;
+    const costFor = (km: number, tollValue: number) => {
+      const diesel = consumption > 0 ? (km / consumption) * dieselPrice : 0;
+      const maint = km * maintPerKm;
+      const base = diesel + maint + tollValue;
+      return {
+        diesel,
+        maint,
+        total: taxRate < 1 ? base / (1 - taxRate) : base,
+      };
+    };
+    const cost = costFor(totalKm, tollTotal);
+    const costNoReturn = costFor(distance, toll);
+    const refCost = cost.total;
+
     const route = routeIdx >= 0 ? CONAB_FRETES.rotas[routeIdx] : null;
     const conabTotal = route ? route.valorTonelada * weight : null;
-    // Saudável = pelo menos 10% acima da maior referência (piso legal ou custo)
+    // Saudável = pelo menos 10% acima da maior referência (piso ou custo)
     const minToRun = Math.max(floor, refCost) * 1.1;
+    const minToRunNoReturn =
+      Math.max(floorOutbound, costNoReturn.total) * 1.1;
     const proposed = Math.ceil(Math.max(minToRun, conabTotal ?? 0) / 50) * 50;
 
     let level: "red" | "yellow" | "green";
@@ -49,14 +136,56 @@ export default function ValeAPenaRodarCalculator() {
     else if (offer < minToRun) level = "yellow";
     else level = "green";
 
-    return { coef, floor, diesel, maint, baseCost, refCost, route, conabTotal, minToRun, proposed, level };
-  }, [distance, cargoType, axles, offer, toll, routeIdx, weight, dieselPrice, consumption, maintPerKm, taxPct]);
+    return {
+      coef,
+      floorOutboundOfficial,
+      floorOutbound,
+      floorReturnOfficial,
+      floorReturn,
+      floor,
+      retDist,
+      emptyKm,
+      totalKm,
+      tollTotal,
+      diesel: cost.diesel,
+      maint: cost.maint,
+      refCost,
+      refCostNoReturn: costNoReturn.total,
+      route,
+      conabTotal,
+      minToRun,
+      minToRunNoReturn,
+      proposed,
+      level,
+    };
+  }, [
+    officialCargo, table, effectiveAxles, isSpecial, specialExtraPct, distance,
+    emptyReturn, returnDistance, emptyPct, returnToll, toll, dieselPrice,
+    consumption, maintPerKm, taxPct, routeIdx, weight, offer,
+  ]);
+
+  const tableReason =
+    tableMode === "manual"
+      ? `Você selecionou manualmente a ${ANTT_TABLE_INFO[table].name}.`
+      : `Tabela ${table} escolhida automaticamente: ${
+          contracting === "traction"
+            ? "contratação só da unidade de tração"
+            : "contratação da composição completa/caminhão simples"
+        }${highPerformance ? ", em operação de alto desempenho" : ", operação comum de lotação"}.`;
 
   const semaforo = {
     red: {
       emoji: "🔴",
-      titulo: "Não vale a pena — abaixo do piso legal",
-      texto: `A oferta está ${BRL(r.floor - offer)} abaixo do piso mínimo da ANTT para essa viagem. Rodar assim é prejuízo na certa — e pagar abaixo do piso é ilegal para o contratante.`,
+      titulo: isSpecial
+        ? "Não vale a pena — abaixo da referência da carga especial"
+        : "Não vale a pena — abaixo do piso legal",
+      texto: `A oferta está ${BRL(r.floor - offer)} abaixo ${
+        isSpecial
+          ? `da referência estimada para carga especial (piso oficial de ${ANTT_CARGO_TYPES[officialCargo].name.toLowerCase()} + ${specialExtraPct}% de adicional)`
+          : `do piso mínimo da ANTT (Tabela ${table})`
+      } para essa viagem${emptyReturn && r.emptyKm > 0 ? ", já contando o retorno vazio configurado" : ""}. Rodar assim é prejuízo na certa${
+        isSpecial ? "" : " — e pagar abaixo do piso é ilegal para o contratante"
+      }.`,
       cls: "bg-red-50 border-red-300 text-red-900",
       badge: "bg-red-600",
     },
@@ -65,15 +194,15 @@ export default function ValeAPenaRodarCalculator() {
       titulo: "Cobre a lei, mas aperta a margem",
       texto:
         offer < r.refCost
-          ? `A oferta paga o piso da ANTT, mas fica ${BRL(r.refCost - offer)} abaixo do seu custo referencial estimado (diesel, manutenção, pedágio e impostos). Você roda, mas "troca figurinha" e não forma caixa para manutenção.`
-          : `A oferta cobre o piso e o custo estimado, mas está colada no mínimo — menos de 10% acima da maior referência. Qualquer imprevisto na estrada come o resultado. Negocie um pouco mais.`,
+          ? `A oferta paga ${isSpecial ? "a referência da carga especial" : "o piso da ANTT"}, mas fica ${BRL(r.refCost - offer)} abaixo do seu custo referencial estimado (diesel, manutenção, pedágio e impostos${emptyReturn && r.emptyKm > 0 ? ", incluindo o retorno vazio" : ""}). Você roda, mas "troca figurinha" e não forma caixa para manutenção.`
+          : `A oferta cobre ${isSpecial ? "a referência" : "o piso"} e o custo estimado, mas está colada no mínimo — menos de 10% acima da maior referência. Qualquer imprevisto na estrada come o resultado. Negocie um pouco mais.`,
       cls: "bg-amber-50 border-amber-300 text-amber-900",
       badge: "bg-amber-500",
     },
     green: {
       emoji: "🟢",
       titulo: "Operação saudável — vale a pena rodar",
-      texto: `A oferta supera o piso da ANTT e o custo referencial estimado com margem de pelo menos 10% sobre a maior referência${
+      texto: `A oferta supera ${isSpecial ? "a referência da carga especial" : "o piso da ANTT"} e o custo referencial estimado com margem de pelo menos 10% sobre a maior referência${
         r.conabTotal
           ? offer >= r.conabTotal
             ? " e está alinhada ou acima da média praticada na rota (CONAB)."
@@ -87,10 +216,25 @@ export default function ValeAPenaRodarCalculator() {
 
   const counterText = useMemo(() => {
     const lines = [
-      `Olá! Sobre o frete de ${distance.toLocaleString("pt-BR")} km (${ANTT_COEFFICIENTS[cargoType].name.toLowerCase()}, ${axles} eixos), a oferta de ${BRL(offer)} não fecha para a minha operação.`,
-      `O piso mínimo da ANTT para essa viagem é ${BRL(r.floor)} (Tabela A, Portaria SUROC nº 22/2026).`,
-      `Meu custo referencial da viagem (diesel, manutenção, pedágio e impostos) fica em torno de ${BRL(r.refCost)}.`,
+      `Olá! Sobre o frete de ${KM(distance)} (${cargoName.toLowerCase()}, ${effectiveAxles} eixos), a oferta de ${BRL(offer)} não fecha para a minha operação.`,
     ];
+    if (isSpecial) {
+      lines.push(
+        `É carga especial (indivisível/excedente): a ANTT não tem tabela própria para esse tipo, então a referência é o piso oficial de ${ANTT_CARGO_TYPES[officialCargo].name.toLowerCase()} (Tabela ${table}, Portaria SUROC nº 22/2026), de ${BRL(r.floorOutboundOfficial)}, mais o adicional de ${specialExtraPct}% pelos custos de licença, escolta e restrições — referência de ${BRL(r.floorOutbound)} só na ida.`
+      );
+    } else {
+      lines.push(
+        `O piso mínimo da ANTT para essa viagem é ${BRL(r.floorOutbound)} (Tabela ${table} — ${ANTT_TABLE_INFO[table].short}, Portaria SUROC nº 22/2026).`
+      );
+    }
+    if (emptyReturn && r.emptyKm > 0) {
+      lines.push(
+        `Além disso, nessa rota eu retorno vazio por ${KM(r.emptyKm)}: pela regra da ANTT (0,92 × CCD × distância de retorno), o retorno vazio vale ${BRL(r.floorReturn)} e precisa entrar na conta.`
+      );
+    }
+    lines.push(
+      `Meu custo referencial da viagem (diesel, manutenção, pedágio e impostos${emptyReturn && r.emptyKm > 0 ? ", já com o retorno vazio" : ""}) fica em torno de ${BRL(r.refCost)}.`
+    );
     if (r.route && r.conabTotal) {
       lines.push(
         `Na rota ${r.route.origem} → ${r.route.destino}, a média praticada registrada pela CONAB (${CONAB_FRETES.mesReferencia}) é de ${BRL(r.route.valorTonelada)}/t, o que dá cerca de ${BRL(r.conabTotal)} para ${weight} t.`
@@ -100,7 +244,7 @@ export default function ValeAPenaRodarCalculator() {
       `Consigo rodar por ${BRL(r.proposed)}, com nota e compromisso de prazo. Fica bom para você?`
     );
     return lines.join("\n\n");
-  }, [distance, cargoType, axles, offer, r, weight]);
+  }, [distance, cargoName, effectiveAxles, offer, isSpecial, officialCargo, table, r, specialExtraPct, emptyReturn, weight]);
 
   const copy = async () => {
     try {
@@ -126,7 +270,7 @@ export default function ValeAPenaRodarCalculator() {
               onChange={(e) => setOffer(Number(e.target.value))} className={inputCls} />
           </div>
           <div>
-            <label htmlFor="vpr-distance" className={labelCls}>Distância da viagem (km)</label>
+            <label htmlFor="vpr-distance" className={labelCls}>Distância da viagem — ida (km)</label>
             <input id="vpr-distance" type="number" min="1" step="10" value={distance}
               onChange={(e) => setDistance(Number(e.target.value))} className={inputCls} />
           </div>
@@ -134,38 +278,206 @@ export default function ValeAPenaRodarCalculator() {
             <div>
               <label htmlFor="vpr-cargo" className={labelCls}>Tipo de carga</label>
               <select id="vpr-cargo" value={cargoType}
-                onChange={(e) => setCargoType(e.target.value as AnttCargoType)} className={inputCls}>
-                {Object.entries(ANTT_COEFFICIENTS).map(([key, val]) => (
+                onChange={(e) => setCargoType(e.target.value as CargoSelection)} className={inputCls}>
+                {Object.entries(ANTT_CARGO_TYPES).map(([key, val]) => (
                   <option key={key} value={key}>{val.name}</option>
                 ))}
+                <option value="special">Carga especial (indivisível/excedente)</option>
               </select>
             </div>
             <div>
               <label htmlFor="vpr-axles" className={labelCls}>Eixos</label>
-              <select id="vpr-axles" value={axles}
+              <select id="vpr-axles" value={effectiveAxles}
                 onChange={(e) => setAxles(Number(e.target.value))} className={inputCls}>
-                <option value={2}>2 eixos</option>
-                <option value={3}>3 eixos (truck)</option>
-                <option value={4}>4 eixos</option>
-                <option value={5}>5 eixos (carreta)</option>
-                <option value={6}>6 eixos (carreta LS)</option>
-                <option value={7}>7 eixos (bitrem)</option>
-                <option value={9}>9 eixos (rodotrem)</option>
+                {Object.entries(AXLE_LABELS).map(([value, label]) => (
+                  <option key={value} value={value} disabled={!axleOptions.includes(Number(value))}>
+                    {label}{!axleOptions.includes(Number(value)) ? " (sem coeficiente)" : ""}
+                  </option>
+                ))}
               </select>
+              {axlesAdjusted && (
+                <p className={hintCls}>
+                  A Tabela {table} não tem coeficiente oficial de {axles} eixos para{" "}
+                  {ANTT_CARGO_TYPES[officialCargo].name.toLowerCase()} — usando {effectiveAxles} eixos.
+                </p>
+              )}
             </div>
           </div>
+
+          {isSpecial && (
+            <div className="border border-amber-200 bg-amber-50 rounded-lg p-4 space-y-4">
+              <p className="text-sm text-amber-900 leading-relaxed">
+                <strong>A ANTT não tem tabela própria para carga especial</strong> (indivisível,
+                excedente em peso/dimensão): são 12 tipos oficiais de carga. Aqui a referência é
+                uma <strong>estimativa declarada</strong>: piso oficial do tipo base + adicional
+                percentual pelos custos típicos da carga especial (AET/licenças, escolta,
+                restrições de horário e rota, menor velocidade média). Ajuste o adicional à sua
+                operação — ele não é um valor oficial.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="vpr-special-base" className={labelCls}>Tipo oficial base</label>
+                  <select id="vpr-special-base" value={specialBase}
+                    onChange={(e) => setSpecialBase(e.target.value as AnttOfficialCargoType)}
+                    className={inputCls}>
+                    {Object.entries(ANTT_CARGO_TYPES).map(([key, val]) => (
+                      <option key={key} value={key}>{val.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="vpr-special-extra" className={labelCls}>
+                    Adicional carga especial (%)
+                  </label>
+                  <input id="vpr-special-extra" type="number" min="0" step="5" value={specialExtraPct}
+                    onChange={(e) => setSpecialExtraPct(Number(e.target.value))} className={inputCls} />
+                </div>
+              </div>
+              <p className={hintCls}>
+                Sugestão inicial de 30% sobre o piso base — confira licenças e escolta do seu caso
+                concreto antes de fechar.
+              </p>
+            </div>
+          )}
+
+          <fieldset className="border border-slate-200 rounded-lg p-4 bg-slate-50">
+            <legend className="text-sm font-semibold text-slate-700 px-1">
+              Tabela ANTT do piso mínimo
+            </legend>
+            <div className="flex flex-wrap gap-2 mb-4" role="radiogroup" aria-label="Modo de seleção da tabela">
+              {(
+                [
+                  ["auto", "Automática (recomendado)"],
+                  ["manual", "Manual"],
+                ] as [TableMode, string][]
+              ).map(([mode, label]) => (
+                <button key={mode} type="button" role="radio" aria-checked={tableMode === mode}
+                  onClick={() => setTableMode(mode)}
+                  className={`px-3 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer ${
+                    tableMode === mode
+                      ? "bg-primary text-white border-primary"
+                      : "bg-white text-slate-700 border-slate-300 hover:border-primary"
+                  }`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            {tableMode === "auto" ? (
+              <div className="space-y-4">
+                <div>
+                  <label htmlFor="vpr-contracting" className={labelCls}>O que está sendo contratado?</label>
+                  <select id="vpr-contracting" value={contracting}
+                    onChange={(e) => setContracting(e.target.value as Contracting)} className={inputCls}>
+                    <option value="full">Composição completa (cavalo + carreta) ou caminhão simples</option>
+                    <option value="traction">Só a unidade de tração (cavalo mecânico)</option>
+                  </select>
+                </div>
+                <label className="flex items-start gap-2 text-sm text-slate-700 cursor-pointer">
+                  <input type="checkbox" checked={highPerformance}
+                    onChange={(e) => setHighPerformance(e.target.checked)}
+                    className="mt-1 accent-emerald-600" />
+                  <span>
+                    Operação de <strong>alto desempenho</strong> (frota dedicada/fidelizada em
+                    contrato, 2 ou 3 turnos, carga e descarga em até 3 horas pelo contratante)
+                  </span>
+                </label>
+              </div>
+            ) : (
+              <div>
+                <label htmlFor="vpr-manual-table" className={labelCls}>Selecione a tabela</label>
+                <select id="vpr-manual-table" value={manualTable}
+                  onChange={(e) => setManualTable(e.target.value as AnttTableId)} className={inputCls}>
+                  {(Object.keys(ANTT_TABLE_INFO) as AnttTableId[]).map((id) => (
+                    <option key={id} value={id}>{ANTT_TABLE_INFO[id].name}</option>
+                  ))}
+                </select>
+                {(manualTable === "C" || manualTable === "D") && (
+                  <p className="text-xs text-amber-700 mt-2 leading-relaxed">
+                    ⚠️ As Tabelas C e D só valem para operação de alto desempenho comprovada
+                    (frota dedicada/fidelizada em contrato, 2–3 turnos, carga/descarga ≤ 3h pelo
+                    contratante). Usar C/D numa viagem avulsa comum deixa o piso abaixo do legal.
+                  </p>
+                )}
+              </div>
+            )}
+            <p className="text-sm text-slate-700 mt-4 leading-relaxed">
+              <strong>{tableReason}</strong>{" "}
+              {ANTT_TABLE_INFO[table].description}
+            </p>
+          </fieldset>
+
+          <fieldset className="border border-slate-200 rounded-lg p-4 bg-slate-50">
+            <legend className="text-sm font-semibold text-slate-700 px-1">Retorno vazio</legend>
+            <label className="flex items-start gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="checkbox" checked={emptyReturn}
+                onChange={(e) => setEmptyReturn(e.target.checked)}
+                className="mt-1 accent-emerald-600" />
+              <span>
+                Vou <strong>retornar vazio</strong> (total ou parcialmente) e esse custo precisa
+                entrar no frete de ida
+              </span>
+            </label>
+            {emptyReturn && (
+              <div className="space-y-4 mt-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="vpr-return-distance" className={labelCls}>
+                      Distância de retorno (km)
+                    </label>
+                    <input id="vpr-return-distance" type="number" min="0" step="10"
+                      value={returnDistance ?? distance}
+                      onChange={(e) => setReturnDistance(Number(e.target.value))}
+                      className={inputCls} />
+                    <p className={hintCls}>Padrão: mesma distância da ida. Edite se o retorno for outro trajeto.</p>
+                  </div>
+                  <div>
+                    <label htmlFor="vpr-empty-pct" className={labelCls}>
+                      Trecho rodado vazio (%)
+                    </label>
+                    <input id="vpr-empty-pct" type="number" min="0" max="100" step="5" value={emptyPct}
+                      onChange={(e) => setEmptyPct(Number(e.target.value))} className={inputCls} />
+                    <p className={hintCls}>
+                      100% = volta inteiro vazio. Se costuma arrumar carga em parte do caminho,
+                      reduza (ex.: 50%).
+                    </p>
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="vpr-return-toll" className={labelCls}>
+                    Pedágio do retorno (R$)
+                  </label>
+                  <input id="vpr-return-toll" type="number" min="0" step="10"
+                    value={returnToll ?? toll}
+                    onChange={(e) => setReturnToll(Number(e.target.value))}
+                    className={inputCls} />
+                  <p className={hintCls}>Padrão: mesmo pedágio da ida.</p>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Como entra na conta: o piso ganha a parcela oficial do retorno vazio
+                  (0,92 × {KM(r.emptyKm)} × CCD de {BRL(r.coef.ccd)}/km ={" "}
+                  <strong>{BRL(r.floorReturn)}</strong>) e o custo referencial passa a considerar{" "}
+                  {KM(r.totalKm)} no total, diluídos no frete de ida. Pela Resolução ANTT
+                  nº 5.867/2020, o pagamento do retorno vazio é <strong>obrigatório</strong> no
+                  transporte de contêineres e em frotas específicas/dedicadas (ex.: sanitárias ou
+                  certificadas); nos demais casos é custo real seu — e argumento de negociação.
+                </p>
+              </div>
+            )}
+          </fieldset>
+
           <div>
             <label htmlFor="vpr-toll" className={labelCls}>
-              Pedágio estimado da rota (R$, opcional)
+              Pedágio estimado da ida (R$, opcional)
             </label>
             <input id="vpr-toll" type="number" min="0" step="10" value={toll}
               onChange={(e) => setToll(Number(e.target.value))} className={inputCls} />
-            <p className="text-xs text-slate-500 mt-1">
+            <p className={hintCls}>
               Não sabe o pedágio? Use a{" "}
               <Link href="/ferramentas/calculadora-pedagio" className="text-primary font-semibold underline">
                 calculadora de pedágio
               </Link>
-              . Se o embarcador paga o vale-pedágio à parte, deixe zero.
+              . Se o embarcador paga o vale-pedágio à parte, deixe zero. O pedágio não integra o
+              piso da ANTT — é custo à parte, por conta do contratante.
             </p>
           </div>
           <div>
@@ -231,7 +543,7 @@ export default function ValeAPenaRodarCalculator() {
         <div className="flex flex-col gap-5">
           <div className={`border-2 rounded-2xl p-6 ${semaforo.cls}`} role="status" aria-live="polite">
             <div className="flex items-center gap-3 mb-2">
-              <span className={`w-4 h-4 rounded-full ${semaforo.badge}`} aria-hidden="true" />
+              <span className={`w-4 h-4 rounded-full shrink-0 ${semaforo.badge}`} aria-hidden="true" />
               <span className="text-xl md:text-2xl font-extrabold">
                 {semaforo.emoji} {semaforo.titulo}
               </span>
@@ -242,7 +554,10 @@ export default function ValeAPenaRodarCalculator() {
                 <span className="block text-xs font-semibold uppercase tracking-wider opacity-70">Oferta</span>
                 <span className="text-lg font-extrabold">{BRL(offer)}</span>
                 <span className="block text-xs opacity-80">
-                  {distance > 0 ? `${BRL(offer / distance)}/km` : ""}
+                  {distance > 0 ? `${BRL(offer / distance)}/km de ida` : ""}
+                  {emptyReturn && r.totalKm > distance
+                    ? ` · ${BRL(offer / r.totalKm)}/km rodado (ida + retorno vazio)`
+                    : ""}
                 </span>
               </div>
               <div>
@@ -250,7 +565,12 @@ export default function ValeAPenaRodarCalculator() {
                   Valor mínimo para rodar
                 </span>
                 <span className="text-lg font-extrabold">{BRL(r.minToRun)}</span>
-                <span className="block text-xs opacity-80">10% acima da maior referência (piso ANTT ou custo)</span>
+                <span className="block text-xs opacity-80">
+                  10% acima da maior referência ({isSpecial ? "referência especial" : "piso ANTT"} ou custo)
+                  {emptyReturn && r.emptyKm > 0
+                    ? ` · sem retorno vazio seria ${BRL(r.minToRunNoReturn)}`
+                    : ""}
+                </span>
               </div>
             </div>
           </div>
@@ -258,14 +578,32 @@ export default function ValeAPenaRodarCalculator() {
           <div className={`grid grid-cols-1 gap-4 flex-1 ${r.route && r.conabTotal !== null ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             <div className="bg-white border border-slate-200 rounded-xl p-4">
               <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Piso mínimo ANTT
+                {isSpecial ? "Referência carga especial (estimada)" : `Piso mínimo ANTT — Tabela ${table}`}
               </span>
               <span className="block text-xl font-extrabold text-slate-900 mt-1">{BRL(r.floor)}</span>
               <span className={`text-xs font-semibold ${offer >= r.floor ? "text-emerald-600" : "text-red-600"}`}>
-                oferta {PCT(diff(r.floor))} vs. piso
+                oferta {PCT(diff(r.floor))} vs. {isSpecial ? "referência" : "piso"}
               </span>
               <span className="block text-[11px] text-slate-500 mt-2 leading-normal">
-                Tabela A, Portaria SUROC nº 22/2026 (CCD {BRL(r.coef.ccd)}/km + CC {BRL(r.coef.cc)}).
+                {isSpecial ? (
+                  <>
+                    Piso oficial de {ANTT_CARGO_TYPES[officialCargo].name.toLowerCase()} (Tabela{" "}
+                    {table}): {BRL(r.floorOutboundOfficial)}
+                    {emptyReturn && r.emptyKm > 0
+                      ? ` + retorno vazio oficial de ${BRL(r.floorReturnOfficial)}`
+                      : ""}{" "}
+                    + adicional de {specialExtraPct}% (estimativa sua, não oficial).
+                  </>
+                ) : (
+                  <>
+                    Tabela {table}, Portaria SUROC nº 22/2026 (CCD {BRL(r.coef.ccd)}/km + CC{" "}
+                    {BRL(r.coef.cc)})
+                    {emptyReturn && r.emptyKm > 0
+                      ? ` + retorno vazio de ${BRL(r.floorReturn)} (0,92 × ${KM(r.emptyKm)} × CCD)`
+                      : ""}
+                    .
+                  </>
+                )}
               </span>
             </div>
             <div className="bg-white border border-slate-200 rounded-xl p-4">
@@ -278,7 +616,10 @@ export default function ValeAPenaRodarCalculator() {
               </span>
               <span className="block text-[11px] text-slate-500 mt-2 leading-normal">
                 Diesel {BRL(r.diesel)} + manutenção/pneus {BRL(r.maint)}
-                {toll > 0 ? ` + pedágio ${BRL(toll)}` : ""} + impostos de {taxPct}%.
+                {r.tollTotal > 0 ? ` + pedágio ${BRL(r.tollTotal)}` : ""} + impostos de {taxPct}%
+                {emptyReturn && r.emptyKm > 0
+                  ? `, sobre ${KM(r.totalKm)} rodados (ida + retorno vazio). Sem retorno vazio: ${BRL(r.refCostNoReturn)}.`
+                  : "."}
               </span>
             </div>
             {r.route && r.conabTotal !== null && (
@@ -300,29 +641,114 @@ export default function ValeAPenaRodarCalculator() {
         </div>
       </div>
 
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8">
-          <h3 className="text-lg font-extrabold mb-1">💬 Contraproposta pronta para o WhatsApp</h3>
-          <p className="text-sm text-slate-300 mb-4">
-            Texto curto e técnico com os números da sua simulação. Valor proposto:{" "}
-            <strong className="text-white">{BRL(r.proposed)}</strong>
-          </p>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-            <pre className="lg:col-span-2 whitespace-pre-wrap font-sans text-sm leading-relaxed bg-slate-800 border border-slate-700 rounded-lg p-4">
-              {counterText}
-            </pre>
-            <div className="flex flex-col gap-3 justify-center">
-              <button onClick={copy}
-                className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-3 px-4 rounded-lg transition-colors cursor-pointer">
-                {copied ? "✅ Copiado!" : "Copiar texto"}
-              </button>
-              <a href={`https://wa.me/?text=${encodeURIComponent(counterText)}`}
-                target="_blank" rel="noopener noreferrer"
-                className="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">
-                Enviar pelo WhatsApp
-              </a>
-            </div>
+      <section aria-labelledby="vpr-fontes" className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8">
+        <h3 id="vpr-fontes" className="text-lg font-extrabold text-slate-900 mb-2">
+          De onde vêm os dados (e por quê)
+        </h3>
+        <p className="text-sm text-slate-600 leading-relaxed mb-5">
+          Cada número do simulador tem uma origem diferente — e é isso que dá força à negociação:
+          um é lei, outro é o preço da praça e outro é o seu custo. Saber qual é qual evita
+          comparar coisas diferentes.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
+          <div className="border border-slate-200 rounded-xl p-4">
+            <strong className="text-slate-900">⚖️ Piso mínimo ANTT — valor oficial (lei)</strong>
+            <p className="text-slate-600 mt-1">
+              Coeficientes oficiais das Tabelas A, B, C e D (Anexo II da Resolução ANTT
+              nº 5.867/2020, reajustados pela Portaria SUROC nº 22/2026, vigentes desde
+              30/09/2026): piso = distância × CCD + CC, mais 0,92 × CCD × km de retorno vazio
+              quando ele é devido. É o <strong>mínimo legal</strong> da viagem: contratar abaixo
+              do piso sujeita o contratante a multa e indenização. O piso cobre custo operacional
+              de referência — não inclui lucro, pedágio nem impostos.
+            </p>
+          </div>
+          <div className="border border-slate-200 rounded-xl p-4">
+            <strong className="text-slate-900">📊 Média CONAB — preço praticado na rota</strong>
+            <p className="text-slate-600 mt-1">
+              Boletim Logístico mensal da CONAB, com os fretes agrícolas efetivamente praticados
+              por rota (R$/tonelada). Não é lei nem custo: é <strong>referência de mercado</strong>{" "}
+              para você saber se a oferta está acima ou abaixo do que a praça vem pagando naquele
+              trecho.
+            </p>
+          </div>
+          <div className="border border-slate-200 rounded-xl p-4">
+            <strong className="text-slate-900">🧮 Custo referencial — estimativa do seu caminhão</strong>
+            <p className="text-slate-600 mt-1">
+              Calculado com premissas declaradas e editáveis (diesel, consumo, manutenção/pneus
+              por km, pedágio e impostos), porque <strong>cada caminhão tem custo próprio</strong>.
+              É uma estimativa transparente, não tabela oficial — ajuste os parâmetros para a sua
+              realidade. Com retorno vazio, os km do retorno entram no custo e são diluídos no
+              frete de ida.
+            </p>
+          </div>
+          <div className="border border-slate-200 rounded-xl p-4">
+            <strong className="text-slate-900">💰 Oferta — o valor proposto pelo embarcador</strong>
+            <p className="text-slate-600 mt-1">
+              É o número que você recebeu e quer testar. O semáforo cruza a oferta com as três
+              referências acima: abaixo do piso é ilegal/prejuízo; entre o piso e o custo, roda sem
+              formar caixa; acima do custo com margem, a operação é saudável.
+            </p>
           </div>
         </div>
+        <div className="mt-5 border-t border-slate-200 pt-5">
+          <h4 className="font-extrabold text-slate-900 mb-2">
+            Tipos de tabela ANTT: A, B, C e D
+          </h4>
+          <p className="text-sm text-slate-600 leading-relaxed mb-4">
+            Todas são de <strong>carga lotação</strong> (caminhão fechado para um contratante) —
+            o que muda é <strong>o que é contratado</strong> e se a operação é de{" "}
+            <strong>alto desempenho</strong>. No modo automático a ferramenta escolhe a tabela
+            pelas suas respostas; no manual, você seleciona direto. Os coeficientes das quatro
+            tabelas são os oficiais da Portaria SUROC nº 22/2026.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
+            {(Object.keys(ANTT_TABLE_INFO) as AnttTableId[]).map((id) => (
+              <div
+                key={id}
+                className={`border rounded-xl p-4 ${
+                  table === id ? "border-primary bg-primary/5" : "border-slate-200"
+                }`}
+              >
+                <strong className="text-slate-900">
+                  {ANTT_TABLE_INFO[id].name}
+                  {table === id ? " · em uso agora" : ""}
+                </strong>
+                <p className="text-slate-600 mt-1">{ANTT_TABLE_INFO[id].description}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-slate-600 leading-relaxed mt-4">
+            E a <strong>carga especial</strong> (indivisível/excedente)? Ela não é um dos 12 tipos
+            oficiais da ANTT — por isso, ao selecioná-la, a ferramenta usa o piso oficial do tipo
+            base que você escolher mais um adicional percentual editável (licenças/AET, escolta e
+            restrições), sempre declarado como estimativa, nunca como valor oficial.
+          </p>
+        </div>
+      </section>
+
+      <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8">
+        <h3 className="text-lg font-extrabold mb-1">💬 Contraproposta pronta para o WhatsApp</h3>
+        <p className="text-sm text-slate-300 mb-4">
+          Texto curto e técnico com os números da sua simulação. Valor proposto:{" "}
+          <strong className="text-white">{BRL(r.proposed)}</strong>
+        </p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          <pre className="lg:col-span-2 whitespace-pre-wrap font-sans text-sm leading-relaxed bg-slate-800 border border-slate-700 rounded-lg p-4">
+            {counterText}
+          </pre>
+          <div className="flex flex-col gap-3 justify-center">
+            <button onClick={copy}
+              className="w-full bg-primary hover:bg-primary-hover text-white font-bold py-3 px-4 rounded-lg transition-colors cursor-pointer">
+              {copied ? "✅ Copiado!" : "Copiar texto"}
+            </button>
+            <a href={`https://wa.me/?text=${encodeURIComponent(counterText)}`}
+              target="_blank" rel="noopener noreferrer"
+              className="w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">
+              Enviar pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

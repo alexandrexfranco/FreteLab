@@ -37,12 +37,27 @@ export default function Page() {
     {
       question: "De onde vêm os dados do simulador?",
       answer:
-        "O piso usa os coeficientes oficiais da Tabela A da ANTT (Anexo II da Resolução nº 5.867/2020, reajustados pela Portaria SUROC nº 22/2026, vigentes desde 30/09/2026). A média por rota vem do Boletim Logístico mensal da CONAB (preços de fretes agrícolas praticados, em R$/tonelada). O custo referencial é uma estimativa transparente a partir de premissas editáveis — diesel, consumo, manutenção por km e impostos — que você ajusta para a realidade do seu caminhão.",
+        "O piso usa os coeficientes oficiais das Tabelas A, B, C e D da ANTT (Anexo II da Resolução nº 5.867/2020, reajustados pela Portaria SUROC nº 22/2026, vigentes desde 30/09/2026) — é o mínimo legal da viagem. A média por rota vem do Boletim Logístico mensal da CONAB (preços de fretes agrícolas praticados, em R$/tonelada) e serve de referência de mercado. O custo referencial é uma estimativa transparente a partir de premissas editáveis — diesel, consumo, manutenção por km e impostos — que você ajusta para a realidade do seu caminhão. A oferta é o valor proposto pelo embarcador, testado contra essas três referências.",
     },
     {
       question: "O custo referencial é uma tabela oficial?",
       answer:
         "Não. É uma estimativa calculada com as premissas declaradas na própria ferramenta (padrões: diesel a R$ 5,89/L, 2,5 km/L, R$ 1,20/km de manutenção/pneus/desgaste e 12% de impostos). Referências de custo como a planilha NTC/Decope existem e são úteis, mas o número que decide é o custo real da sua operação — por isso os parâmetros são ajustáveis.",
+    },
+    {
+      question: "Qual a diferença entre as Tabelas A, B, C e D da ANTT?",
+      answer:
+        "Todas são de carga lotação. Tabela A: contratação da composição completa (cavalo + carreta) ou caminhão simples — o caso comum. Tabela B: contratação só da unidade de tração (cavalo mecânico), com o implemento do contratante. Tabela C: operação de alto desempenho com composição completa. Tabela D: alto desempenho só com a unidade de tração. Alto desempenho exige frota dedicada ou fidelizada em contrato, 2 ou 3 turnos e carga/descarga em até 3 horas pelo contratante (Resolução nº 5.867/2020, art. 2º, XVI) — não vale para viagem avulsa comum. No simulador, o modo automático escolhe a tabela pela forma de contratação; no manual, você seleciona direto.",
+    },
+    {
+      question: "Como o retorno vazio entra no cálculo?",
+      answer:
+        "Ative a opção de retorno vazio, informe a distância de retorno (padrão: a mesma da ida) e o trecho rodado vazio. O piso ganha a parcela oficial de 0,92 × CCD × km vazios (Resolução ANTT nº 5.867/2020, art. 5º, §6º) e o custo referencial passa a considerar os km totais (ida + retorno), diluídos no frete de ida. O pagamento do retorno vazio é obrigatório no transporte de contêineres e em frotas específicas/dedicadas (art. 3º, §4º); nos demais casos é custo real do transportador e argumento de negociação.",
+    },
+    {
+      question: "Carga especial (indivisível/excedente) tem tabela na ANTT?",
+      answer:
+        "Não. A ANTT trabalha com 12 tipos oficiais de carga e a carga especial/indivisível não é um deles. No simulador, ao selecionar carga especial, a referência é uma estimativa declarada: o piso oficial do tipo base escolhido (carga geral, por padrão) mais um adicional percentual editável — sugestão inicial de 30% — pelos custos de AET/licenças, escolta e restrições de horário e rota. O adicional não é valor oficial; ajuste ao seu caso concreto.",
     },
     {
       question: "Como uso a contraproposta gerada?",
@@ -91,7 +106,7 @@ export default function Page() {
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong>🔴 Vermelho:</strong> oferta abaixo do piso mínimo legal da ANTT (Tabela A,
+                <strong>🔴 Vermelho:</strong> oferta abaixo do piso mínimo legal da ANTT (Tabelas A–D,
                 Portaria SUROC nº 22/2026). Alerta de ilegalidade e prejuízo imediato.
               </li>
               <li>
