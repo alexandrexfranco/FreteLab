@@ -6,7 +6,7 @@ import PrintReportTemplate from "../shared/PrintReportTemplate";
 export default function LucroFreteCalculator() {
   const [freightRevenue, setFreightRevenue] = useState<number>(5000);
   const [dieselCost, setDieselCost] = useState<number>(1500);
-  const [tollCost, setTollCost] = useState<number>(300);
+  const [tollCost, setTollCost] = useState<number>(0); // pedágio da ida é vale do contratante (Lei 10.209/2001); só entra o que saiu do bolso
   const [otherCosts, setOtherCosts] = useState<number>(400);
 
   const [netProfit, setNetProfit] = useState<number>(0);
@@ -55,7 +55,7 @@ export default function LucroFreteCalculator() {
 
           <div>
             <label htmlFor="tollCost" className="block text-sm font-semibold text-slate-700 mb-2">
-              Gasto Estimado com Pedágio (R$)
+              Pedágio que saiu do seu bolso (R$)
             </label>
             <input
               id="tollCost"
@@ -65,6 +65,9 @@ export default function LucroFreteCalculator() {
               onChange={(e) => setTollCost(Number(e.target.value))}
               className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-800 bg-white"
             />
+            <p className="text-xs text-slate-500 mt-1">
+              Só preencha se o contratante <strong>não</strong> antecipou o vale-pedágio ou com pedágio de retorno vazio/trechos fora do contrato. Por lei (Lei nº 10.209/2001), o pedágio do trajeto carregado é antecipado pelo contratante, separado do frete — não desconte do seu lucro.
+            </p>
           </div>
 
           <div>
@@ -145,7 +148,7 @@ export default function LucroFreteCalculator() {
             value: `R$ ${dieselCost.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
           },
           {
-            label: "Custo com Pedágio",
+            label: "Pedágio pago pelo transportador (sem vale-pedágio)",
             value: `R$ ${tollCost.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
           },
           {

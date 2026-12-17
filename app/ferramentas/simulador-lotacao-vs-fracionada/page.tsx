@@ -40,6 +40,11 @@ export default function Page() {
         "As principais vantagens são a agilidade (a entrega é direta, reduzindo o tempo de trânsito em até 70%), a segurança (o baú é lacrado na fábrica e aberto no cliente final, eliminando extravios e furtos) e a preservação da integridade da mercadoria (sem múltiplos transbordos em armazéns de cross-docking).",
     },
     {
+      question: "Quem paga o pedágio na lotação e na fracionada?",
+      answer:
+        "Na carga lotação, o pedágio não integra o frete: o contratante antecipa o vale-pedágio até o embarque, separado do frete (Lei nº 10.209/2001). Na carga fracionada, com mercadoria de vários embarcadores no mesmo veículo, não há antecipação obrigatória do vale — o pedágio é rateado e embutido na tarifa que cada embarcador paga. Por isso o simulador mostra, no lado da lotação, o frete e o vale-pedágio em linhas separadas, somados apenas no desembolso total do contratante.",
+    },
+    {
       question: "Como o frete fracionado calcula a cobrança?",
       answer:
         "As transportadoras fracionadas cobram com base no maior valor entre o peso físico da balança e o peso cubado (Volume m³ × 300). Sobre esse peso aplicam a tarifa por quilo da rota e somam taxas acessórias: Ad-Valorem (seguro proporcional ao valor da NF), GRIS (gerenciamento de risco), pedágio fracionado e taxa de coleta/despacho.",

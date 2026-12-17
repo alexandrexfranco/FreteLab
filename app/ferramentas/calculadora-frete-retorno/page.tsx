@@ -28,7 +28,7 @@ export default function Page() {
     {
       question: "Quando vale a pena aceitar um frete de retorno mais barato?",
       answer:
-        "Vale a pena quando o valor oferecido cobre com folga os custos marginais adicionais (a diferença do diesel rodando pesado versus vazio, pedágios integrais com todos os eixos no chão, chapas e agenciamento) e o tempo de carregamento e descarga for rápido. Se a carga pagar menos do que o custo marginal ou exigir muitos dias de espera no pátio, voltar vazio costuma ser financeiramente mais vantajoso.",
+        "Vale a pena quando o valor oferecido cobre com folga os custos marginais adicionais (a diferença do diesel rodando pesado versus vazio, chapas e agenciamento) — lembrando que o pedágio da volta carregada é vale-pedágio do contratante desse frete (Lei nº 10.209/2001), fora do seu custo, e aceitar a carga ainda economiza o pedágio que você pagaria voltando vazio e o tempo de carregamento e descarga for rápido. Se a carga pagar menos do que o custo marginal ou exigir muitos dias de espera no pátio, voltar vazio costuma ser financeiramente mais vantajoso.",
     },
     {
       question: "Caminhão vazio tem isenção de pedágio no eixo suspenso?",
@@ -36,14 +36,19 @@ export default function Page() {
         "Sim. Conforme o Art. 17 da Lei nº 13.103/2015 (Lei do Caminhoneiro) e a Lei nº 14.229/2021, veículos de transporte de cargas que circulam vazios não pagam pedágio sobre os eixos que mantiverem suspensos, tanto em rodovias federais quanto em diversas concessões estaduais integradas.",
     },
     {
+      question: "Quem paga o pedágio do frete de retorno carregado?",
+      answer:
+        "O contratante desse frete. Pela Lei nº 10.209/2001, o vale-pedágio do trajeto carregado é antecipado por quem contrata, separado do frete — vale também para a carga de retorno. Por isso o simulador não soma esse pedágio ao seu custo: ele aparece só como referência do valor a cobrar. O pedágio que continua sendo seu é o do retorno vazio, com eixos suspensos isentos (Lei nº 13.103/2015).",
+    },
+    {
       question: "O que é o 'custo marginal' no frete de volta?",
       answer:
-        "O custo marginal é o gasto que você só terá se aceitar a carga. Por exemplo: se você gastaria R$ 2.000 de diesel voltando vazio e R$ 2.700 voltando pesado, o custo marginal do diesel é de R$ 700. A proposta de frete de retorno deve cobrir esse valor somado aos pedágios adicionais, horas paradas e desgaste extra do veículo.",
+        "O custo marginal é o gasto que você só terá se aceitar a carga. Por exemplo: se você gastaria R$ 2.000 de diesel voltando vazio e R$ 2.700 voltando pesado, o custo marginal do diesel é de R$ 700. A proposta de frete de retorno deve cobrir esse valor somado às horas paradas e ao desgaste extra do veículo. Pedágio não entra: o da volta carregada é vale-pedágio antecipado pelo contratante, separado do frete (Lei nº 10.209/2001).",
     },
     {
       question: "Como calcular o ponto de equilíbrio (break-even) da viagem de retorno?",
       answer:
-        "O ponto de equilíbrio é o valor mínimo exato de frete que iguala a receita aos custos totais da viagem carregada (diesel carregado + pedágios integrais + chapa + desgaste). Qualquer valor abaixo do ponto de equilíbrio representa prejuízo operacional e transferência de renda para o contratante.",
+        "O ponto de equilíbrio é o valor mínimo exato de frete que iguala a receita aos custos totais da viagem carregada (diesel carregado + chapa + desgaste + espera). O pedágio da volta carregada fica fora, pois é vale-pedágio do contratante (Lei nº 10.209/2001). Qualquer valor abaixo do ponto de equilíbrio representa prejuízo operacional e transferência de renda para o contratante.",
     },
   ];
 
@@ -92,7 +97,7 @@ export default function Page() {
                 <h3 className="font-bold text-slate-900 text-base mb-2">📦 O que você gasta aceitando a CARGA:</h3>
                 <ul className="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
                   <li><strong>Diesel pesado:</strong> Queda acentuada na média de km/l ao puxar 25 a 35 toneladas.</li>
-                  <li><strong>Pedágio com todos os eixos no chão:</strong> Custo integral nas praças de pedágio.</li>
+                  <li><strong>Pedágio fora do seu custo:</strong> o da volta carregada é vale-pedágio antecipado pelo contratante desse frete, separado do frete (Lei nº 10.209/2001) — cobre dele, não desconte da oferta.</li>
                   <li><strong>Horas paradas de pátio:</strong> Tempo aguardando notas fiscais, carregamento e amarração.</li>
                   <li><strong>Despesas de terceiros:</strong> Pagamento de chapas para lona/carga, agenciador e taxas de emissão.</li>
                 </ul>

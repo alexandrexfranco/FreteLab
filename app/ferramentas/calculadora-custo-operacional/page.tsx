@@ -30,7 +30,7 @@ export default function Page() {
     {
       question: "O que entra nos custos variáveis de transporte?",
       answer:
-        "Custos variáveis ocorrem apenas quando o veículo se desloca. Incluem óleo diesel, Arla 32, lubrificantes, pneus, manutenção preventiva/corretiva e pedágios da viagem.",
+        "Custos variáveis ocorrem apenas quando o veículo se desloca. Incluem óleo diesel, Arla 32, lubrificantes, pneus e manutenção preventiva/corretiva. O pedágio do trajeto carregado não é custo do transportador: é vale-pedágio antecipado pelo contratante, separado do frete (Lei nº 10.209/2001) — só entra como custo o pedágio do retorno vazio ou de trechos fora do contrato.",
     },
   ];
 

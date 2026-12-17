@@ -91,7 +91,7 @@ export default function LotacaoVsFracionadaCalculator() {
     // Componentes de custo do Fracionado (LTL)
     const ltlWeightFreight = taxableWeightLtl * ltlRatePerKg;
     const ltlInsuranceAndGris = (invoiceValue * ltlGrisAdValoremPercent) / 100;
-    const ltlTollEstimate = (distanceKm / 100) * 12.5; // fração de pedágio rateado
+    const ltlTollEstimate = (distanceKm / 100) * 12.5; // pedágio rateado e embutido na tarifa fracionada (sem vale-pedágio obrigatório com vários embarcadores)
     const totalLtlCost = ltlWeightFreight + ltlDispatchFee + ltlInsuranceAndGris + ltlTollEstimate;
     const ltlUnitCostPerKg = totalLtlCost / Math.max(1, cargoWeightKg);
     const ltlDeliveryDaysEstimate = `${Math.round(distanceKm / 160) + 2} a ${Math.round(distanceKm / 160) + 4} dias úteis`;
@@ -119,9 +119,14 @@ export default function LotacaoVsFracionadaCalculator() {
 
     // Componentes de custo da Carga Lotação (FTL)
     const ftlRunningCost = distanceKm * selectedVehicle.baseKmRate;
+    // Na lotação, o pedágio NÃO integra o frete: é vale-pedágio antecipado pelo
+    // contratante, separado do frete (Lei nº 10.209/2001). Ele entra no desembolso
+    // total do contratante como linha separada, para a comparação ser justa com o
+    // fracionado (onde o pedágio vai rateado dentro da tarifa).
     const ftlTollCost = (distanceKm / 100) * (selectedVehicle.axles * 12);
     const ftlInsuranceDirect = (invoiceValue * 0.0025); // apólice RCTR-C dedicada averbada direta
-    const totalFtlCost = ftlRunningCost + ftlTollCost + ftlInsuranceDirect;
+    const ftlFreightCost = ftlRunningCost + ftlInsuranceDirect; // frete sem pedágio
+    const totalFtlCost = ftlFreightCost + ftlTollCost; // desembolso total: frete + vale-pedágio separado
     const ftlUnitCostPerKg = totalFtlCost / Math.max(1, cargoWeightKg);
     const ftlDeliveryDaysEstimate = `${Math.max(1, Math.round(distanceKm / 550))} a ${Math.max(1, Math.round(distanceKm / 450))} dia(s) útil`;
 
@@ -151,6 +156,9 @@ export default function LotacaoVsFracionadaCalculator() {
     return {
       taxableWeightLtl,
       isCubedAppliedLtl,
+      ltlTollEstimate,
+      ftlFreightCost,
+      ftlTollCost,
       totalLtlCost,
       ltlUnitCostPerKg,
       ltlDeliveryDaysEstimate,
@@ -437,6 +445,12 @@ export default function LotacaoVsFracionadaCalculator() {
                       </span>
                     </div>
                     <div className="flex justify-between">
+                      <span>Pedágio rateado (embutido):</span>
+                      <span className="font-semibold text-slate-800">
+                        R$ {calculations.ltlTollEstimate.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
                       <span>Custo Unitário por kg:</span>
                       <span className="font-semibold text-slate-800">
                         R$ {calculations.ltlUnitCostPerKg.toFixed(2)}/kg
@@ -482,6 +496,18 @@ export default function LotacaoVsFracionadaCalculator() {
                       </span>
                     </div>
                     <div className="flex justify-between">
+                      <span>Frete (sem pedágio):</span>
+                      <span className="font-semibold text-slate-800">
+                        R$ {calculations.ftlFreightCost.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>+ Vale-pedágio (separado):</span>
+                      <span className="font-semibold text-slate-800">
+                        R$ {calculations.ftlTollCost.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
                       <span>Custo Unitário por kg:</span>
                       <span className="font-semibold text-slate-800">
                         R$ {calculations.ftlUnitCostPerKg.toFixed(2)}/kg
@@ -507,6 +533,8 @@ export default function LotacaoVsFracionadaCalculator() {
 
               {/* Dica Estratégica do FreteLab */}
               <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-xl text-xs text-blue-900 leading-relaxed">
+                🧾 <strong>Pedágio nos dois modelos:</strong> na fracionada, com vários embarcadores, não há vale-pedágio obrigatório — o pedágio vai rateado dentro da tarifa. Na lotação, o pedágio não integra o frete: o contratante antecipa o vale-pedágio separado (Lei nº 10.209/2001). Por isso o card da lotação mostra frete e vale-pedágio em linhas separadas, somados só no desembolso total.
+                <br />
                 💡 <strong>Dica de Expedição:</strong> Sempre que sua carga atingir mais de <strong>60% a 70%</strong> da capacidade de um veículo dedicado, migrar para a carga fechada quase sempre elimina gargalos logísticos, melhora o nível de serviço ao cliente (SLA) e evita perdas por avarias no transporte fracionado.
               </div>
             </div>
@@ -528,7 +556,7 @@ export default function LotacaoVsFracionadaCalculator() {
         ]}
         results={[
           { label: "Custo Carga Fracionada (LTL)", value: `R$ ${calculations.totalLtlCost.toFixed(2)} (Prazo: ${calculations.ltlDeliveryDaysEstimate})` },
-          { label: "Custo Carga Lotação (FTL)", value: `R$ ${calculations.totalFtlCost.toFixed(2)} (Prazo: ${calculations.ftlDeliveryDaysEstimate})`, isHighlight: true },
+          { label: "Carga Lotação (FTL): frete + vale-pedágio separado", value: `Frete R$ ${calculations.ftlFreightCost.toFixed(2)} + vale-pedágio R$ ${calculations.ftlTollCost.toFixed(2)} = R$ ${calculations.totalFtlCost.toFixed(2)} (Prazo: ${calculations.ftlDeliveryDaysEstimate})`, isHighlight: true },
           { label: "Diferença Financeira", value: `R$ ${calculations.costDifference.toFixed(2)} (${calculations.percentDifference.toFixed(1)}%)` },
           { label: "Ponto de Empate Estimado", value: `~${calculations.breakEvenWeightKg.toLocaleString()} kg`, isBold: true },
           { label: "Recomendação Estratégica", value: calculations.recommendationTitle },

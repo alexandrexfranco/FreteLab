@@ -14,7 +14,7 @@ export default function FreteRetornoCalculator() {
   const [consumptionLoaded, setConsumptionLoaded] = useState<number>(2.4); // km/l com carga
 
   // Pedágios e Eixos Suspensos
-  const [tollCostLoaded, setTollCostLoaded] = useState<number>(340); // R$ pedágio com carga (todos eixos no chão)
+  const [tollCostLoaded, setTollCostLoaded] = useState<number>(340); // R$ pedágio integral da rota carregada = vale-pedágio do contratante (Lei 10.209/2001), fora do custo
   const [hasSuspendedAxleDiscount, setHasSuspendedAxleDiscount] = useState<boolean>(true); // Lei 13.103/2015
   const [tollCostEmptyCustom, setTollCostEmptyCustom] = useState<number>(210); // R$ pedágio vazio
 
@@ -38,13 +38,15 @@ export default function FreteRetornoCalculator() {
     const waitingCost = waitingHours * hourlyOpportunityCost;
     const extraTireWearAndMaintenance = returnDistanceKm * 0.45; // desgaste extra por km rodando pesado
 
+    // Pedágio do retorno carregado é vale-pedágio do contratante desse frete
+    // (Lei nº 10.209/2001): não é custo do transportador, fica fora da conta.
     const totalCostLoaded =
-      dieselCostLoaded + tollLoaded + helpersAndTaxes + waitingCost + extraTireWearAndMaintenance;
+      dieselCostLoaded + helpersAndTaxes + waitingCost + extraTireWearAndMaintenance;
 
     // 3. CUSTO MARGINAL (Diferença real entre carregar e voltar vazio)
     // Para compensar, o frete deve pagar pelo menos esse custo marginal adicional:
     const marginalDieselCost = dieselCostLoaded - dieselCostEmpty;
-    const marginalTollCost = tollLoaded - tollEmpty;
+    const marginalTollCost = 0 - tollEmpty; // carregado: vale do contratante; aceitar a carga ainda economiza o pedágio do retorno vazio
     const marginalExpenses = marginalDieselCost + marginalTollCost + helpersAndTaxes + waitingCost + extraTireWearAndMaintenance;
 
     // 4. PONTO DE EQUILÍBRIO (Break-Even)
@@ -66,7 +68,7 @@ export default function FreteRetornoCalculator() {
     if (netProfitOfReturn >= totalCostLoaded * (desiredProfitMargin / 100)) {
       verdictType = "bom";
       verdictTitle = "🟢 Excelente Negócio: Vale a Pena Pegar!";
-      verdictDescription = `O frete de R$ ${offeredFreight.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} cobre integralmente o diesel carregado, pedágios, hora de espera e gera um lucro líquido de R$ ${netProfitOfReturn.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} (${((netProfitOfReturn / offeredFreight) * 100).toFixed(1)}% de margem). É R$ ${advantageOverEmpty.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} mais vantajoso do que voltar vazio.`;
+      verdictDescription = `O frete de R$ ${offeredFreight.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} cobre integralmente o diesel carregado, hora de espera (o pedágio da volta carregada é vale-pedágio do contratante, fora do frete) e gera um lucro líquido de R$ ${netProfitOfReturn.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} (${((netProfitOfReturn / offeredFreight) * 100).toFixed(1)}% de margem). É R$ ${advantageOverEmpty.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} mais vantajoso do que voltar vazio.`;
     } else if (netProfitOfReturn > 0) {
       verdictType = "alerta";
       verdictTitle = "🟡 Compensa com Ressalvas: Margem Apertada";
@@ -78,7 +80,7 @@ export default function FreteRetornoCalculator() {
     } else {
       verdictType = "cilada";
       verdictTitle = "🔴 Cilada: Melhor Voltar Vazio!";
-      verdictDescription = `Cuidado! Esse frete não paga nem o custo extra de rodar pesado. Você gastará R$ ${totalCostLoaded.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} entre diesel adicional, desgaste de pneus, pedágio integral e tempo perdido, acumulando um prejuízo de R$ ${Math.abs(netProfitOfReturn).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}. Voltar vazio é mais rápido, poupa seu veículo e evita dor de cabeça.`;
+      verdictDescription = `Cuidado! Esse frete não paga nem o custo extra de rodar pesado. Você gastará R$ ${totalCostLoaded.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} entre diesel adicional, desgaste de pneus e tempo perdido (mesmo com o pedágio da volta sendo vale-pedágio do contratante), acumulando um prejuízo de R$ ${Math.abs(netProfitOfReturn).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}. Voltar vazio é mais rápido, poupa seu veículo e evita dor de cabeça.`;
     }
 
     return {
@@ -202,7 +204,7 @@ export default function FreteRetornoCalculator() {
             <div className="flex items-center justify-between">
               <span className="text-slate-900 font-bold text-sm flex items-center gap-2">
                 <span className="w-2.5 h-2.5 bg-blue-600 rounded-full"></span>
-                Consumo e Pedágios (Vazio vs Carregado)
+                Consumo e Pedágio (Vale do Contratante vs Retorno Vazio)
               </span>
             </div>
 
@@ -243,7 +245,7 @@ export default function FreteRetornoCalculator() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="tollLoaded" className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    Pedágio com Carga (R$)
+                    Vale-pedágio da volta carregada (R$)
                   </label>
                   <input
                     id="tollLoaded"
@@ -279,6 +281,9 @@ export default function FreteRetornoCalculator() {
                 />
                 Considerar isenção de eixos suspensos ao rodar vazio (Lei 13.103/15)
               </label>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                O pedágio da volta carregada não entra no seu custo: por lei (Lei nº 10.209/2001), o contratante desse frete antecipa o vale-pedágio, separado do frete. O campo acima é só referência do valor a cobrar dele. Já o pedágio do retorno vazio é custo seu — por isso ele entra na Opção 1.
+              </p>
             </div>
           </div>
 
@@ -469,8 +474,8 @@ export default function FreteRetornoCalculator() {
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Pedágio Integral:</span>
-                      <span className="font-semibold text-slate-800">R$ {calculations.tollLoaded.toFixed(2)}</span>
+                      <span>Pedágio (vale do contratante):</span>
+                      <span className="font-semibold text-emerald-700">R$ 0,00 p/ você</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Custo de Espera ({waitingHours}h):</span>
@@ -532,7 +537,7 @@ export default function FreteRetornoCalculator() {
           { label: "Frete Bruto Oferecido", value: `R$ ${offeredFreight.toFixed(2)}` },
           { label: "Preço do Diesel", value: `R$ ${dieselPrice.toFixed(2)}/L` },
           { label: "Média de Consumo (Vazio / Carregado)", value: `${consumptionEmpty} km/l / ${consumptionLoaded} km/l` },
-          { label: "Pedágio (Vazio / Carregado)", value: `R$ ${calculations.tollEmpty.toFixed(2)} / R$ ${calculations.tollLoaded.toFixed(2)}` },
+          { label: "Pedágio (retorno vazio = seu custo / volta carregada = vale do contratante)", value: `R$ ${calculations.tollEmpty.toFixed(2)} / R$ ${calculations.tollLoaded.toFixed(2)} (fora do frete)` },
           { label: "Tempo Estimado de Espera", value: `${waitingHours} horas` },
           { label: "Despesas Extras (Chapa, taxas, agenciamento)", value: `R$ ${helpersAndTaxes.toFixed(2)}` },
         ]}

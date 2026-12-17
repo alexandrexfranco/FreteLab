@@ -8,7 +8,7 @@ export default function PlanejadorViagemCalculator() {
   const [days, setDays] = useState<number>(3);
   const [consumption, setConsumption] = useState<number>(2.5); // km/l
   const [dieselPrice, setDieselPrice] = useState<number>(5.89);
-  const [tolls, setTolls] = useState<number>(150);
+  const [tolls, setTolls] = useState<number>(0); // só pedágio pago pelo transportador; ida carregada é vale do contratante (Lei 10.209/2001)
   const [foodSpend, setFoodSpend] = useState<number>(60); // per day
   const [sleepSpend, setSleepSpend] = useState<number>(100); // per day
 
@@ -97,7 +97,7 @@ export default function PlanejadorViagemCalculator() {
 
           <div>
             <label htmlFor="tolls" className="block text-sm font-semibold text-slate-700 mb-2">
-              Pedágio Total Estimado (R$)
+              Pedágio que saiu do seu bolso (R$)
             </label>
             <input
               id="tolls"
@@ -107,6 +107,9 @@ export default function PlanejadorViagemCalculator() {
               onChange={(e) => setTolls(Number(e.target.value))}
               className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-slate-800 bg-white"
             />
+            <p className="text-xs text-slate-500 mt-1">
+              O pedágio da ida carregada não é custo seu: por lei (Lei nº 10.209/2001), o contratante antecipa o vale-pedágio, separado do frete. Preencha só com pedágio que você efetivamente paga — retorno vazio (eixos suspensos isentos) ou trechos fora do contrato.
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -146,7 +149,7 @@ export default function PlanejadorViagemCalculator() {
               <div className="text-right text-white font-semibold">
                 R$ {dieselTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
               </div>
-              <div>Pedágios Totais:</div>
+              <div>Pedágio pago por você:</div>
               <div className="text-right text-white font-semibold">
                 R$ {tolls.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
               </div>
@@ -195,7 +198,7 @@ export default function PlanejadorViagemCalculator() {
             value: `R$ ${dieselPrice.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}/L`,
           },
           {
-            label: "Tarifa Total de Pedágios",
+            label: "Pedágio pago pelo transportador (retorno vazio/fora do contrato)",
             value: `R$ ${tolls.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
           },
           {
@@ -213,7 +216,7 @@ export default function PlanejadorViagemCalculator() {
             value: `R$ ${dieselTotal.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
           },
           {
-            label: "Gasto com Pedágios na Rota",
+            label: "Pedágio pago pelo transportador",
             value: `R$ ${tolls.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`,
           },
           {
