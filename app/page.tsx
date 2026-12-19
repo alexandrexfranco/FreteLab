@@ -70,7 +70,7 @@ export default function Home() {
     {
       question: "As calculadoras são realmente gratuitas e sem cadastro?",
       answer:
-        "Sim. Todas as 15 calculadoras (frete por km, cubagem, ANTT, etc.) estão disponíveis de forma totalmente gratuita e não exigem login ou cadastramento de dados para serem utilizadas.",
+        "Sim. Todas as mais de 20 calculadoras e simuladores (frete por km, cubagem, ANTT, hora parada etc.) estão disponíveis de forma totalmente gratuita e não exigem login ou cadastramento de dados para serem utilizadas.",
     },
     {
       question: "Como o FreteLab se mantém gratuito?",
