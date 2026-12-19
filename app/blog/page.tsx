@@ -42,6 +42,38 @@ export default async function Page() {
     dbWarning = true;
   }
 
+  // Artigos estáticos (rotas próprias em app/blog/<slug>) que também aparecem no índice.
+  const staticArticles = [
+    {
+      id: "static-diesel-s10-preco",
+      title: "Preço do diesel S10 em 2026: o que muda no seu frete",
+      slug: "diesel-s10-preco",
+      summary:
+        "Diesel S10 a R$ 7,05/L na média ANP de dezembro de 2026: como o preço mexe no custo por km, no gatilho de 5% da tabela ANTT e na sua margem.",
+      published: true,
+      createdAt: "2026-12-19T12:00:00.000Z",
+      coverImageUrl: null,
+      category: { name: "Custos e Diesel", slug: "custos-e-diesel" },
+      author: { name: "Alexandre Franco", email: "" },
+    },
+    {
+      id: "static-lei-13103-2015-descanso-motorista",
+      title: "Lei 13.103/2015: descanso do motorista, jornada e hora parada",
+      slug: "lei-13103-2015-descanso-motorista",
+      summary:
+        "Jornada de 8h, descanso de 11h ininterruptas, pausa de 30 min a cada 6h e descanso semanal de 35h — com as mudanças do STF na ADI 5322 e a hora parada após 5h de espera.",
+      published: true,
+      createdAt: "2026-12-19T12:00:00.000Z",
+      coverImageUrl: null,
+      category: { name: "Lei do Motorista", slug: "lei-do-motorista" },
+      author: { name: "Alexandre Franco", email: "" },
+    },
+  ];
+  const dbSlugs = new Set(articles.map((art) => art.slug));
+  const allArticles = [...articles, ...staticArticles.filter((art) => !dbSlugs.has(art.slug))].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+
   const faqItems = [
     {
       question: "Qual o objetivo do blog do FreteLab?",
@@ -79,7 +111,7 @@ export default async function Page() {
           )}
 
           {/* Blog Hub with filter search */}
-          <BlogHub initialArticles={articles} />
+          <BlogHub initialArticles={allArticles} />
 
           {/* AdSense Placement */}
           <AdSenseBanner slot="1000000015" minHeight={250} />
