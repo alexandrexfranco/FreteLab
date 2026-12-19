@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface AdSenseBannerProps {
   slot: string;
@@ -15,17 +15,29 @@ export default function AdSenseBanner({
   className = "",
   minHeight,
 }: AdSenseBannerProps) {
-  const [loaded, setLoaded] = useState(false);
+  const [unfilled, setUnfilled] = useState(false);
+  const insRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
     try {
       // @ts-ignore
       (window.adsbygoogle = window.adsbygoogle || []).push({});
-      setLoaded(true);
+
     } catch (err) {
       console.error("AdSense initialization warning", err);
     }
+    // Se o bloco nao for preenchido (ex.: conta em analise), colapsa o espaco
+    // para nao exibir caixa vazia de publicidade ao visitante.
+    const timer = setTimeout(() => {
+      const el = insRef.current;
+      if (!el || el.getAttribute("data-ad-status") !== "filled") {
+        setUnfilled(true);
+      }
+    }, 3000);
+    return () => clearTimeout(timer);
   }, []);
+
+  if (unfilled) return null;
 
   return (
     <div
@@ -37,6 +49,7 @@ export default function AdSenseBanner({
       </span>
       {/* Real AdSense tag */}
       <ins
+        ref={insRef}
         className="adsbygoogle"
         style={{ display: "block", minWidth: "250px", minHeight: `${minHeight}px` }}
         data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-6106386795153028"}

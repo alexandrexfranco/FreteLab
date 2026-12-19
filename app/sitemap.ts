@@ -1,6 +1,9 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 
+// Regenera periodicamente para incluir artigos novos do blog sem novo deploy.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://fretelab.com.br";
 
@@ -12,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/valores-de-frete",
     "/politica-de-privacidade",
     "/termos-de-uso",
+    "/contato",
     "/blog",
     "/ferramentas",
     "/blog/lei-13103-2015-descanso-motorista",
@@ -44,23 +48,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ferramentas/calculadora-custo-pneu",
   ];
 
-  let blogRoutes: string[] = [];
+  let blogEntries: { route: string; lastModified: Date }[] = [];
   try {
     const articles = await prisma.article.findMany({
       where: { published: true },
-      select: { slug: true },
+      select: { slug: true, updatedAt: true, publishedAt: true, createdAt: true },
     });
-    blogRoutes = articles.map((art: { slug: string }) => `/blog/${art.slug}`);
+    blogEntries = articles.map((art) => ({
+      route: `/blog/${art.slug}`,
+      lastModified: art.updatedAt || art.publishedAt || art.createdAt,
+    }));
   } catch (error) {
     console.warn("Database connection warning in sitemap generator:", error);
   }
 
-  const allPages = [...staticPages, ...calculators, ...blogRoutes];
+  const staticEntries = [...staticPages, ...calculators].map((route) => ({
+    route,
+    lastModified: new Date("2026-12-19"),
+  }));
 
-  return allPages.map((route) => ({
+  return [...staticEntries, ...blogEntries].map(({ route, lastModified }) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date("2026-12-15"),
+    lastModified,
     changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : route.startsWith("/ferramentas") ? 0.9 : 0.5,
+    priority: route === "" ? 1.0 : route.startsWith("/ferramentas") ? 0.9 : route.startsWith("/blog/") ? 0.7 : 0.5,
   }));
 }

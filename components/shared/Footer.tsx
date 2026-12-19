@@ -44,7 +44,7 @@ export default function Footer() {
             />
           </Link>
           <p className="text-xs text-slate-500 leading-normal">
-            A maior plataforma brasileira de calculadoras e simuladores logísticos 100% gratuitos para transportadores.
+            Calculadoras e simuladores logísticos gratuitos para transportadores, criados e mantidos por Alexandre Franco.
           </p>
           <div className="text-xs text-slate-500 space-y-2">
             <div>
@@ -55,11 +55,6 @@ export default function Footer() {
               <a href="mailto:contatofretelab@gmail.com" className="text-slate-400 hover:text-white transition-colors">
                 contatofretelab@gmail.com
               </a>
-            </div>
-            <div className="block pt-1">
-              <Link href="/admin/login" className="hover:text-slate-400 transition-colors">
-                Painel Administrativo
-              </Link>
             </div>
           </div>
         </div>
@@ -99,6 +94,9 @@ export default function Footer() {
             <Link href="/termos-de-uso" className="hover:text-white">
               Termos de Uso
             </Link>
+            <Link href="/contato" className="hover:text-white">
+              Contato
+            </Link>
           </div>
         </div>
       </div>
@@ -106,7 +104,7 @@ export default function Footer() {
       {/* Legal Disclaimer Block */}
       <div className="max-w-7xl mx-auto border-t border-slate-900 pt-8 text-center text-[10px] text-slate-600 leading-relaxed">
         <strong>AVISO LEGAL:</strong> Os cálculos, projeções de custos, diesel, pedagio e pisos mínimos simulados no FreteLab
-        são meramente estimativos e informativos, servindo apenas como base de referência preliminar. Não nos responsabilizamos por
+        são meramente estimativos e informativos, servindo apenas como base de referência preliminar. Não me responsabilizo por
         decisões financeiras, fiscais, ou comerciais tomadas com base nestas simulações. Verifique sempre todos os dados da rota antes de
         assinar contratos ou dar partida no veículo.
       </div>

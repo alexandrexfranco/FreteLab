@@ -19,12 +19,12 @@ export default function Page() {
           <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Termos de Uso</h1>
           <p>
             Ao acessar o <strong>FreteLab</strong>, você concorda em cumprir e estar vinculado aos seguintes termos e
-            condições de uso de nossa plataforma.
+            condições de uso desta plataforma, mantida por Alexandre Franco.
           </p>
 
           <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">1. Isenção de Responsabilidade Financeira</h2>
           <p className="font-semibold text-slate-900">
-            Atenção: Os resultados fornecidos por nossas 15 calculadoras são estimativas matemáticas baseadas em médias
+            Atenção: Os resultados fornecidos pelas calculadoras e simuladores são estimativas matemáticas baseadas em médias
             de mercado, coeficientes gerais e informações inseridas pelo próprio usuário.
           </p>
           <p>
@@ -36,13 +36,13 @@ export default function Page() {
           <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">2. Propriedade Intelectual</h2>
           <p>
             O layout do site, os códigos das calculadoras interativas, as logomarcas e o conteúdo editorial escrito são de propriedade
-            do FreteLab. É proibida a reprodução automática por robôs (scraping) ou cópia integral sem citação de link do FreteLab.
+            de Alexandre Franco, autor do FreteLab. É proibida a reprodução automática por robôs (scraping) ou cópia integral sem citação de link do FreteLab.
           </p>
 
           <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">3. Limitações de Acesso</h2>
           <p>
-            Reservamo-nos o direito de restringir acessos de endereços IP que apresentem comportamentos suspeitos, ataques de negação
-            de serviço (DDoS) ou tentativas de engenharia reversa de nossas APIs.
+            Reservo-me o direito de restringir acessos de endereços IP que apresentem comportamentos suspeitos, ataques de negação
+            de serviço (DDoS) ou tentativas de engenharia reversa das APIs do site.
           </p>
 
           <h2 className="text-2xl font-bold text-slate-800 mt-8 mb-4">4. Dúvidas e Contato</h2>
