@@ -71,22 +71,8 @@ export default function Page() {
     },
   ];
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
       <SEOBreadcrumb
         items={[
           { name: "Ferramentas", item: "/ferramentas" },
@@ -95,6 +81,14 @@ export default function Page() {
       />
       <CalculatorLayout
         title="Vale a Pena Rodar? Simulador de Viabilidade e Negociação de Frete"
+        quickAnswer={
+          <>
+            compare a oferta com o piso mínimo da ANTT (Portaria SUROC nº 22/2026), o seu custo de
+            referência e a média CONAB da rota. Abaixo do piso, é vermelho e não vale rodar; acima
+            do custo com margem, é verde. O pedágio da ida fica fora da conta: é vale-pedágio do
+            contratante, separado do frete (Lei 10.209/2001).
+          </>
+        }
         description="Digite a oferta que você recebeu e veja na hora, no semáforo do frete, se ela cobre o piso mínimo da ANTT, seus custos reais e a média da rota — com contraproposta pronta para o WhatsApp."
         faqSection={<FAQAccordion items={faqItems} id="vale-a-pena-rodar" />}
         seoContent={

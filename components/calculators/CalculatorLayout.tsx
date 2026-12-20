@@ -12,6 +12,7 @@ const FERRAMENTAS_RELACIONADAS = [
 interface CalculatorLayoutProps {
   title: string;
   description: string;
+  quickAnswer?: ReactNode;
   children: ReactNode;
   seoContent: ReactNode;
   faqSection: ReactNode;
@@ -20,6 +21,7 @@ interface CalculatorLayoutProps {
 export default function CalculatorLayout({
   title,
   description,
+  quickAnswer,
   children,
   seoContent,
   faqSection,
@@ -52,6 +54,12 @@ export default function CalculatorLayout({
           <p className="text-base md:text-lg text-slate-600 max-w-3xl leading-relaxed">
             {description}
           </p>
+          {quickAnswer && (
+            <div className="mt-5 max-w-3xl bg-emerald-50 border border-emerald-200 rounded-xl px-5 py-4 text-base text-slate-800 leading-relaxed">
+              <strong className="text-emerald-800">Resposta curta: </strong>
+              {quickAnswer}
+            </div>
+          )}
         </header>
 
         {/* Operational Calculator Panel */}

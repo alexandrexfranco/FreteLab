@@ -18,6 +18,14 @@ export default function Page() {
         <div className="max-w-4xl mx-auto bg-white p-6 md:p-12 rounded-2xl border border-slate-200 shadow-sm prose prose-slate">
           <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">Sobre o FreteLab</h1>
           <p className="text-lg text-slate-600 leading-relaxed">
+            O <strong>FreteLab</strong> é o meu site de calculadoras gratuitas de frete para
+            caminhoneiros autônomos e transportadoras, sem cadastro: hora parada/estadia (Lei
+            11.442/2007, R$ 2,50/t·h em 2026), piso mínimo ANTT (Portaria SUROC nº 22/2026, tabelas
+            A–D), custo por km, cubagem, pedágio e vale-pedágio, valores de frete por rota (CONAB)
+            e o simulador &quot;Vale a pena rodar?&quot;, que cruza a oferta do embarcador com o
+            piso ANTT, o custo de referência e a média CONAB da rota.
+          </p>
+          <p className="text-lg text-slate-600 leading-relaxed">
             O <strong>FreteLab</strong> nasceu com um propósito claro: democratizar o acesso a ferramentas e
             informações técnicas para o ecossistema do transporte rodoviário de cargas no Brasil.
           </p>

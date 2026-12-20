@@ -78,6 +78,9 @@ export default async function Page({ params }: PageProps) {
     "@type": "BlogPosting",
     "headline": article.title,
     "description": article.summary,
+    "inLanguage": "pt-BR",
+    "mainEntityOfPage": `https://fretelab.com.br/blog/${article.slug}`,
+    "image": (article as any).coverImageUrl || "https://fretelab.com.br/logo-fretelab.svg",
     "datePublished": article.publishedAt?.toISOString() || article.createdAt.toISOString(),
     "dateModified": article.updatedAt.toISOString(),
     "author": {
@@ -91,6 +94,7 @@ export default async function Page({ params }: PageProps) {
     "publisher": {
       "@type": "Organization",
       "name": "FreteLab",
+      "url": "https://fretelab.com.br",
       "logo": {
         "@type": "ImageObject",
         "url": "https://fretelab.com.br/logo-fretelab.svg",

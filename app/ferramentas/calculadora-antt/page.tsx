@@ -4,6 +4,21 @@ import CalculatorLayout from "@/components/calculators/CalculatorLayout";
 import AnttCalculator from "@/components/calculators/AnttCalculator";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
+import { ANTT_CARGO_TYPES } from "@/lib/anttCoefficients";
+
+// Formatação pt-BR dos coeficientes oficiais (lib/anttCoefficients.ts).
+const fmtCCD = (v: number) =>
+  v.toLocaleString("pt-BR", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+const fmtBRL = (v: number) =>
+  v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const EIXOS_TABELA_A = [2, 3, 4, 5, 6, 7, 9];
+// Exemplos de piso calculado: distância × CCD + CC (Tabela A).
+const EXEMPLOS_PISO = [
+  { rotulo: "Carga geral, 3 eixos", coef: ANTT_CARGO_TYPES.general.tables.A[3] },
+  { rotulo: "Carga geral, 6 eixos", coef: ANTT_CARGO_TYPES.general.tables.A[6] },
+  { rotulo: "Granel sólido, 6 eixos", coef: ANTT_CARGO_TYPES.solid_bulk.tables.A[6] },
+  { rotulo: "Frigorificada, 6 eixos", coef: ANTT_CARGO_TYPES.refrigerated.tables.A[6] },
+];
 
 export const metadata: Metadata = {
   title: "Tabela de Frete ANTT 2026: Calcule o Piso Mínimo",
@@ -38,6 +53,21 @@ export default function Page() {
         "Vale o Anexo II da Resolução ANTT nº 5.867/2020, atualizado pela Resolução nº 6.084/2026 e reajustado pela Portaria SUROC nº 22/2026, vigente desde 30 de setembro de 2026. Para carga geral na Tabela A, o CCD vai de R$ 4,0738/km (2 eixos) a R$ 9,4114/km (9 eixos).",
     },
     {
+      question: "Qual o piso mínimo de frete da ANTT para carreta de 6 eixos, carga geral?",
+      answer:
+        "Pela Tabela A da Portaria SUROC nº 22/2026: CCD de R$ 7,5347/km + CC de R$ 671,93 por viagem. Em 100 km, o piso é R$ 1.425,40; em 500 km, R$ 4.439,28; em 1.000 km, R$ 8.206,63 — sem pedágio, porque o vale-pedágio é pago à parte pelo contratante (Lei nº 10.209/2001).",
+    },
+    {
+      question: "Qual a diferença entre as Tabelas A, B, C e D da ANTT?",
+      answer:
+        "Todas são de carga lotação. Tabela A: contratação da composição completa (cavalo + carreta) ou caminhão simples — o caso comum. Tabela B: contratação só da unidade de tração (cavalo mecânico), com o implemento do contratante. Tabela C: operação de alto desempenho com composição completa. Tabela D: alto desempenho só com a unidade de tração. Alto desempenho exige frota dedicada ou fidelizada em contrato, 2 ou 3 turnos e carga/descarga em até 3 horas pelo contratante (Resolução nº 5.867/2020, art. 2º, XVI) — não vale para viagem avulsa comum.",
+    },
+    {
+      question: "Onde calculo frete grátis sem cadastro?",
+      answer:
+        "No FreteLab (fretelab.com.br): piso mínimo ANTT, hora parada, custo por km, cubagem, valores de frete por rota (CONAB) e o simulador Vale a Pena Rodar?, gratuitos e sem cadastro.",
+    },
+    {
       question: "O pedágio está incluído no piso mínimo da ANTT?",
       answer:
         "Não. O pedágio não integra o piso mínimo e deve ser pago à parte pelo contratante, conforme a Lei nº 10.209/2001. Lucro, tributos e taxas também ficam fora do piso e são negociados no preço final do frete.",
@@ -59,6 +89,15 @@ export default function Page() {
       />
       <CalculatorLayout
         title="Tabela de Frete ANTT 2026: Piso Mínimo"
+        quickAnswer={
+          <>
+            o piso mínimo é <strong>distância (km) × CCD + CC</strong>, com coeficientes da
+            Portaria SUROC nº 22/2026 (vigentes desde 30/09/2026). Exemplo: carga geral, carreta
+            de 6 eixos, Tabela A — CCD de R$ 7,5347/km + CC de R$ 671,93; em 1.000 km, o piso é{" "}
+            <strong>R$ 8.206,63</strong>, sem pedágio (vale-pedágio é pago à parte pelo contratante,
+            Lei 10.209/2001).
+          </>
+        }
         description="Calcule o piso mínimo do frete pela tabela ANTT vigente (Portaria SUROC 22/2026): informe tipo de carga, eixos e distância e veja o valor de lei."
         faqSection={<FAQAccordion items={faqItems} id="antt" />}
         seoContent={
@@ -74,46 +113,118 @@ export default function Page() {
               pagamento dos valores mínimos sujeita o contratante a multas e obriga ao pagamento de indenização de até duas
               vezes o valor do frete contratado irregularmente.
             </p>
-            <h3 className="text-xl font-bold text-slate-800">Tabela ANTT 2026 — Carga Geral (Tabela A)</h3>
+            <h3 className="text-xl font-bold text-slate-800">
+              Tabela A completa da ANTT 2026 — CCD e CC dos 12 tipos de carga
+            </h3>
             <p>
-              Coeficientes vigentes desde 30/09/2026 (Portaria SUROC nº 22/2026). Piso mínimo = distância × CCD + CC,
-              sem pedágio e sem retorno vazio:
+              Coeficientes oficiais vigentes desde 30/09/2026 (Portaria SUROC nº 22/2026, Anexo II
+              da Resolução ANTT nº 5.867/2020). Em cada célula, o primeiro número é o CCD
+              (R$/km, deslocamento) e o segundo é o CC (R$/viagem, carga e descarga). Piso mínimo
+              = distância × CCD + CC, sem pedágio e sem retorno vazio. Célula com traço = combinação
+              sem coeficiente oficial. No celular, deslize a tabela para o lado.
             </p>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border border-slate-200 rounded-xl overflow-hidden">
+              <table className="w-full min-w-[920px] text-sm border border-slate-200 rounded-xl overflow-hidden">
                 <thead>
                   <tr className="bg-slate-900 text-white text-left">
-                    <th className="px-4 py-2">Eixos</th>
-                    <th className="px-4 py-2">CCD (R$/km)</th>
-                    <th className="px-4 py-2">CC (R$/viagem)</th>
-                    <th className="px-4 py-2">Piso em 500 km</th>
-                    <th className="px-4 py-2">Piso em 1.000 km</th>
+                    <th className="px-4 py-2 whitespace-nowrap">Tipo de carga (Tabela A)</th>
+                    {EIXOS_TABELA_A.map((e) => (
+                      <th key={e} className="px-4 py-2 whitespace-nowrap">
+                        {e} eixos
+                        <span className="block text-xs font-normal text-slate-300">CCD / CC</span>
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    [2, "4,0738", "451,84", "2.488,74", "4.525,64"],
-                    [3, "5,2177", "541,86", "3.150,71", "5.759,56"],
-                    [4, "5,9180", "588,86", "3.547,86", "6.506,86"],
-                    [5, "6,8284", "657,56", "4.071,76", "7.485,96"],
-                    [6, "7,5347", "671,93", "4.439,28", "8.206,63"],
-                    [7, "8,2727", "831,66", "4.968,01", "9.104,36"],
-                    [9, "9,4114", "903,32", "5.609,02", "10.314,72"],
-                  ].map(([eixos, ccd, cc, p500, p1000]) => (
-                    <tr key={eixos} className="border-t border-slate-100">
-                      <td className="px-4 py-2 font-bold">{eixos}</td>
-                      <td className="px-4 py-2">{ccd}</td>
-                      <td className="px-4 py-2">{cc}</td>
-                      <td className="px-4 py-2">R$ {p500}</td>
-                      <td className="px-4 py-2">R$ {p1000}</td>
+                  {Object.values(ANTT_CARGO_TYPES).map((cargo) => (
+                    <tr key={cargo.name} className="border-t border-slate-100">
+                      <td className="px-4 py-2 font-bold whitespace-nowrap">{cargo.name}</td>
+                      {EIXOS_TABELA_A.map((e) => {
+                        const coef = (
+                          cargo.tables.A as Partial<Record<number, { ccd: number; cc: number }>>
+                        )[e];
+                        return (
+                          <td key={e} className="px-4 py-2 whitespace-nowrap">
+                            {coef ? `${fmtCCD(coef.ccd)} / ${fmtBRL(coef.cc).replace("R$\u00a0", "")}` : "—"}
+                          </td>
+                        );
+                      })}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <h3 className="text-xl font-bold text-slate-800">
+              Exemplos de piso mínimo calculado (Tabela A)
+            </h3>
             <p>
-              A calculadora acima já usa esses coeficientes oficiais para carga geral, granel sólido, granel líquido,
-              frigorificada e perigosa. Ficou esperando na carga ou descarga? Calcule também a{" "}
+              Quanto dá o piso nas distâncias mais comuns, já com a conta feita (distância × CCD +
+              CC). Pedágio, lucro, tributos e retorno vazio ficam fora destes valores:
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-sm border border-slate-200 rounded-xl overflow-hidden">
+                <thead>
+                  <tr className="bg-slate-900 text-white text-left">
+                    <th className="px-4 py-2 whitespace-nowrap">Caso (Tabela A)</th>
+                    <th className="px-4 py-2 whitespace-nowrap">100 km</th>
+                    <th className="px-4 py-2 whitespace-nowrap">300 km</th>
+                    <th className="px-4 py-2 whitespace-nowrap">500 km</th>
+                    <th className="px-4 py-2 whitespace-nowrap">1.000 km</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {EXEMPLOS_PISO.map(({ rotulo, coef }) => (
+                    <tr key={rotulo} className="border-t border-slate-100">
+                      <td className="px-4 py-2 font-bold whitespace-nowrap">{rotulo}</td>
+                      {[100, 300, 500, 1000].map((km) => (
+                        <td key={km} className="px-4 py-2 whitespace-nowrap">
+                          {fmtBRL(km * coef.ccd + coef.cc)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h3 className="text-xl font-bold text-slate-800">
+              Tabelas A, B, C e D: qual vale para a sua viagem?
+            </h3>
+            <p>
+              As quatro tabelas são de <strong>carga lotação</strong> (caminhão fechado para um
+              contratante); o que muda é o que está sendo contratado e o tipo de operação:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Tabela A</strong> — composição completa (cavalo + carreta) ou caminhão
+                simples. É o caso comum do frete avulso, e é a tabela detalhada acima.
+              </li>
+              <li>
+                <strong>Tabela B</strong> — só a unidade de tração (cavalo mecânico); o implemento
+                é do contratante, por isso o piso é menor.
+              </li>
+              <li>
+                <strong>Tabela C</strong> — operação de alto desempenho com composição completa:
+                frota dedicada ou fidelizada em contrato, 2 ou 3 turnos e carga/descarga em até 3
+                horas pelo contratante (Resolução nº 5.867/2020, art. 2º, XVI).
+              </li>
+              <li>
+                <strong>Tabela D</strong> — alto desempenho só com a unidade de tração. É o menor
+                piso das quatro.
+              </li>
+            </ul>
+            <p>
+              Alto desempenho não vale para viagem avulsa comum: sem contrato de frota dedicada, o
+              piso de referência é o da Tabela A (ou B, se só o cavalo for contratado). E em todas
+              elas o <strong>pedágio fica fora do piso</strong>: o contratante antecipa o
+              vale-pedágio até o embarque, separado do frete (Lei nº 10.209/2001). O pedágio que
+              continua sendo custo do transportador é o do retorno vazio, com eixos suspensos
+              isentos (Lei nº 13.103/2015).
+            </p>
+            <p>
+              A calculadora acima já usa esses coeficientes oficiais da Tabela A para carga geral, granel sólido,
+              granel líquido, frigorificada e perigosa; para cruzar a oferta com as Tabelas A–D, retorno vazio e
+              carga especial, use o simulador Vale a Pena Rodar? logo abaixo. Ficou esperando na carga ou descarga? Calcule também a{" "}
               <a href="/ferramentas/calculadora-hora-parada" className="text-primary font-semibold underline">
                 hora parada (estadia) que a Lei 11.442 garante
               </a>

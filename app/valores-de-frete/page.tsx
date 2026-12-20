@@ -58,6 +58,10 @@ export default function Page() {
         "Não necessariamente. No piso da ANTT, o pedágio fica fora e é pago à parte pelo contratante (Lei nº 10.209/2001). Nos preços praticados coletados pela CONAB, as condições variam por negociação. Some o pedágio da rota separadamente na calculadora de pedágio.",
     },
     {
+      question: "Quanto está o frete por tonelada de Sorriso para Santos?",
+      answer: `Em ${CONAB_FRETES.mesReferencia}, o frete praticado de Sorriso (MT) para Santos (SP) foi de R$ 510 por tonelada, segundo a CONAB (${CONAB_FRETES.boletim}), para uma rota de 1.961 km. É preço praticado coletado no mercado, não tabela oficial de preço: o mínimo legal da viagem é o piso da ANTT.`,
+    },
+    {
       question: "Com que frequência os valores são atualizados?",
       answer:
         "A tabela da CONAB é atualizada todo mês, quando sai o novo Boletim Logístico. O piso da ANTT é reajustado ao menos duas vezes por ano e sempre que o diesel varia mais de 5%.",
@@ -75,6 +79,13 @@ export default function Page() {
           <p className="text-sm text-slate-500 mb-6">
             Atualizado em {CONAB_FRETES.atualizadoEm} — dados CONAB de {CONAB_FRETES.mesReferencia}.
           </p>
+          <div className="mb-10 bg-emerald-50 border border-emerald-200 rounded-xl px-5 py-4 text-base text-slate-800 leading-relaxed">
+            <strong className="text-emerald-800">Resposta curta: </strong>
+            em {CONAB_FRETES.mesReferencia}, o frete praticado de Sorriso (MT) para Santos (SP) foi
+            de <strong>R$ 510 por tonelada</strong> e o de Cascavel (PR) para Paranaguá (PR), de{" "}
+            <strong>R$ 195/t</strong> (CONAB, {CONAB_FRETES.boletim}). A tabela completa das 23
+            rotas está logo abaixo; o piso mínimo legal é o da ANTT (Portaria SUROC nº 22/2026).
+          </div>
           <div className="space-y-5 text-base md:text-lg text-slate-700 leading-relaxed mb-10">
             <p>
               Quanto vale um frete? Depende de qual número você procura. O{" "}

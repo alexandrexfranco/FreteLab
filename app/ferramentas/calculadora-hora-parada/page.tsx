@@ -33,6 +33,16 @@ export default function Page() {
         "O valor de referência estabelecido na Lei nº 11.442 é reajustado anualmente pelo INPC acumulado. Em 2026, o valor vigente é de R$ 2,50 por tonelada/hora ou fração (Nota Técnica SUROC nº 4102/2026 da ANTT, reajuste de 3,76% pelo INPC), calculado sobre a capacidade total de carga do veículo. O cálculo deve ser feito proporcionalmente sobre a capacidade total do caminhão, mesmo que a carga transportada seja menor.",
     },
     {
+      question: "Quanto vale a hora parada do caminhão em 2026?",
+      answer:
+        "R$ 2,50 por tonelada/hora ou fração (ANTT, Nota Técnica SUROC nº 4102/2026), devido após 5 horas de espera para carga ou descarga (Lei 11.442/2007, art. 11), sobre a capacidade total do veículo. Exemplo: carreta de 32 t com 4 horas excedentes = 32 × 4 × R$ 2,50 = R$ 320. Com 8 horas excedentes, a mesma carreta recebe R$ 640.",
+    },
+    {
+      question: "Fiquei 8 horas esperando para descarregar: quanto recebo de estadia?",
+      answer:
+        "As 5 primeiras horas são a franquia legal; restam 3 horas excedentes. O valor é 3 × capacidade do veículo (t) × R$ 2,50. Exemplos em 2026: truck de 14 t = R$ 105; carreta de 27 t = R$ 202,50; carreta de 32 t = R$ 240; bitrem de 40 t = R$ 300.",
+    },
+    {
       question: "Como o transportador deve comprovar o horário de chegada ao destino?",
       answer:
         "A comprovação é feita através de qualquer documento que ateste de forma clara o momento da chegada e apresentação do caminhão na empresa. Podem ser utilizados canhotos das Notas Fiscais com registro manual ou carimbo de data e hora, tickets de pesagem da balança, registros informatizados de controle de portaria ou notificações eletrônicas.",
@@ -54,6 +64,14 @@ export default function Page() {
       />
       <CalculatorLayout
         title="Calculadora de Hora Parada 2026: Valor da Estadia"
+        quickAnswer={
+          <>
+            em 2026, a hora parada vale <strong>R$ 2,50 por tonelada/hora</strong> após 5 horas de
+            espera para carga ou descarga (Lei 11.442/2007, art. 11; ANTT, Nota Técnica SUROC nº
+            4102/2026). Exemplo: carreta de 32 t com 4 horas excedentes = 32 × 4 × R$ 2,50 ={" "}
+            <strong>R$ 320</strong>.
+          </>
+        }
         description="Calcule facilmente o valor da indenização devida por atrasos no carregamento ou descarregamento do caminhão, de acordo com o limite de 5 horas e regras da Lei nº 11.442."
         faqSection={<FAQAccordion items={faqItems} id="hora-parada" />}
         seoContent={
@@ -107,6 +125,7 @@ export default function Page() {
                     ["8 t (toco)", "R$ 20,00", "R$ 80,00", "R$ 160,00"],
                     ["14 t (truck)", "R$ 35,00", "R$ 140,00", "R$ 280,00"],
                     ["27 t (carreta)", "R$ 67,50", "R$ 270,00", "R$ 540,00"],
+                    ["32 t (carreta)", "R$ 80,00", "R$ 320,00", "R$ 640,00"],
                     ["40 t (bitrem)", "R$ 100,00", "R$ 400,00", "R$ 800,00"],
                   ].map(([cap, h, h4, h8]) => (
                     <tr key={cap} className="border-t border-slate-100">

@@ -1,5 +1,3 @@
-import Script from "next/script";
-
 interface FAQItem {
   question: string;
   answer: string;
@@ -27,7 +25,7 @@ export default function FAQAccordion({ items, id }: FAQAccordionProps) {
 
   return (
     <>
-      <Script
+      <script
         id={`schema-faq-${id}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

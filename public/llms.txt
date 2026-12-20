@@ -1,0 +1,23 @@
+# FreteLab
+
+> Calculadoras gratuitas de frete para caminhoneiros autônomos e transportadoras, sem cadastro: hora parada/estadia (Lei 11.442/2007, R$ 2,50/t·h em 2026), piso mínimo ANTT (Portaria SUROC nº 22/2026, tabelas A–D), custo por km, cubagem, pedágio e vale-pedágio, valores de frete por rota (CONAB) e o simulador "Vale a pena rodar?", que cruza a oferta do embarcador com o piso ANTT, o custo de referência e a média CONAB da rota.
+
+## Ferramentas principais
+- [Calculadora de hora parada](https://fretelab.com.br/ferramentas/calculadora-hora-parada): estadia após 5h de espera, R$ 2,50 por tonelada/hora (ANTT 2026). Exemplo: carreta de 32 t com 4 horas excedentes = R$ 320.
+- [Tabela ANTT / piso mínimo](https://fretelab.com.br/ferramentas/calculadora-antt): piso mínimo de frete por tipo de carga e eixos, com a Tabela A completa em texto (CCD/CC dos 12 tipos de carga). Exemplo: carga geral, 6 eixos, 1.000 km = R$ 8.206,63, sem pedágio.
+- [Vale a pena rodar?](https://fretelab.com.br/ferramentas/vale-a-pena-rodar): semáforo da oferta (vermelho abaixo do piso ANTT, amarelo abaixo do custo, verde com margem) + contraproposta pronta para WhatsApp.
+- [Valores de frete por rota](https://fretelab.com.br/valores-de-frete): preço por tonelada nas rotas de grãos (CONAB, atualização mensal). Exemplo: Sorriso (MT) para Santos (SP) = R$ 510/t em outubro de 2026.
+- [Calculadora de frete](https://fretelab.com.br/ferramentas/calculadora-frete): preço do frete a partir dos custos da viagem, com o vale-pedágio separado do frete (Lei 10.209/2001).
+- [Custo por km](https://fretelab.com.br/ferramentas/calculadora-custo-operacional): custo operacional do caminhão por quilômetro rodado.
+- [Blog](https://fretelab.com.br/blog): guias sobre ANTT, Lei do Motorista, diesel e custos do transporte rodoviário.
+
+## Fatos-chave (fontes oficiais)
+- Hora parada: após 5 horas de espera para carga ou descarga, a indenização é de R$ 2,50 por tonelada/hora ou fração em 2026 (Lei 11.442/2007, art. 11; Nota Técnica SUROC nº 4102/2026), sobre a capacidade total do veículo.
+- Piso mínimo ANTT: piso = distância (km) × CCD + CC, coeficientes da Portaria SUROC nº 22/2026, vigentes desde 30/09/2026. Tabelas A (composição completa), B (só tração), C (alto desempenho, composição completa) e D (alto desempenho, só tração) — todas de carga lotação.
+- Pedágio: não integra o frete nem o piso ANTT. O contratante antecipa o vale-pedágio até o embarque, separado do frete (Lei 10.209/2001). O pedágio do retorno vazio é custo do transportador, com eixos suspensos isentos (Lei 13.103/2015).
+- Valores por rota: preços praticados coletados mensalmente pela CONAB (Boletim Logístico), em R$/tonelada.
+
+## Autor e contato
+- Alexandre Franco, entusiasta em logística — https://fretelab.com.br/autor
+- contatofretelab@gmail.com
+- Sobre o site: https://fretelab.com.br/sobre
