@@ -52,8 +52,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <meta name="google-adsense-account" content="ca-pub-6106386795153028" />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6106386795153028" crossOrigin="anonymous"></script>
+        <meta name="google-adsense-account" content="ca-pub-5289679295360370" />
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5289679295360370" crossOrigin="anonymous"></script>
         {/* Preconnect to external API and AdSense domains */}
         <link rel="preconnect" href="https://fipe.parallelum.com.br" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fipe.parallelum.com.br" />
