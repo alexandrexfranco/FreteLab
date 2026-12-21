@@ -44,7 +44,7 @@ export default function Footer() {
             />
           </Link>
           <p className="text-xs text-slate-500 leading-normal">
-            Calculadoras e simuladores logísticos gratuitos para transportadores, criados e mantidos por Alexandre Franco.
+            Calculadoras e simuladores logísticos gratuitos para transportadores, que eu, Alexandre Franco, criei e mantenho.
           </p>
           <div className="text-xs text-slate-500 space-y-2">
             <div>

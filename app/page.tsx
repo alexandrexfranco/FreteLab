@@ -70,7 +70,7 @@ export default function Home() {
     {
       question: "As calculadoras são realmente gratuitas e sem cadastro?",
       answer:
-        "Sim. Todas as mais de 20 calculadoras e simuladores (frete por km, cubagem, ANTT, hora parada etc.) estão disponíveis de forma totalmente gratuita e não exigem login ou cadastramento de dados para serem utilizadas.",
+        "Sim. Todas as 15 calculadoras (frete por km, cubagem, ANTT, etc.) estão disponíveis de forma totalmente gratuita e não exigem login ou cadastramento de dados para serem utilizadas.",
     },
     {
       question: "Como o FreteLab se mantém gratuito?",
@@ -157,7 +157,7 @@ export default function Home() {
             Guias completos e Conteúdos do Setor
           </h2>
           <p className="text-sm md:text-base text-slate-500">
-            Aprenda a gerir sua frota de transporte rodoviário com artigos e materiais escritos por Alexandre Franco, entusiasta em logística.
+            Aprenda a gerir sua frota de transporte rodoviário com os artigos e materiais que eu escrevo — Alexandre Franco, entusiasta em logística.
           </p>
         </header>
 

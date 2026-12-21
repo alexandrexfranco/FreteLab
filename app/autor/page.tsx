@@ -4,7 +4,7 @@ import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 export const metadata: Metadata = {
   title: "Quem Escreve: Alexandre Franco",
   description:
-    "Conheça Alexandre Franco, entusiasta em logística e autor do FreteLab. Curso Graduação em Logística na UniFatecie, Tecnólogo em Inteligência Artificial na GRAN e Técnico em Informática para Internet no IFSC.",
+    "Eu sou Alexandre Franco, entusiasta em logística e autor do FreteLab. Curso Graduação em Logística na UniFatecie, Tecnólogo em Inteligência Artificial na GRAN e Técnico em Informática para Internet no IFSC.",
   alternates: {
     canonical: "/autor",
   },
