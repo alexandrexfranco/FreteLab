@@ -2,6 +2,15 @@
 
 import { useEffect, useState } from "react";
 
+// Espaços de anúncio desligados em 22/12/2026 a pedido do Alexandre:
+// a conta do AdSense ainda não foi aprovada e os slots são placeholders,
+// então as caixas apareciam vazias ("Publicidade") para o visitante.
+// O snippet de verificação, a metatag e o ads.txt continuam no layout.
+// Para reativar após a aprovação: trocar ADS_ENABLED para true e substituir
+// os slots placeholder (1000000000, 1000000001, ...) pelos blocos reais
+// criados no painel do AdSense.
+const ADS_ENABLED = false;
+
 interface AdSenseBannerProps {
   slot: string;
   format?: "auto" | "fluid" | "rectangle";
@@ -18,6 +27,7 @@ export default function AdSenseBanner({
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    if (!ADS_ENABLED) return;
     try {
       // @ts-ignore
       (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -26,6 +36,8 @@ export default function AdSenseBanner({
       console.error("AdSense initialization warning", err);
     }
   }, []);
+
+  if (!ADS_ENABLED) return null;
 
   return (
     <div
