@@ -1,5 +1,10 @@
 "use client";
 
+// Sem portão de montagem (isMounted): o painel renderiza já no servidor com
+// os valores iniciais e o useEffect só preenche os campos depois. Antes, o
+// placeholder "Carregando..." era trocado pelo painel completo após a
+// hidratação e empurrava o conteúdo abaixo (CLS alto, PageSpeed 25/12/2026).
+
 import { useState, useEffect } from "react";
 import PrintReportTemplate from "../shared/PrintReportTemplate";
 
@@ -8,7 +13,6 @@ export default function HoraParadaCalculator() {
   const [dischargeTime, setDischargeTime] = useState<string>("");
   const [capacity, setCapacity] = useState<number | "">(15);
   const [rate, setRate] = useState<number>(2.5); // R$ 2,50/ton/hour default (2026 update)
-  const [isMounted, setIsMounted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Result state
@@ -24,7 +28,6 @@ export default function HoraParadaCalculator() {
 
   // Set default values only on client to avoid Next.js hydration mismatch
   useEffect(() => {
-    setIsMounted(true);
     const now = new Date();
     const todayStr = now.toISOString().slice(0, 10); // YYYY-MM-DD
     setArrivalTime(`${todayStr}T08:00`);
@@ -110,13 +113,6 @@ export default function HoraParadaCalculator() {
     setError(null);
   };
 
-  if (!isMounted) {
-    return (
-      <div className="w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-12 text-white animate-pulse min-h-[500px] flex items-center justify-center">
-        <p className="text-slate-400">Carregando calculadora...</p>
-      </div>
-    );
-  }
 
   return (
     <>

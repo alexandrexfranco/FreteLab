@@ -1,5 +1,10 @@
 "use client";
 
+// Sem portão de montagem (isMounted): o painel renderiza já no servidor com
+// os valores iniciais e o useEffect só preenche os campos depois. Antes, o
+// placeholder "Carregando..." era trocado pelo painel completo após a
+// hidratação e empurrava o conteúdo abaixo (CLS alto, PageSpeed 25/12/2026).
+
 import { useState, useEffect } from "react";
 import PrintReportTemplate from "../shared/PrintReportTemplate";
 
@@ -32,7 +37,6 @@ interface VehicleDetails {
 
 export default function TabelaFipeCaminhoes() {
   const [activeTab, setActiveTab] = useState<"modelo" | "codigo">("modelo");
-  const [isMounted, setIsMounted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // STEP BY MODEL STATE
@@ -60,7 +64,6 @@ export default function TabelaFipeCaminhoes() {
 
   // 1. Mount and Fetch Brands
   useEffect(() => {
-    setIsMounted(true);
     fetchBrands();
   }, []);
 
@@ -248,13 +251,6 @@ export default function TabelaFipeCaminhoes() {
     }
   };
 
-  if (!isMounted) {
-    return (
-      <div className="w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-12 text-white animate-pulse min-h-[450px] flex items-center justify-center">
-        <p className="text-slate-400">Carregando tabela FIPE...</p>
-      </div>
-    );
-  }
 
   return (
     <>

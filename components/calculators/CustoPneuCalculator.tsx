@@ -1,10 +1,14 @@
 "use client";
 
+// Sem portão de montagem (isMounted): o painel renderiza já no servidor com
+// os valores iniciais e o useEffect só preenche os campos depois. Antes, o
+// placeholder "Carregando..." era trocado pelo painel completo após a
+// hidratação e empurrava o conteúdo abaixo (CLS alto, PageSpeed 25/12/2026).
+
 import { useState, useEffect } from "react";
 import PrintReportTemplate from "../shared/PrintReportTemplate";
 
 export default function CustoPneuCalculator() {
-  const [isMounted, setIsMounted] = useState(false);
 
   // Input states
   const [priceNew, setPriceNew] = useState<number>(1800);
@@ -36,7 +40,6 @@ export default function CustoPneuCalculator() {
 
   // Dynamic calculations
   useEffect(() => {
-    setIsMounted(true);
 
     const costTire =
       priceNew +
@@ -78,13 +81,6 @@ export default function CustoPneuCalculator() {
     recap3Km,
   ]);
 
-  if (!isMounted) {
-    return (
-      <div className="w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-12 text-white animate-pulse min-h-[500px] flex items-center justify-center">
-        <p className="text-slate-400">Carregando calculadora de pneus...</p>
-      </div>
-    );
-  }
 
   return (
     <>
