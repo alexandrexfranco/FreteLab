@@ -7,34 +7,12 @@ export const metadata: Metadata = {
     "Tabela de frete ANTT 2026, calculadora de hora parada, custo por km, cubagem e pedágio — ferramentas gratuitas para caminhoneiros e transportadoras.",
   alternates: { canonical: "/" },
 };
-import dynamic from "next/dynamic";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
-
-const ToolsSearchList = dynamic(() => import("@/components/shared/ToolsSearchList"), {
-  ssr: true,
-  loading: () => (
-    <div className="space-y-12 animate-pulse">
-      {/* Search Input Placeholder */}
-      <div className="max-w-2xl mx-auto h-14 bg-slate-200/60 rounded-2xl" />
-      {/* Category Pills Placeholder */}
-      <div className="flex flex-wrap justify-center gap-2">
-        {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="w-32 h-9 bg-slate-200/60 rounded-full" />
-        ))}
-      </div>
-      {/* Popular Tools Grid Placeholder */}
-      <div className="space-y-6">
-        <div className="h-4 w-48 bg-slate-200/60 rounded mx-auto md:mx-0" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-44 bg-slate-200/60 rounded-2xl" />
-          ))}
-        </div>
-      </div>
-    </div>
-  ),
-});
+// Import estático (sem next/dynamic): o placeholder de loading era muito
+// mais baixo que a lista real e, ao ser trocado pelo conteúdo, empurrava
+// tudo abaixo dele — causa do CLS alto medido no PageSpeed (25/12/2026).
+import ToolsSearchList from "@/components/shared/ToolsSearchList";
 
 const BLOG_ARTICLES = [
   {
@@ -114,7 +92,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hidden md:block md:col-span-4 bg-slate-800/20 border border-slate-700/50 p-6 rounded-2xl shadow-2xl backdrop-blur-sm text-left">
-            <span className="text-xs font-semibold text-secondary uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-orange-400 uppercase tracking-wider block mb-1">
               Destaque do Mês
             </span>
             <h3 className="font-bold text-lg text-white mb-2">Piso Mínimo ANTT Atualizado</h3>
@@ -123,7 +101,7 @@ export default function Home() {
             </p>
             <Link
               href="/ferramentas/calculadora-antt"
-              className="text-xs font-bold text-secondary hover:text-white flex items-center gap-1 group"
+              className="text-xs font-bold text-orange-400 hover:text-white flex items-center gap-1 group"
             >
               Consultar Tabela ANTT <span className="group-hover:translate-x-1 transition-transform">→</span>
             </Link>
@@ -142,7 +120,7 @@ export default function Home() {
           <h2 className="text-2xl md:text-4xl font-extrabold text-slate-950 tracking-tight mb-3">
             Nossas Calculadoras e Simuladores
           </h2>
-          <p className="text-sm md:text-base text-slate-500 max-w-2xl mx-auto">
+          <p className="text-sm md:text-base text-slate-600 max-w-2xl mx-auto">
             Utilize nosso buscador inteligente abaixo ou filtre por categorias para encontrar a calculadora ideal para sua operação logística.
           </p>
         </header>
@@ -156,7 +134,7 @@ export default function Home() {
           <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
             Guias completos e Conteúdos do Setor
           </h2>
-          <p className="text-sm md:text-base text-slate-500">
+          <p className="text-sm md:text-base text-slate-600">
             Aprenda a gerir sua frota de transporte rodoviário com os artigos e materiais que eu escrevo — Alexandre Franco, entusiasta em logística.
           </p>
         </header>

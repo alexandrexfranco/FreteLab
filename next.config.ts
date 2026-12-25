@@ -4,6 +4,22 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
   },
+  // Cache longo para imagens estáticas da pasta public (logo, ícone, foto do
+  // autor): sem "immutable" de propósito, porque os arquivos mantêm o mesmo
+  // nome/URL se a arte mudar um dia — 30 dias + revalidação em segundo plano.
+  async headers() {
+    return [
+      {
+        source: "/:all*(svg|png|jpg|jpeg|webp|ico)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000, stale-while-revalidate=86400",
+          },
+        ],
+      },
+    ];
+  },
   // URLs antigas (pré-reestruturação para /ferramentas) que ainda recebem
   // impressões/cliques no Google: redirecionar 301 para preservar o ranking.
   async redirects() {

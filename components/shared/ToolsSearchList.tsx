@@ -307,7 +307,7 @@ export default function ToolsSearchList() {
       <div className="max-w-4xl mx-auto space-y-6">
         <div className="relative w-full max-w-2xl mx-auto">
           {/* Lupa SVG */}
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 select-none">
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 select-none">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -318,7 +318,7 @@ export default function ToolsSearchList() {
             placeholder="Qual conta você precisa fazer? (Ex: frete, cubagem, estadia...)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-12 pr-10 py-4 bg-white border border-slate-200 rounded-2xl shadow-sm focus:outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary text-slate-800 placeholder-slate-400 transition-all text-sm md:text-base font-medium"
+            className="w-full pl-12 pr-10 py-4 bg-white border border-slate-200 rounded-2xl shadow-sm focus:outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary text-slate-800 placeholder-slate-500 transition-all text-sm md:text-base font-medium"
           />
 
           {/* Clear search 'x' button */}
@@ -376,7 +376,7 @@ export default function ToolsSearchList() {
         ) : isSearchingOrFiltered ? (
           /* Unified grid search result view */
           <div className="space-y-6">
-            <h3 className="text-sm font-bold text-slate-500 uppercase tracking-widest text-center md:text-left">
+            <h3 className="text-sm font-bold text-slate-600 uppercase tracking-widest text-center md:text-left">
               Calculadoras Encontradas ({filteredTools.length})
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -412,7 +412,7 @@ export default function ToolsSearchList() {
           <div className="space-y-12">
             {/* 1. Popular section */}
             <div className="space-y-6">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest text-center md:text-left">
+              <h3 className="text-xs font-bold text-slate-600 uppercase tracking-widest text-center md:text-left">
                 Ferramentas mais Utilizadas
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -439,7 +439,7 @@ export default function ToolsSearchList() {
 
             {/* 2. All others list directory */}
             <div className="space-y-6 pt-6 border-t border-slate-200/40">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest text-center md:text-left">
+              <h3 className="text-xs font-bold text-slate-600 uppercase tracking-widest text-center md:text-left">
                 Todas as Ferramentas Logísticas
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

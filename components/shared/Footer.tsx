@@ -40,13 +40,15 @@ export default function Footer() {
               alt="FreteLab"
               width={640}
               height={144}
+              loading="lazy"
+              decoding="async"
               className="h-10 w-auto"
             />
           </Link>
-          <p className="text-xs text-slate-500 leading-normal">
+          <p className="text-xs text-slate-400 leading-normal">
             Calculadoras e simuladores logísticos gratuitos para transportadores, que eu, Alexandre Franco, criei e mantenho.
           </p>
-          <div className="text-xs text-slate-500 space-y-2">
+          <div className="text-xs text-slate-400 space-y-2">
             <div>
               © {new Date().getFullYear()} FreteLab. Todos os direitos reservados.
             </div>
@@ -102,7 +104,7 @@ export default function Footer() {
       </div>
 
       {/* Legal Disclaimer Block */}
-      <div className="max-w-7xl mx-auto border-t border-slate-900 pt-8 text-center text-[10px] text-slate-600 leading-relaxed">
+      <div className="max-w-7xl mx-auto border-t border-slate-900 pt-8 text-center text-[10px] text-slate-400 leading-relaxed">
         <strong>AVISO LEGAL:</strong> Os cálculos, projeções de custos, diesel, pedagio e pisos mínimos simulados no FreteLab
         são meramente estimativos e informativos, servindo apenas como base de referência preliminar. Não me responsabilizo por
         decisões financeiras, fiscais, ou comerciais tomadas com base nestas simulações. Verifique sempre todos os dados da rota antes de
