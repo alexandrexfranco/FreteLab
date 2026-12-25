@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
+import { splitTextParagraphs } from "@/lib/splitLongParagraphs";
 
 export const metadata: Metadata = {
   title: "Preço do Diesel S10 em 2026 e o Impacto no Frete",
@@ -99,25 +100,39 @@ export default function Page() {
             Por <strong>Alexandre Franco</strong>, entusiasta em logística · Atualizado em 19 de dezembro de 2026
           </p>
           <p>
-            Eu acompanho o preço do diesel toda semana porque ele é, disparado, o maior custo de uma viagem — e é
-            ele que move a tabela de piso mínimo da ANTT. Na semana de 13 a 19 de dezembro de 2026, o levantamento
-            semanal da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) apurou o diesel S10 a{" "}
-            <strong>R$ 7,05 por litro</strong> na média dos postos brasileiros, queda de 0,84% sobre a semana
-            anterior. É a quarta semana seguida de recuo, depois de um ano em que o litro chegou a pesar bem mais no
-            bolso de quem roda.
+            Eu acompanho o preço do diesel toda semana porque ele é, disparado, o maior custo de uma viagem — e é ele que move a tabela de piso mínimo da ANTT.
+          </p>
+<p>
+            Na semana de 13 a 19 de dezembro de 2026, a ANP fez novo levantamento semanal.
           </p>
           <p>
-            Neste artigo eu junto o que realmente importa para a sua conta: quanto o diesel está custando, como esse
-            preço entra na tabela da ANTT, qual é o gatilho que reajusta o piso mínimo e o que você precisa
-            recalcular — na alta e na baixa — para não rodar no prejuízo sem perceber.
+            A Agência Nacional do Petróleo, Gás Natural e Biocombustíveis apurou o diesel S10 a{" "} <strong>R$ 7,05 por litro</strong>. É a média dos postos brasileiros.
+          </p>
+          <p>
+            A queda foi de 0,84% sobre a semana anterior.
+          </p>
+          <p>
+            É a quarta semana seguida de recuo, depois de um ano em que o litro chegou a pesar bem mais no bolso de quem roda.
+          </p>
+<p>
+            Neste artigo eu junto o que realmente importa para a sua conta. Você vai ver quanto o diesel está custando.
+          </p>
+          <p>
+            Também vai entender como esse preço entra na tabela da ANTT. E qual é o gatilho que reajusta o piso mínimo.
+          </p>
+          <p>
+            No fim, mostro o que recalcular, na alta e na baixa. Assim você não roda no prejuízo sem perceber.
           </p>
 
           <h2 className={h2Class}>Quanto está o diesel S10: os números da ANP</h2>
           <p>
-            A ANP pesquisa semanalmente os preços de revenda em postos de todo o país e publica a média nacional na
-            Síntese Semanal de Preços dos Combustíveis. A edição nº 50/2026, da semana de 6 a 12 de dezembro, trouxe
-            o diesel B S10 a R$ 7,11 por litro, com queda de 1,11% na semana e alta de 17,13% em 12 meses. Na semana
-            seguinte, de 13 a 19 de dezembro, a média caiu de novo, para R$ 7,05.
+            A ANP pesquisa semanalmente os preços de revenda em postos de todo o país e publica a média nacional na Síntese Semanal de Preços dos Combustíveis.
+          </p>
+          <p>
+            A edição nº 50/2026, da semana de 6 a 12 de dezembro, trouxe o diesel B S10 a R$ 7,11 por litro, com queda de 1,11% na semana e alta de 17,13% em 12 meses.
+          </p>
+          <p>
+            Na semana seguinte, de 13 a 19 de dezembro, a média caiu de novo, para R$ 7,05.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[420px] text-sm border border-slate-200">
@@ -162,42 +177,66 @@ export default function Page() {
             19/12/2026. Preço médio de revenda, diesel B S10.
           </p>
           <p>
-            Média nacional é termômetro, não é o preço da sua rota. Na mesma semana de 13 a 19 de dezembro, a média
-            estadual mais alta foi a do Acre, R$ 8,00 por litro, e a mais baixa, a de Goiás, R$ 6,71 — quase R$ 1,30
-            de diferença por litro. Numa viagem de 1.000 km com consumo de 2,5 km/l, são 400 litros: a diferença
-            entre abastecer na média goiana e na acreana passa de R$ 500 na mesma viagem. É por isso que eu insisto:
-            a conta que vale é a do seu abastecimento real, e a média da ANP entra como referência de mercado e como
-            base oficial do reajuste da tabela.
+            Média nacional é termômetro, não é o preço da sua rota.
+          </p>
+          <p>
+            Na mesma semana de 13 a 19 de dezembro, a média estadual mais alta foi a do Acre, R$ 8,00 por litro, e a mais baixa, a de Goiás, R$ 6,71 — quase R$ 1,30 de diferença por litro.
+          </p>
+          <p>
+            Numa viagem de 1.000 km com consumo de 2,5 km/l, são 400 litros: a diferença entre abastecer na média goiana e na acreana passa de R$ 500 na mesma viagem.
+          </p>
+          <p>
+            É por isso que eu insisto: a conta que vale é a do seu abastecimento real, e a média da ANP entra como referência de mercado e como base oficial do reajuste da tabela.
           </p>
 
           <h2 className={h2Class}>Por que a tabela ANTT muda com o diesel?</h2>
           <p>
-            A Política Nacional de Pisos Mínimos do Transporte Rodoviário de Cargas, criada pela Lei nº 13.703/2018,
-            manda que o piso reflita os custos operacionais do transporte, com prioridade para diesel e pedágio. O
-            piso de cada viagem sai de uma conta simples: distância multiplicada pelo coeficiente de custo de
-            deslocamento (CCD), mais o coeficiente de carga e descarga (CC). Como o diesel é a maior fatia do custo
-            de deslocamento, quando ele se mexe, o CCD se mexe junto.
+            A Política Nacional de Pisos Mínimos do Transporte Rodoviário de Cargas, criada pela Lei nº 13.703/2018, manda que o piso reflita os custos operacionais do transporte, com prioridade para diesel e pedágio.
           </p>
           <p>
-            A lei prevê dois momentos de atualização. O primeiro é a revisão semestral, publicada até 20 de janeiro e
-            20 de julho de cada ano. O segundo é o gatilho extraordinário: sempre que o preço médio do diesel S10
-            apurado pela ANP oscila mais de 5%, para cima ou para baixo, em relação ao diesel de referência usado na
-            planilha vigente, uma nova tabela deve ser publicada com os coeficientes reajustados.
+            O piso de cada viagem sai de uma conta simples: distância multiplicada pelo coeficiente de custo de deslocamento (CCD), mais o coeficiente de carga e descarga (CC).
           </p>
           <p>
-            Foi esse gatilho que disparou a tabela atual. A Portaria SUROC nº 22/2026, vigente desde 30 de setembro
-            de 2026, adotou o diesel de referência de <strong>R$ 7,33 por litro</strong>, correspondente à média da
-            ANP da semana de 20 a 26 de setembro de 2026, e reajustou os coeficientes de deslocamento. Com a média
-            agora em R$ 7,05, estamos cerca de 3,8% abaixo da referência — ainda sem disparar o gatilho de baixa, que
-            só acionaria com a média abaixo de aproximadamente R$ 6,96 por litro. Para cima, o gatilho dispararia com
-            a média acima de cerca de R$ 7,70. A próxima revisão programada é a semestral, até 20 de janeiro de 2027.
+            Como o diesel é a maior fatia do custo de deslocamento, quando ele se mexe, o CCD se mexe junto.
           </p>
           <p>
-            Na prática, isso cria uma janela que você pode usar a seu favor: com o diesel de rua abaixo da referência
-            da tabela, o piso mínimo vigente está calculado com um combustível mais caro do que o que você paga hoje.
-            Quem negocia só pelo piso e abastece bem, embolsa a diferença. Mas atenção ao outro lado: se o diesel
-            voltar a subir e furar os R$ 7,70 de média, a tabela reajusta — e contrato fechado sem cláusula de
-            reajuste vira prejuízo até a próxima renegociação.
+            A lei prevê dois momentos de atualização. O primeiro é a revisão semestral, publicada até 20 de janeiro e 20 de julho de cada ano.
+          </p>
+<p>
+            O segundo é o gatilho extraordinário. Ele vale quando o preço médio do diesel S10 da ANP oscila mais de 5%.
+          </p>
+          <p>
+            A oscilação pode ser para cima ou para baixo. A comparação é com o diesel de referência da planilha vigente.
+          </p>
+          <p>
+            Nesse caso, uma nova tabela deve ser publicada. Os coeficientes saem reajustados.
+          </p>
+          <p>
+            Foi esse gatilho que disparou a tabela atual.
+          </p>
+<p>
+            A Portaria SUROC nº 22/2026 está vigente desde 30 de setembro de 2026. Ela adotou o diesel de referência de <strong>R$ 7,33 por litro</strong>.
+          </p>
+          <p>
+            Esse valor é a média da ANP da semana de 20 a 26 de setembro de 2026. A portaria também reajustou os coeficientes de deslocamento.
+          </p>
+          <p>
+            Com a média agora em R$ 7,05, estamos cerca de 3,8% abaixo da referência — ainda sem disparar o gatilho de baixa, que só acionaria com a média abaixo de aproximadamente R$ 6,96 por litro.
+          </p>
+          <p>
+            Para cima, o gatilho dispararia com a média acima de cerca de R$ 7,70. A próxima revisão programada é a semestral, até 20 de janeiro de 2027.
+          </p>
+<p>
+            Na prática, isso cria uma janela a seu favor. O diesel de rua está abaixo da referência da tabela.
+          </p>
+          <p>
+            Então o piso mínimo vigente usa um combustível mais caro. É mais caro do que o que você paga hoje.
+          </p>
+          <p>
+            Quem negocia só pelo piso e abastece bem, embolsa a diferença.
+          </p>
+          <p>
+            Mas atenção ao outro lado: se o diesel voltar a subir e furar os R$ 7,70 de média, a tabela reajusta — e contrato fechado sem cláusula de reajuste vira prejuízo até a próxima renegociação.
           </p>
 
           <h2 className={h2Class}>Quanto o diesel pesa na sua viagem: faça a conta</h2>
@@ -238,19 +277,19 @@ export default function Page() {
             </table>
           </div>
           <p>
-            Repare em duas coisas. Primeiro: só a diferença entre a referência da tabela e o preço médio atual já
-            vale mais de R$ 100 numa viagem de 1.000 km com consumo de 2,5 km/l. Segundo: melhorar o consumo de 2,0
-            para 2,5 km/l economiza mais de R$ 700 na mesma viagem — muito mais do que qualquer queda semanal do
-            diesel. Velocidade de cruzeiro, calibragem, alinhamento e peso morto no baú pesam tanto quanto o preço
-            na bomba. Para rodar essa conta com os seus números, use a{" "}
-            <Link href="/ferramentas/calculadora-diesel" className={linkClass}>
-              calculadora de diesel
-            </Link>{" "}
-            e a{" "}
-            <Link href="/ferramentas/calculadora-consumo-combustivel" className={linkClass}>
-              calculadora de consumo de combustível
-            </Link>
-            .
+            Repare em duas coisas.
+          </p>
+          <p>
+            Primeiro: só a diferença entre a referência da tabela e o preço médio atual já vale mais de R$ 100 numa viagem de 1.000 km com consumo de 2,5 km/l.
+          </p>
+          <p>
+            Segundo: melhorar o consumo de 2,0 para 2,5 km/l economiza mais de R$ 700 na mesma viagem — muito mais do que qualquer queda semanal do diesel.
+          </p>
+          <p>
+            Velocidade de cruzeiro, calibragem, alinhamento e peso morto no baú pesam tanto quanto o preço na bomba.
+          </p>
+          <p>
+            Para rodar essa conta com os seus números, use a{" "} <Link href="/ferramentas/calculadora-diesel" className={linkClass}> calculadora de diesel </Link>{" "} e a{" "} <Link href="/ferramentas/calculadora-consumo-combustivel" className={linkClass}> calculadora de consumo de combustível </Link> .
           </p>
 
           <h2 className={h2Class}>O que recalcular quando o diesel muda</h2>
@@ -295,26 +334,28 @@ export default function Page() {
 
           <h2 className={h2Class}>S10, biodiesel e o que mais entra no preço</h2>
           <p>
-            O diesel vendido no posto é o diesel B: a mistura do diesel A, derivado do petróleo, com biodiesel de
-            origem vegetal ou animal, no percentual definido pelo governo. O “S10” indica o teor máximo de enxofre,
-            10 partes por milhão, exigido pelos motores com tecnologia de emissões mais recente. É esse produto, o
-            diesel B S10, que a ANP acompanha e que serve de referência para a tabela da ANTT.
+            O diesel vendido no posto é o diesel B: a mistura do diesel A, derivado do petróleo, com biodiesel de origem vegetal ou animal, no percentual definido pelo governo.
           </p>
           <p>
-            O preço final que você paga junta o custo do produto nas refinarias e importações, o custo do biodiesel,
-            os tributos federais e estaduais, e as margens de distribuição e revenda. Por isso o litro varia tanto
-            entre estados e até entre postos da mesma rodovia: imposto estadual e custo de transporte do combustível
-            até o posto mudam a conta. Planejar onde abastecer ao longo da rota, sem desviar demais nem rodar com o
-            tanque no limite, é parte do lucro da viagem — e o{" "}
-            <Link href="/ferramentas/planejador-viagem" className={linkClass}>
-              planejador de viagem
-            </Link>{" "}
-            ajuda a enxergar isso antes de sair.
+            O “S10” indica o teor máximo de enxofre, 10 partes por milhão, exigido pelos motores com tecnologia de emissões mais recente.
           </p>
           <p>
-            Um cuidado que eu sempre reforço: não troque o S10 pelo diesel comum só porque está mais barato. Nos
-            caminhões projetados para S10, o combustível errado compromete o sistema de pós-tratamento, acende luz
-            de avaria, derruba potência e pode gerar uma conta de oficina que apaga meses de economia no litro.
+            É esse produto, o diesel B S10, que a ANP acompanha e que serve de referência para a tabela da ANTT.
+          </p>
+          <p>
+            O preço final que você paga junta o custo do produto nas refinarias e importações, o custo do biodiesel, os tributos federais e estaduais, e as margens de distribuição e revenda.
+          </p>
+          <p>
+            Por isso o litro varia tanto entre estados e até entre postos da mesma rodovia: imposto estadual e custo de transporte do combustível até o posto mudam a conta.
+          </p>
+          <p>
+            Planejar onde abastecer ao longo da rota, sem desviar demais nem rodar com o tanque no limite, é parte do lucro da viagem — e o{" "} <Link href="/ferramentas/planejador-viagem" className={linkClass}> planejador de viagem </Link>{" "} ajuda a enxergar isso antes de sair.
+          </p>
+          <p>
+            Um cuidado que eu sempre reforço: não troque o S10 pelo diesel comum só porque está mais barato.
+          </p>
+          <p>
+            Nos caminhões projetados para S10, o combustível errado compromete o sistema de pós-tratamento, acende luz de avaria, derruba potência e pode gerar uma conta de oficina que apaga meses de economia no litro.
           </p>
 
           <h2 className={h2Class}>Perguntas frequentes</h2>
@@ -322,16 +363,21 @@ export default function Page() {
             {faq.map((item) => (
               <div key={item.question}>
                 <h3 className="font-bold text-slate-900">{item.question}</h3>
-                <p>{item.answer}</p>
+                {splitTextParagraphs(item.answer).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             ))}
           </div>
 
           <p className="text-sm text-slate-500 border-t border-slate-100 pt-4">
-            Fontes consultadas em 19/12/2026: ANP, Síntese Semanal de Preços dos Combustíveis nº 50/2026 e
-            Levantamento de Preços de Combustíveis; ANTT, página do Indicador do Óleo Diesel S10 e Portaria SUROC nº
-            22/2026; Lei nº 13.703/2018. Preços de combustível mudam toda semana: confira o levantamento mais recente
-            da ANP e o preço do seu posto antes de fechar o frete.
+            Fontes consultadas em 19/12/2026: ANP, Síntese Semanal de Preços dos Combustíveis nº 50/2026. Também o Levantamento de Preços de Combustíveis da ANP.
+          </p>
+          <p className="text-sm text-slate-500">
+            Da ANTT, a página do Indicador do Óleo Diesel S10. E a Portaria SUROC nº 22/2026. Lei nº 13.703/2018.
+          </p>
+          <p className="text-sm text-slate-500">
+            Preços de combustível mudam toda semana. Confira o levantamento mais recente da ANP. E o preço do seu posto antes de fechar o frete.
           </p>
         </article>
       </main>

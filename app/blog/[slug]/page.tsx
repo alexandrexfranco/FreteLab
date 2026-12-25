@@ -6,6 +6,7 @@ import AdSenseBanner from "@/components/ads/AdSenseBanner";
 import { prisma } from "@/lib/prisma";
 import { sanitizeArticleHtml } from "@/lib/sanitizeArticleHtml";
 import { embedYoutubeLinks } from "@/lib/embedYoutubeLinks";
+import { splitLongParagraphs } from "@/lib/splitLongParagraphs";
 import "@/app/blog.css";
 
 interface PageProps {
@@ -160,7 +161,9 @@ export default async function Page({ params }: PageProps) {
             {/* Article Content — rendered from TipTap HTML */}
             <section
               className="article-body"
-              dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(embedYoutubeLinks(article.content)) }}
+              dangerouslySetInnerHTML={{
+                __html: splitLongParagraphs(sanitizeArticleHtml(embedYoutubeLinks(article.content))),
+              }}
             />
 
             <AdSenseBanner slot="1000000017" minHeight={250} />
