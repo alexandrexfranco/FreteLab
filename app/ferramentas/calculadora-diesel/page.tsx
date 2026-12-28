@@ -6,9 +6,9 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora Diesel Viagem: Consumo e Custos",
+  title: "Calculadora de Diesel: Litros e Custo da Viagem",
   description:
-    "Use a calculadora diesel viagem para estimar o consumo de combustível por km e planejar os gastos de abastecimento de seu caminhão de forma rápida.",
+    "Quantos litros de diesel a viagem consome? Calcule litros e custo pelo km, média do caminhão e preço do litro. Grátis, sem cadastro.",
   alternates: {
     canonical: "/ferramentas/calculadora-diesel",
   },
@@ -37,7 +37,7 @@ export default function Page() {
         ]}
       />
       <CalculatorLayout
-        title="Calculadora Diesel Viagem: Consumo e Custos"
+        title="Calculadora de Diesel: Litros e Custo da Viagem"
         description="Planeje os custos de combustível da sua viagem informando a distância, a média de consumo do veículo e o preço atual por litro de óleo diesel."
         faqSection={<FAQAccordion items={faqItems} id="diesel" />}
         seoContent={
@@ -54,7 +54,18 @@ export default function Page() {
               <li>Respeite os limites de velocidade da via para reduzir o arrasto aerodinâmico do baú.</li>
               <li>Faça revisões preventivas nos filtros de ar e combustível.</li>
             </ul>
-            <p>Use nossa ferramenta para simular rotas longas e planejar o caixa do frete com segurança.</p>
+            <p>
+              Exemplo rápido: 600 km a 2,5 km/l consomem 240 litros; a R$ 6,00 o litro, são R$ 1.440 só de diesel.
+              Depois de estimar o combustível, confira se o frete paga a viagem no{" "}
+              <a href="/ferramentas/vale-a-pena-rodar" className="text-primary font-semibold underline">
+                simulador Vale a Pena Rodar?
+              </a>{" "}
+              e o{" "}
+              <a href="/ferramentas/calculadora-antt" className="text-primary font-semibold underline">
+                piso mínimo da tabela ANTT
+              </a>
+              .
+            </p>
           </div>
         }
       >

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SEOBreadcrumb from "@/components/shared/SEOBreadcrumb";
 import CalculatorLayout from "@/components/calculators/CalculatorLayout";
 import AnttCalculator from "@/components/calculators/AnttCalculator";
@@ -21,15 +22,15 @@ const EXEMPLOS_PISO = [
 ];
 
 export const metadata: Metadata = {
-  title: "Tabela de Frete ANTT 2026: Calcule o Piso Mínimo",
+  title: "Calculadora ANTT 2026: Piso Mínimo do Frete",
   description:
-    "Tabela ANTT 2026 atualizada (Portaria SUROC 22/2026): calcule o piso mínimo do frete por eixos, tipo de carga e distância. Grátis e sem cadastro.",
+    "Calcule o piso mínimo ANTT 2026 (Portaria SUROC 22/2026) por eixos, carga e distância. Ex.: 6 eixos, 1.000 km = R$ 8.206,63. Grátis.",
   alternates: {
     canonical: "/ferramentas/calculadora-antt",
   },
   openGraph: {
-    title: "Tabela de Frete ANTT 2026: Calcule o Piso Mínimo",
-    description: "Tabela ANTT 2026 atualizada (Portaria SUROC 22/2026): calcule o piso mínimo do frete por eixos, tipo de carga e distância. Grátis e sem cadastro.",
+    title: "Calculadora ANTT 2026: Piso Mínimo do Frete",
+    description: "Calcule o piso mínimo ANTT 2026 (Portaria SUROC 22/2026) por eixos, carga e distância. Ex.: 6 eixos, 1.000 km = R$ 8.206,63. Grátis.",
     url: "https://fretelab.com.br/ferramentas/calculadora-antt",
     type: "website",
   },
@@ -232,6 +233,14 @@ export default function Page() {
               <a href="/ferramentas/vale-a-pena-rodar" className="text-primary font-semibold underline">
                 simulador Vale a Pena Rodar? (semáforo do frete)
               </a>
+              . Para precificar acima do piso, use a{" "}
+              <a href="/ferramentas/calculadora-frete-km" className="text-primary font-semibold underline">
+                calculadora de frete por km
+              </a>{" "}
+              e leia meu guia{" "}
+              <Link href="/blog/como-funciona-a-politica-de-piso-minimo-da-antt" className="text-primary font-semibold underline">
+                como funciona a política de piso mínimo da ANTT
+              </Link>
               . E para comparar o piso com o preço que o mercado paga, veja os{" "}
               <a href="/valores-de-frete" className="text-primary font-semibold underline">
                 valores de frete por rota (CONAB)

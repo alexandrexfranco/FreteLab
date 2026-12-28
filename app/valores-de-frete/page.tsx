@@ -6,12 +6,12 @@ import AdSenseBanner from "@/components/ads/AdSenseBanner";
 import { CONAB_FRETES } from "@/lib/conabFretes";
 
 export const metadata: Metadata = {
-  title: "Valores de Frete por Rota: Preço por Tonelada (CONAB) e Piso ANTT",
+  title: "Valores de Frete por Rota: CONAB e Piso ANTT",
   description:
     "Preço do frete por tonelada nas principais rotas de grãos do Brasil (levantamento mensal da CONAB), piso mínimo ANTT por tipo de carga e onde consultar SIFRECA e NTC/Decope.",
   alternates: { canonical: "/valores-de-frete" },
   openGraph: {
-    title: "Valores de Frete por Rota: Preço por Tonelada e Piso ANTT",
+    title: "Valores de Frete por Rota: CONAB e Piso ANTT",
     description:
       "Frete praticado por rota (CONAB), piso mínimo legal (ANTT) e as bases SIFRECA e NTC/Decope explicadas.",
     url: "https://fretelab.com.br/valores-de-frete",

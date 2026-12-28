@@ -6,7 +6,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Simulador de Frota Própria vs Terceirizada (Autônomo / Agregado)",
+  title: "Frota Própria ou Terceirizada? Simulador",
   description:
     "Descubra se vale a pena comprar veículos ou terceirizar fretes. Compare custos de motoristas CLT, depreciação, combustível, seguro e tarifas de terceiros.",
   alternates: {

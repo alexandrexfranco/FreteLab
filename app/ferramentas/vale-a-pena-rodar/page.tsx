@@ -7,14 +7,14 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Vale a Pena Rodar? Simulador de Viabilidade e Negociação de Frete",
+  title: "Vale a Pena Rodar? Semáforo do Frete",
   description:
     "Recebeu uma oferta de frete? Cruze o valor com o piso mínimo da ANTT 2026, seu custo real e a média CONAB da rota: semáforo do frete e contraproposta pronta para o WhatsApp.",
   alternates: {
     canonical: "/ferramentas/vale-a-pena-rodar",
   },
   openGraph: {
-    title: "Vale a Pena Rodar? Simulador de Viabilidade e Negociação de Frete",
+    title: "Vale a Pena Rodar? Semáforo do Frete",
     description:
       "Semáforo do frete: a oferta cobre o piso da ANTT e seus custos? Gere a contraproposta técnica pronta para enviar no WhatsApp.",
     url: "https://fretelab.com.br/ferramentas/vale-a-pena-rodar",

@@ -312,6 +312,17 @@ export default function HoraParadaCalculator() {
                   </div>
                   
                   {result.totalValue > 0 && (
+                    <div className="flex flex-col gap-2 self-start sm:self-center">
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(
+                        `Hora parada (estadia) devida: R$ ${result.totalValue.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} — espera total de ${result.formattedTotalTime}, ${result.formattedExcessTime} excedentes além das 5h de tolerância, veículo de ${result.capacity.toLocaleString("pt-BR")} t a R$ ${result.rate.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}/t·h (Lei 11.442/2007, art. 11). Calculado em https://fretelab.com.br/ferramentas/calculadora-hora-parada`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded-lg text-xs shadow-sm transition-all duration-150 flex items-center justify-center gap-1.5 whitespace-nowrap"
+                    >
+                      Enviar no WhatsApp
+                    </a>
                     <button
                       onClick={() => {
                         if (typeof window !== "undefined") {
@@ -325,6 +336,7 @@ export default function HoraParadaCalculator() {
                       </svg>
                       Imprimir Recibo
                     </button>
+                    </div>
                   )}
                 </div>
               </div>

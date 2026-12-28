@@ -6,9 +6,9 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Frete Aéreo: Cotação e Comparador de Carga Aérea",
+  title: "Calcular Frete Aéreo: Cotação e Peso Cubado",
   description:
-    "Calcule o valor do frete aéreo, peso cubado IATA (fator 6.000) e compare companhias aéreas e expressas como Azul Cargo, LATAM Cargo, Correios SEDEX e Jadlog.",
+    "Calcule o frete aéreo grátis: peso cubado IATA (fator 6.000), cotação estimada e comparação Azul Cargo, LATAM Cargo, SEDEX e Jadlog. Sem cadastro.",
   alternates: {
     canonical: "/ferramentas/calculadora-frete-aereo",
   },
@@ -62,8 +62,17 @@ export default function Page() {
         ]}
       />
       <CalculatorLayout
-        title="Calculadora de Frete Aéreo e Comparador Multimodal"
-        description="Simule custos de frete aéreo, calcule a cubagem padrão IATA (fator 6.000), avalie o ROI da urgência e compare Azul Cargo Express, LATAM Cargo, SEDEX e Jadlog em tempo real."
+        title="Calcular Frete Aéreo: Cotação e Peso Cubado"
+        description="Informe medidas e peso para calcular o frete aéreo: peso cubado IATA (fator 6.000), cotação estimada e comparação com Azul Cargo, LATAM Cargo, SEDEX e Jadlog."
+        quickAnswer={
+          <>
+            para calcular o frete aéreo, a transportadora cobra pelo <strong>maior peso</strong>{" "}
+            entre o peso real da balança e o peso cubado IATA:{" "}
+            <strong>(comprimento × largura × altura em cm) ÷ 6.000</strong>. Exemplo: caixa de
+            40 × 30 × 30 cm = <strong>6 kg faturáveis</strong>, mesmo pesando 4 kg na balança. Use
+            a calculadora abaixo para estimar a cotação da sua rota.
+          </>
+        }
         faqSection={<FAQAccordion items={faqItems} id="frete-aereo" />}
         seoContent={
           <div className="space-y-8">
@@ -80,6 +89,39 @@ export default function Page() {
               <p className="mt-3">
                 Para quem vende pela internet ou precisa enviar peças de reposição urgentes, o modal aéreo deixou de ser
                 um luxo corporativo e se tornou uma ferramenta vital de fidelização e diminuição de carrinhos abandonados.
+              </p>
+              <h3 className="text-xl font-bold text-slate-800 mt-6 mb-3">
+                Como calcular a cotação de frete aéreo em 3 passos
+              </h3>
+              <ol className="list-decimal pl-6 space-y-2">
+                <li>
+                  <strong>Meça e pese a caixa:</strong> comprimento, largura e altura em centímetros e o peso real na
+                  balança. Se forem vários volumes iguais, multiplique pela quantidade.
+                </li>
+                <li>
+                  <strong>Ache o peso faturável:</strong> peso cubado = (C × L × A) ÷ 6.000. Vale o maior entre ele e
+                  o peso real. Exemplo: 40 × 30 × 30 cm ÷ 6.000 = 6 kg faturáveis para uma caixa de 4 kg.
+                </li>
+                <li>
+                  <strong>Compare a cotação estimada:</strong> some frete peso, seguro ad-valorem sobre o valor da nota
+                  e taxas. A calculadora acima estima esse total por rota e compara com o expresso rodoviário.
+                </li>
+              </ol>
+              <p className="mt-3">
+                Os valores são estimativas de planejamento, não tarifa fechada: a cotação final depende da companhia,
+                da rota aeroportuária e das taxas do dia. Para aprofundar, veja a{" "}
+                <a href="/ferramentas/calculadora-peso-cubado" className="text-primary font-semibold underline">
+                  calculadora de peso cubado
+                </a>
+                , a{" "}
+                <a href="/ferramentas/calculadora-cubagem" className="text-primary font-semibold underline">
+                  calculadora de cubagem rodoviária
+                </a>{" "}
+                e o{" "}
+                <a href="/ferramentas/simulador-lotacao-vs-fracionada" className="text-primary font-semibold underline">
+                  simulador lotação vs fracionada
+                </a>
+                .
               </p>
             </div>
 
@@ -139,9 +181,9 @@ export default function Page() {
             </div>
 
             <div className="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl">
-              <strong className="text-blue-900 font-bold block mb-1">Dica do FreteLab:</strong>
+              <strong className="text-blue-900 font-bold block mb-1">Minha dica:</strong>
               <p className="text-xs text-blue-800 leading-relaxed">
-                Utilize nossa calculadora interativa para simular o índice de ROI da Urgência antes de fechar orçamentos com
+                Utilize a calculadora acima para simular o índice de ROI da Urgência antes de fechar orçamentos com
                 seus clientes. Ao demonstrar de forma transparente o tempo economizado e o custo por dia adiantado, você agrega
                 valor profissional e fecha propostas comerciais mais rentáveis.
               </p>

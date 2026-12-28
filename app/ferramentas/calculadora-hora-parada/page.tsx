@@ -6,15 +6,15 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import AdSenseBanner from "@/components/ads/AdSenseBanner";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Hora Parada 2026: R$ 2,50/t·h | Estadia",
+  title: "Calculadora Hora Parada 2026: R$ 2,50/t·h",
   description:
-    "Calcule a hora parada do caminhão: após 5h de espera, a Lei 11.442 garante R$ 2,50 por tonelada/hora (ANTT 2026). Simule grátis em segundos.",
+    "Hora parada 2026: após 5h de espera, a Lei 11.442 garante R$ 2,50/t·h. Calcule sua estadia grátis e compartilhe o resultado no WhatsApp.",
   alternates: {
     canonical: "/ferramentas/calculadora-hora-parada",
   },
   openGraph: {
-    title: "Calculadora de Hora Parada 2026: R$ 2,50/t·h | Estadia",
-    description: "Calcule a hora parada do caminhão: após 5h de espera, a Lei 11.442 garante R$ 2,50 por tonelada/hora (ANTT 2026). Simule grátis em segundos.",
+    title: "Calculadora Hora Parada 2026: R$ 2,50/t·h",
+    description: "Hora parada 2026: após 5h de espera, a Lei 11.442 garante R$ 2,50/t·h. Calcule sua estadia grátis e compartilhe o resultado no WhatsApp.",
     url: "https://fretelab.com.br/ferramentas/calculadora-hora-parada",
     type: "website",
   },
@@ -142,6 +142,14 @@ export default function Page() {
               E antes de fechar o próximo frete, confira se o valor oferecido respeita o{" "}
               <a href="/ferramentas/calculadora-antt" className="text-primary font-semibold underline">
                 piso mínimo da tabela de frete ANTT 2026
+              </a>
+              , teste a oferta no{" "}
+              <a href="/ferramentas/vale-a-pena-rodar" className="text-primary font-semibold underline">
+                simulador Vale a Pena Rodar?
+              </a>{" "}
+              e estime o combustível na{" "}
+              <a href="/ferramentas/calculadora-diesel" className="text-primary font-semibold underline">
+                calculadora de diesel da viagem
               </a>
               .
             </p>
